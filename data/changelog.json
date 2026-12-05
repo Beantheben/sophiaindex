@@ -1179,5 +1179,48 @@
   "type": "course_added",
   "note": "17 challenges, 4 milestones, 3 touchstones",
   "source": "https://www.sophia.org/online-courses/social-science/social-psychology/"
+ },
+ {
+  "date": "2026-12-05",
+  "course": "Lifespan Development",
+  "field": "touchstones",
+  "old": "0",
+  "new": 1,
+  "source": "https://www.sophia.org/online-courses/social-science/lifespan-development/"
+ },
+ {
+  "date": "2026-12-05",
+  "course": "AI Literacy",
+  "type": "course_added",
+  "note": "3 challenges, 1 milestones, 1 touchstones",
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/ai-literacy/"
+ },
+ {
+  "date": "2026-12-05",
+  "course": "Introduction to C++ Programming",
+  "type": "course_added",
+  "note": "18 challenges, 6 milestones, 3 touchstones",
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-c-programming/"
+ },
+ {
+  "date": "2026-12-05",
+  "course": "Introduction to Cybersecurity",
+  "type": "course_added",
+  "note": "18 challenges, 6 milestones, 3 touchstones",
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-cybersecurity/"
+ },
+ {
+  "date": "2026-12-05",
+  "course": "Introduction to Philosophy",
+  "type": "course_added",
+  "note": "19 challenges, 4 milestones, 3 touchstones",
+  "source": "https://www.sophia.org/online-courses/humanities/introduction-to-philosophy/"
+ },
+ {
+  "date": "2026-12-05",
+  "course": "Introduction to Sustainability",
+  "type": "course_added",
+  "note": "12 challenges, 5 milestones, 1 touchstones",
+  "source": "https://www.sophia.org/online-courses/science/introduction-to-sustainability/"
  }
 ]
