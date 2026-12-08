@@ -5,6 +5,11 @@ on:
     - cron: "17 9 * * *"      # daily ~09:17 UTC; GitHub cron is best-effort
   workflow_dispatch: {}       # manual trigger (works from mobile web)
 
+# contents: write  — push the review branch (and the heartbeat / verified date on main)
+# pull-requests: write — open or refresh that one pull request
+# issues: write — file an issue only when a course cannot be determined
+# The default GITHUB_TOKEN is enough. It must not be replaced with a token
+# that can push new courses straight to main.
 permissions:
   contents: write
   pull-requests: write
@@ -29,43 +34,101 @@ jobs:
           python-version: "3.12"
 
       - name: Install deps
-        run: pip install requests beautifulsoup4
+        run: pip install requests beautifulsoup4 pypdf
 
       - name: Run verification
         id: verify
         run: python scripts/verify_sophia.py --csv data/courses.csv --labs-csv data/labs.csv --propose
 
-      # ----- corrections found: open (or refresh) a PR for one-tap mobile review -----
-      - name: Open or refresh correction PR
-        if: steps.verify.outputs.outcome == 'changes'
+      # Partner pages are a separate crawl. A failure here must not throw away
+      # a course correction the verify step already prepared. The script exits
+      # 0 and leaves the previous partners.json in place when it cannot trust
+      # the run.
+      - name: Collect partner schools
+        run: python scripts/collect_partners.py
+
+      - name: Regenerate course pages and sitemap
+        run: python scripts/generate_course_pages.py
+
+      # ----- one review branch, force-updated, never a direct push to main -----
+      # Course rows, partner lists, generated pages, and the sitemap land on
+      # auto/course-corrections. Merge is the gate. An open PR is edited in
+      # place so a daily re-scrape does not open a second one.
+      - name: Open or refresh review PR
+        id: pr
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name  "sophiaindex-bot"
           git config user.email "actions@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add data/courses.csv data/labs.csv data/changelog.json \
-                  data/snapshot.json \
-                  state/live_snapshot.json state/report_hash.txt
-          git commit -m "Course corrections from Sophia public pages ($(date -u +%F))"
+          git add -- data/courses.csv data/labs.csv data/changelog.json \
+                      data/snapshot.json data/partners.json sitemap.xml
+          if [ -d courses ]; then git add -- courses; fi
+          # The verifier snapshot is only worth committing when course facts moved.
+          if [ "${{ steps.verify.outputs.outcome }}" = "changes" ]; then
+            git add -- state/live_snapshot.json state/report_hash.txt
+          fi
+          if git diff --cached --quiet; then
+            echo "opened=false" >> "$GITHUB_OUTPUT"
+            PARTNER_STATUS=$(sed -n 's/^status=//p' reports/partners_status.txt | head -1)
+            if [ "$PARTNER_STATUS" != "failed" ]; then
+              EXISTING=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+              if [ -n "$EXISTING" ]; then
+                gh pr close "$EXISTING" --comment "Today's check matches main, so there is nothing new to merge."
+              fi
+            fi
+            # The scrape rewrites the verifier snapshot even on a clean day.
+            # It is not a course change and must not block switching back to main.
+            # Keep the new report hash aside: a review-only run still commits
+            # that one file to main so the same finding is not re-filed tomorrow.
+            cp state/report_hash.txt /tmp/report_hash.txt 2>/dev/null || true
+            git checkout -- state/live_snapshot.json data/changelog.json state/report_hash.txt || true
+            git checkout main 2>/dev/null || git checkout master
+            if [ -f /tmp/report_hash.txt ]; then cp /tmp/report_hash.txt state/report_hash.txt; fi
+            exit 0
+          fi
+          git commit -m "Update course data from Sophia public pages ($(date -u +%F))"
           git push -f origin "$BRANCH"
+          N_NEW="${{ steps.verify.outputs.n_new }}"
+          N_CONF="${{ steps.verify.outputs.n_confident }}"
+          PARTNER_STATUS=$(sed -n 's/^status=//p' reports/partners_status.txt | head -1)
+          TITLE="Course data update from Sophia"
+          BITS=""
+          if [ -n "$N_NEW" ] && [ "$N_NEW" != "0" ]; then BITS="$N_NEW new course(s)"; fi
+          if [ -n "$N_CONF" ] && [ "$N_CONF" != "0" ]; then
+            BITS="${BITS:+$BITS, }$N_CONF field change(s)"
+          fi
+          if [ "$PARTNER_STATUS" = "updated" ]; then
+            BITS="${BITS:+$BITS, }partner school lists"
+          fi
+          if [ -n "$BITS" ]; then TITLE="Course data — $BITS"; fi
+          BODY=reports/pr_body.md
+          if [ -f reports/report.md ]; then cp reports/report.md "$BODY"; else echo "Verification report was not written." > "$BODY"; fi
+          if [ -f reports/partners_summary.md ]; then printf '\n' >> "$BODY"; cat reports/partners_summary.md >> "$BODY"; fi
           EXISTING=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
           if [ -z "$EXISTING" ]; then
-            gh pr create \
-              --title "Course corrections — ${{ steps.verify.outputs.n_confident }} field(s) differ from Sophia" \
-              --body-file reports/report.md \
-              --head "$BRANCH"
+            gh pr create --title "$TITLE" --body-file "$BODY" --head "$BRANCH"
             gh pr edit "$BRANCH" --add-reviewer "${{ github.repository_owner }}" || true
           else
-            # silent refresh: one push notification at PR open, none for re-scrapes
-            gh pr edit "$EXISTING" --body-file reports/report.md
+            # Refresh the body. A new title on an existing PR is a second
+            # notification, so leave the title alone after the PR is open.
+            gh pr edit "$EXISTING" --body-file "$BODY"
           fi
+          echo "opened=true" >> "$GITHUB_OUTPUT"
+          # Drop an unstaged verifier snapshot so the later checkout of main
+          # is not blocked. A snapshot that was part of the commit is unchanged
+          # by this.
+          git checkout -- state/live_snapshot.json || true
 
-      # ----- weak parses / new / removed courses: needs eyes, but no auto-edit -----
-      # report_changed gate: a persistent weak parse alarms once, not daily —
-      # the hash file committed below is what makes the dedupe stick across runs
+      # ----- only when the run could not determine the data -----
+      # A new course whose syllabus or requirements sentence did not yield
+      # every CSV field is not guessed. Same branch dedupe as before: the
+      # report hash on main suppresses a repeat issue for an unchanged finding.
+      # Changelog and course rows are not pushed to main from this step.
       - name: Open or update review issue
-        if: steps.verify.outputs.outcome == 'review_only' && steps.verify.outputs.report_changed == 'true'
+        if: steps.verify.outputs.outcome == 'review_only' && steps.verify.outputs.report_changed == 'true' && steps.pr.outputs.opened != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -76,9 +139,11 @@ jobs:
           else
             gh issue comment "$EXISTING" --body-file reports/report.md
           fi
+          git checkout main 2>/dev/null || git checkout master
+          git checkout -- data/changelog.json data/snapshot.json state/live_snapshot.json || true
           git config user.name  "sophiaindex-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state/report_hash.txt data/changelog.json
+          git add state/report_hash.txt
           git commit -m "Record review-report hash (dedupe daily alerts)"
           git push
 

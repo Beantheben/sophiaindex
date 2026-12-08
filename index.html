@@ -52,6 +52,11 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://sophiaindex.org/data/labs.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://sophiaindex.org/data/partners.json"
         }
       ]
     }
@@ -179,8 +184,21 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .d-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font:13.5px var(--mono)}
 .d-grid .lbl{color:var(--muted);font:12px var(--sans)}
 .d-note{margin-top:14px;font-size:13px;color:var(--muted)}
-.d-actions{display:flex;gap:10px;margin-top:16px;align-items:center}
-.d-actions .close{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer}
+.d-actions{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.d-actions .close,.d-actions a.page{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer}
+.d-actions a.page:hover{text-decoration:none;border-color:var(--teal-dim)}
+.schoolprose{max-width:none}
+#schoolPick button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:10px;margin:0 0 6px;cursor:pointer}
+#schoolPick button:hover{border-color:var(--teal-dim)}
+#schoolResult h4{margin:16px 0 6px;font-size:17px;letter-spacing:-.01em}
+.slist{list-style:none;margin:8px 0 0;padding:0}
+.slist li{padding:7px 0;border-top:1px solid var(--border);font-size:14px}
+.slist .equiv{display:block;color:var(--muted);font-size:12.5px}
+.school-note{color:#c9cbc9;font-size:13.5px;line-height:1.55;margin:0 0 8px}
+details.declined{margin-top:14px;font-size:13.5px;color:var(--muted)}
+details.declined summary{cursor:pointer;color:var(--text);font-weight:600}
+button.linkish{background:none;border:none;padding:0;color:var(--teal);font:inherit;cursor:pointer}
+button.linkish:hover{text-decoration:underline}
 
 /* about */
 .prose{padding:22px;max-width:720px;font-size:14.5px}
@@ -254,6 +272,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
       <nav class="views" aria-label="Views">
         <button id="tabTable" class="on">Courses</button>
         <button id="tabTiers">Writing tiers</button>
+        <button id="tabSchool">My school</button>
         <button id="tabAbout">About</button>
       </nav>
       <a class="ratecta" id="rateTop" href="#" target="_blank" rel="noopener">Report your hours</a>
@@ -318,11 +337,23 @@ footer.site .sep{margin:0 8px;opacity:.5}
       </table>
       </div>
     </div>
-    <p style="font-size:12.5px;color:var(--muted);margin:-8px 2px 24px">Partner count = schools with a credit-transfer agreement accepting that course. It is not a guarantee your school accepts it — always confirm with your registrar. <span class="warn">Amber</span> marks the bottom fifth (≤54 partners).</p>
+    <p style="font-size:12.5px;color:var(--muted);margin:-8px 2px 24px">Partner count = the number Sophia prints on the course page. It is not a guarantee your school accepts it. <button type="button" class="linkish" id="jumpSchool">Does my school accept this?</button> <span class="warn">Amber</span> marks the bottom fifth (≤54 partners).</p>
   </section>
 
   <section id="viewTiers" hidden>
     <div class="card tierboard" id="tierboard"></div>
+  </section>
+
+  <section id="viewSchool" hidden>
+    <div class="card"><div class="prose schoolprose">
+      <h3>Does my school accept this?</h3>
+      <p id="schoolFresh" class="school-note">Sophia’s published transfer lists load when you open this view.</p>
+      <div class="controls" style="margin-top:0">
+        <input type="search" id="schoolQ" placeholder="Search for a college…" aria-label="Search for a college" autocomplete="off">
+      </div>
+      <div id="schoolPick"></div>
+      <div id="schoolResult"></div>
+    </div></div>
   </section>
 
   <section id="viewAbout" hidden>
@@ -333,6 +364,8 @@ footer.site .sep{margin:0 8px;opacity:.5}
       <p><b>Challenge</b> — a short multiple-choice quiz inside a unit. <b>Milestone</b> — a unit exam. <b>Touchstone</b> — a written or project assignment (the part you can't speed through). <b>Knowledge check</b> — short written responses, currently only in Environmental Science. Labs use <b>lessons</b> and <b>activities</b> instead, and have no exams.</p>
       <h3>Where the hours come from</h3>
       <p>You. Every hours figure is the <b>median</b> of community reports for that course, with <code>n</code> shown so you can judge it. Figures with fewer than 3 reports are shown faded. Report yours with the button above — it takes 30 seconds and is anonymous.</p>
+      <h3>Does my school accept a course?</h3>
+      <p>Each partner school has a public Sophia transfer page. That page lists courses with an equivalency, and a separate list of courses <b>without</b> a transfer equivalency. This site copies those lists. The partner number on a course is a different figure: it is the total Sophia prints on the course page, and it will not always match the school-by-school list. Schools that are not partners are in Sophia’s directory, but Sophia does not publish which courses they accept. Nothing here is an official evaluation. Confirm with your registrar before you enroll.</p>
       <h3>Accuracy</h3>
       <p>Counts describe the <b>current</b> version of each course as listed in Sophia's catalog. Sophia revises courses; if you enrolled a while ago your dashboard may differ. Assignment counts are structure, not effort — a course with 8 assignments can be slower than one with 20 if three of them are essays. That's what the hours column is for.</p>
       <p>Course counts are checked against Sophia's public catalog and stored with this site. Hours come from the community form and update on this page automatically. Last verified date is in the header. Spot an error? Report it through the same form.</p>
@@ -436,6 +469,7 @@ function applyData(courses,labs,ratings){
   document.getElementById("mReported").textContent = rep+"/"+total;
   document.getElementById("q").placeholder = "Search " + S.courses.length + " courses…";
   buildCatFilter(); render(); renderTiers(); renderUpdates();
+  if(S.partners && !document.getElementById("viewSchool").hidden) renderSchool();
 }
 function load(){
   Promise.all([
@@ -580,11 +614,15 @@ function openDetail(id){
   }
   rows.push(["Community hours", g&&g.n>0 ? g.h+"h median (n="+g.n+")" : "no reports yet"]);
   if(g&&g.n>0&&!isNaN(g.d)) rows.push(["Community difficulty", g.d+" / 5  (1 = easiest, 5 = hardest)"]);
+  var page = r.sophia_slug ? '/courses/'+encodeURIComponent(r.sophia_slug)+'/' : '';
+  var pageLinks = page
+    ? '<a class="page" href="'+page+'">Course page</a><a class="page" href="'+page+'#schools">Schools</a>'
+    : '';
   var d=document.getElementById("detail");
   d.innerHTML='<div class="d-head"><h3>'+esc(r.course_name)+'</h3><div class="ids">'+esc(r.course_code)+' · '+esc(r.ace_id)+' · verified '+esc(r.last_verified)+'</div></div>'+
   '<div class="d-body"><div class="d-grid">'+rows.map(function(x){return '<span class="lbl">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span>';}).join("")+'</div>'+
   (isLab(r)?'<p class="d-note">Labs are separate 1-credit enrollments designed to pair with the lecture course.</p>':'')+
-  '<div class="d-actions"><a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
+  '<div class="d-actions">'+pageLinks+'<a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
   d.showModal();
 }
 document.addEventListener("click",function(e){
@@ -628,15 +666,18 @@ function renderTiers(){
 }
 
 /* ---------- view switching & controls ---------- */
-var tabs={tabTable:"viewTable",tabTiers:"viewTiers",tabAbout:"viewAbout"};
-Object.keys(tabs).forEach(function(id){
-  document.getElementById(id).addEventListener("click",function(){
-    Object.keys(tabs).forEach(function(t){
-      document.getElementById(t).classList.toggle("on",t===id);
-      document.getElementById(tabs[t]).hidden = (t!==id);
-    });
+var tabs={tabTable:"viewTable",tabTiers:"viewTiers",tabSchool:"viewSchool",tabAbout:"viewAbout"};
+function showView(id){
+  Object.keys(tabs).forEach(function(t){
+    document.getElementById(t).classList.toggle("on",t===id);
+    document.getElementById(tabs[t]).hidden = (t!==id);
   });
+  if(id==="tabSchool") ensureSchool();
+}
+Object.keys(tabs).forEach(function(id){
+  document.getElementById(id).addEventListener("click",function(){ showView(id); });
 });
+document.getElementById("jumpSchool").addEventListener("click",function(){ showView("tabSchool"); });
 ["q","fCat","fCr"].forEach(function(id){
   document.getElementById(id).addEventListener("input",render);
 });
@@ -778,9 +819,143 @@ document.getElementById("updates").addEventListener("click",function(e){
   if(e.target===this) this.close();
 });
 
+/* ---------- school acceptance lookup ---------- */
+function findCourseRecord(ace, name){
+  var all = S.courses.concat(S.labs);
+  if(ace){
+    var byAce = all.find(function(r){ return r.ace_id===ace; });
+    if(byAce) return byAce;
+  }
+  var n = (name||"").trim().toLowerCase();
+  if(!n) return null;
+  return all.find(function(r){ return (r.course_name||"").trim().toLowerCase()===n; }) || null;
+}
+function coursePageHref(row){
+  return row && row.sophia_slug ? "/courses/"+encodeURIComponent(row.sophia_slug)+"/" : "";
+}
+function schoolShareUrl(name){
+  return "/?view=school&school="+encodeURIComponent(name);
+}
+function courseListHtml(items, declined){
+  if(!items.length) return '<p class="school-note">None.</p>';
+  return '<ul class="slist">'+items.map(function(item){
+    var row = findCourseRecord(item.ace, item.name);
+    var href = coursePageHref(row);
+    var label = esc(item.name);
+    var nameHtml = href ? '<a href="'+href+'">'+label+'</a>' : label;
+    var extra = "";
+    if(!declined && item.equiv) extra = '<span class="equiv">Transfers as '+esc(item.equiv)+'</span>';
+    else if(declined) extra = '<span class="equiv">No published equivalency</span>';
+    return '<li>'+nameHtml+extra+'</li>';
+  }).join("")+'</ul>';
+}
+function renderSchoolDetail(school){
+  var html = '<h4>'+esc(school.name)+(school.state ? ' <span class="u-what">'+esc(school.state)+'</span>' : '')+'</h4>';
+  if(school.url){
+    html += '<p><a href="'+esc(school.url)+'" target="_blank" rel="noopener nofollow">Sophia’s page for this school</a></p>';
+  }
+  if(!school.partner){
+    html += '<p class="school-note">Sophia lists '+esc(school.name)+' as a transfer institution, not as a partner with a published course-by-course agreement. That does not mean the school rejects Sophia credit, and it does not mean it accepts any particular course. Confirm with the registrar.</p>';
+    return html;
+  }
+  if(school.parsed===false){
+    html += '<p class="school-note">Sophia lists '+esc(school.name)+' as a partner, but its transfer page did not include a course table this index could read. Open the school’s Sophia page, and confirm with the registrar.</p>';
+    return html;
+  }
+  var accepts = school.accepts || [];
+  var declined = school.declined || [];
+  html += '<p class="school-note">'+accepts.length+' course'+(accepts.length===1?'':'s')+' appear on the equivalency table Sophia publishes for this school. '+
+    declined.length+' more are filed under “without transfer equivalency,” which means there is no established agreement on that page. The school may still review them. Confirm with the registrar before you enroll.</p>';
+  html += courseListHtml(accepts, false);
+  if(declined.length){
+    html += '<details class="declined"><summary>'+declined.length+' course'+(declined.length===1?'':'s')+' without a published equivalency</summary>'+
+      courseListHtml(declined, true)+'</details>';
+  }
+  return html;
+}
+function renderSchool(){
+  var doc = S.partners;
+  var fresh = document.getElementById("schoolFresh");
+  var pick = document.getElementById("schoolPick");
+  var result = document.getElementById("schoolResult");
+  if(!doc || !doc.schools){
+    fresh.textContent = "Sophia’s school lists could not be loaded. Refresh to try again, and confirm transfer with your registrar.";
+    return;
+  }
+  fresh.textContent = "Collected "+(doc.collected||"on an unknown date")+" from Sophia’s public directory and each partner’s transfer page. "+
+    (doc.partner_count||0)+" partner schools publish a course list. "+
+    (doc.other_count||0)+" other institutions are listed without one. "+
+    "A daily check updates this file when those pages change. Agreements move, and a school can accept a course Sophia has not posted. Confirm with your registrar before you enroll.";
+  var needle = document.getElementById("schoolQ").value.trim().toLowerCase();
+  pick.innerHTML = "";
+  result.innerHTML = "";
+  if(needle.length<2){
+    result.innerHTML = '<p class="school-note">Search by college name. A partner school opens the courses its Sophia transfer page lists as accepted.</p>';
+    return;
+  }
+  var hits = doc.schools.filter(function(s){
+    return (s.name||"").toLowerCase().indexOf(needle)>=0;
+  });
+  var exact = hits.filter(function(s){ return (s.name||"").trim().toLowerCase()===needle; });
+  var chosen = exact.length===1 ? exact[0] : (hits.length===1 ? hits[0] : null);
+  if(chosen){
+    var current = new URLSearchParams(location.search).get("school") || "";
+    if(current !== chosen.name) history.replaceState(null, "", schoolShareUrl(chosen.name));
+    result.innerHTML = renderSchoolDetail(chosen);
+    return;
+  }
+  if(!hits.length){
+    result.innerHTML = '<p class="school-note">No school by that name is in Sophia’s public directory as of '+(doc.collected||"the collection date")+'. The directory is not every college in the country. Confirm with the registrar.</p>';
+    return;
+  }
+  pick.innerHTML = hits.slice(0, 20).map(function(s){
+    var tag = s.partner ? "" : ' <span class="u-what">no published course list</span>';
+    return '<button type="button" data-school="'+esc(s.name)+'">'+esc(s.name)+(s.state?' · '+esc(s.state):'')+tag+'</button>';
+  }).join("");
+  if(hits.length>20){
+    pick.innerHTML += '<p class="school-note">Showing 20 of '+hits.length+'. Keep typing to narrow it.</p>';
+  }
+}
+function ensureSchool(){
+  if(S.partners){ renderSchool(); return; }
+  if(S._partnersLoading) return;
+  S._partnersLoading = true;
+  fetch("data/partners.json").then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(doc){
+    S.partners = doc;
+    renderSchool();
+  }).catch(function(){
+    document.getElementById("schoolFresh").textContent = "Sophia’s school lists could not be loaded. Refresh to try again, and confirm transfer with your registrar.";
+  });
+}
+document.getElementById("schoolQ").addEventListener("input", function(){
+  var value = this.value.trim();
+  if(!value && new URLSearchParams(location.search).get("view")==="school"){
+    history.replaceState(null, "", "/?view=school");
+  }
+  renderSchool();
+});
+document.getElementById("schoolPick").addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("button[data-school]");
+  if(!b) return;
+  document.getElementById("schoolQ").value = b.getAttribute("data-school");
+  renderSchool();
+});
+function openSchoolFromLocation(){
+  var params = new URLSearchParams(location.search);
+  var school = params.get("school") || "";
+  var view = params.get("view") || "";
+  if(view==="school" || school || location.hash==="#school" || location.hash==="#schools"){
+    if(school) document.getElementById("schoolQ").value = school;
+    showView("tabSchool");
+  }
+}
+
 /* boot: wait for PapaParse (deferred), but never hang if the CDN fails */
 var booted=false;
-function boot(){ if(booted) return; booted=true; load(); loadUpdates(); }
+function boot(){ if(booted) return; booted=true; load(); loadUpdates(); openSchoolFromLocation(); }
 if(window.Papa) boot();
 else {
   var sc=document.querySelector('script[src*="papaparse"]');

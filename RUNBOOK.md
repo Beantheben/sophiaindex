@@ -77,11 +77,19 @@ acknowledge, and it stays quiet unless the finding itself changes.
 Daily at ~09:17 UTC the Action rescrapes all 82 pages. Outcomes:
 
 - **All agree** → no PR, no noise. Nothing to do.
-- **Confident change** (Sophia edited a course) → PR opens, changelog entry
-  included. You get a push notification. See mobile flow below.
-- **Weak/structural finding** (new course, retired course, template drift on
-  one page) → issue opens or gets a comment. Read it, edit the CSV in the
-  GitHub mobile/web editor if needed, close it.
+- **Confident change** (Sophia edited a course, or a new course whose page
+  and syllabus PDF both parsed completely) → one PR opens or is refreshed
+  on `auto/course-corrections`. It includes the CSV, changelog, snapshot,
+  regenerated `courses/<slug>/` pages, sitemap, and — when a partner
+  transfer page changed — `data/partners.json`. You get a push notification
+  when the PR is first opened. See mobile flow below.
+- **Could not determine a new course** (missing code, ACE id, units, or a
+  requirements sentence the parser does not trust) → issue opens or gets a
+  comment. No row is written and nothing is pushed to main. Read it, edit
+  the CSV if you can, close it.
+- **Partner lists** are re-fetched from each school's public `*.sophia.org`
+  page. A real change rides the same PR. A failed crawl keeps the previous
+  file and does not block a course correction.
 - **Scraper broken** (catalog < 70 courses, >20 % parse failures, any crash)
   → 🚨 issue + failed workflow (GitHub also emails you on scheduled-run
   failure). The site keeps serving the last-good CSV — breakage never
@@ -113,6 +121,8 @@ PR branch in the GitHub mobile file editor (revert that cell), then merge.
 - Same branch (`auto/course-corrections`) is force-updated each run, so you
   never accumulate stacked PRs; the body always reflects the latest scrape and
   refreshes are silent — one push notification per new finding, not per day.
+  New courses and partner-list updates use that same branch. They are not
+  pushed to main. If a later run matches main again, the open PR is closed.
 - Review issues are deduped by a committed report hash
   (`state/report_hash.txt`): a persistent weak parse alarms once, not daily.
   Pipeline *breakage* alarms every run on purpose.
