@@ -45,6 +45,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add data/courses.csv data/labs.csv data/changelog.json \
+                  data/snapshot.json \
                   state/live_snapshot.json state/report_hash.txt
           git commit -m "Course corrections from Sophia public pages ($(date -u +%F))"
           git push -f origin "$BRANCH"
@@ -104,12 +105,21 @@ jobs:
         if: success() && steps.verify.outputs.outcome != 'broken'
         run: |
           git checkout main 2>/dev/null || git checkout master
+          # Drop a snapshot the verify step may have rewritten in the worktree
+          # so pull isn't blocked; --sync-snapshot rebuilds it from main's CSVs.
+          git checkout -- data/snapshot.json 2>/dev/null || true
           git pull --ff-only
+          # verified.txt is untracked until the first successful stamp, and
+          # `git diff --quiet` ignores untracked files — so the old check never
+          # committed it and /data/verified.txt 404'd. Stage first, then look
+          # at the index. Also refresh the offline snapshot if the CSVs moved.
           date -u +%F > data/verified.txt
-          if ! git diff --quiet data/verified.txt; then
+          python scripts/verify_sophia.py --sync-snapshot \
+            --csv data/courses.csv --labs-csv data/labs.csv
+          git add data/verified.txt data/snapshot.json
+          if ! git diff --cached --quiet -- data/verified.txt data/snapshot.json; then
             git config user.name  "sophiaindex-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add data/verified.txt
             git commit -m "Verified against sophia.org"
             git push
           fi

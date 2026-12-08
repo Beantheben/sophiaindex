@@ -61,9 +61,12 @@ CATALOG_URL = "https://www.sophia.org/online-courses/all-courses/"
 BASE = "https://www.sophia.org"
 UA = "sophiaindex-verifier/1.0 (+https://sophiaindex.org; contact sophiaindexinfo@gmail.com)"
 DELAY = 1.5          # seconds between requests — be polite
-TIMEOUT = 45         # was 25; Sophia stalls past 25s under load
-RETRIES = 3          # attempts per URL (1 initial + 2 retries)
-BACKOFF = 5          # seconds before first retry; doubles each time
+# (connect, read). Sophia's pages are server-rendered but stall under load;
+# a single 25s read timeout used to fail the whole course. Read is generous,
+# connect stays short so a dead socket doesn't sit there.
+TIMEOUT = (10, 60)
+RETRIES = 4          # attempts per URL (1 initial + 3 retries)
+BACKOFF = 4          # seconds before first retry; doubles each time
 MIN_CATALOG = 70     # fewer catalog URLs than this = template change = broken
 MAX_ERROR_FRAC = 0.2 # >20% of pages erroring/unparseable = broken
 
@@ -81,7 +84,7 @@ WORDNUM = {
 # it inverted Ancient Greek Philosophers' 2 into a 1 on first run).
 COUNT_RE = re.compile(
     r"\b(\d{1,2}|" + "|".join(WORDNUM) + r")\s+"
-    r"(Challenges?|Milestones?|Touchstone\s+Tasks?|Touchstones?|Activities|Activity|Lessons?)\b",
+    r"(Challenges?|Milestones?|Touchstone\s+Tasks?|Touchstones?|Knowledge\s+Checks?|Activities|Activity|Lessons?)\b",
     re.IGNORECASE,
 )
 
@@ -92,7 +95,11 @@ SENTENCE_RE = re.compile(
 )
 
 CREDITS_RE = re.compile(r"(\d+(?:\.\d+)?)\s+semester credits?", re.IGNORECASE)
-PARTNERS_RE = re.compile(r"(\d+)\s+partners accept credit transfer", re.IGNORECASE)
+# The stat block used to read "N partners accept credit transfer" as one
+# phrase. Current pages put the number in a heading and the label as
+# "partners accept credit" (no "transfer"), so either wording counts.
+PARTNERS_RE = re.compile(
+    r"(\d+)\s+partners accept credit(?:\s+transfer)?", re.IGNORECASE)
 
 FIELD_MAP = {
     "challenge": "challenges", "challenges": "challenges",
@@ -101,9 +108,13 @@ FIELD_MAP = {
     "touchstone task": "touchstone_tasks", "touchstone tasks": "touchstone_tasks",
     "activity": "activities", "activities": "activities",
     "lesson": "lessons", "lessons": "lessons",
+    "knowledge check": "knowledge_checks", "knowledge checks": "knowledge_checks",
 }
 
-STANDARD_FIELDS = ("challenges", "milestones", "touchstones")
+# knowledge_checks is part of the standard sentence (only some courses have
+# any). Zero-filling it catches a course that drops them, and matches the CSV
+# where every other course is already 0.
+STANDARD_FIELDS = ("challenges", "milestones", "touchstones", "knowledge_checks")
 LAB_FIELDS = ("activities", "lessons")
 
 
@@ -192,24 +203,28 @@ def parse_page(html):
 
 
 def get(session, url):
-    """GET with retries. Retries timeouts, connection errors and 5xx.
-    4xx (404 etc.) fails immediately — retrying a dead URL is pointless."""
+    """GET with retries and exponential backoff.
+
+    Retries timeouts, connection drops, truncated bodies, 429s and 5xx.
+    Other 4xx responses fail immediately — retrying a missing page is pointless.
+    """
     last = None
     for attempt in range(1, RETRIES + 1):
         try:
             r = session.get(url, timeout=TIMEOUT)
-        except (requests.Timeout, requests.ConnectionError) as e:
+        except requests.RequestException as e:
             last = e
         else:
             if r.status_code < 400:
                 return r
-            if r.status_code < 500:
+            if r.status_code < 500 and r.status_code != 429:
                 r.raise_for_status()          # permanent — give up now
-            last = requests.HTTPError(f"{r.status_code} Server Error: {url}")
+            last = requests.HTTPError(
+                f"{r.status_code} Server Error: {url}", response=r)
         if attempt < RETRIES:
             wait = BACKOFF * (2 ** (attempt - 1))
             print(f"       retry {attempt}/{RETRIES - 1} in {wait}s "
-                  f"— {last.__class__.__name__}")
+                  f"— {type(last).__name__}: {last}")
             time.sleep(wait)
     raise last
 
@@ -465,6 +480,47 @@ def write_report(path, findings, new, removed, live, n_weak_pages, proposed):
         fh.write("\n".join(lines) + "\n")
 
 
+def sync_public_snapshot(courses_csv, labs_csv, snapshot_path):
+    """Rewrite data/snapshot.json from the CSVs when course rows differ.
+
+    The site falls back to this file when a CSV fetch fails. It used to be a
+    hand export that drifted from the CSVs. Ratings (community hours) are not
+    in the CSVs, so an existing ratings array is kept. Returns True if the
+    file was written.
+    """
+    def rows(path):
+        with open(path, newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            return list(reader)
+
+    courses = rows(courses_csv)
+    labs = rows(labs_csv) if labs_csv and os.path.exists(labs_csv) else []
+    ratings = []
+    prev = {}
+    if os.path.exists(snapshot_path):
+        try:
+            with open(snapshot_path, encoding="utf-8") as fh:
+                prev = json.load(fh)
+            ratings = prev.get("ratings") or []
+        except Exception:
+            ratings = []
+    if (prev.get("courses") == courses and prev.get("labs") == labs
+            and (prev.get("ratings") or []) == ratings):
+        return False
+    snap = {
+        "generated": datetime.date.today().isoformat(),
+        "courses": courses,
+        "labs": labs,
+        "ratings": ratings,
+    }
+    os.makedirs(os.path.dirname(snapshot_path) or ".", exist_ok=True)
+    with open(snapshot_path, "w", encoding="utf-8") as fh:
+        json.dump(snap, fh, indent=1)
+        fh.write("\n")
+    print(f"snapshot refreshed -> {snapshot_path}")
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default="data/courses.csv")
@@ -475,8 +531,15 @@ def main():
                     help="rewrite --csv with confident corrections + slugs")
     ap.add_argument("--offline", action="store_true",
                     help="reuse saved snapshot instead of hitting the network")
+    ap.add_argument("--sync-snapshot", action="store_true",
+                    help="rewrite data/snapshot.json from the CSVs and exit")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
+    if args.sync_snapshot:
+        labs = args.labs_csv or os.path.join(args.outdir, "data", "labs.csv")
+        sync_public_snapshot(
+            args.csv, labs, os.path.join(args.outdir, "data", "snapshot.json"))
+        return
     if args.limit and args.propose:
         sys.exit("--limit is for smoke tests; refusing to --propose from a "
                  "partial scrape (unfetched courses would look 'removed').")
@@ -623,6 +686,13 @@ def main():
         emit("clean", report_changed=changed)
 
     print(f"report -> {report_path}")
+
+    # Keep the site's offline fallback aligned with the CSVs this run just
+    # checked. No-op when the rows already match, so a clean day doesn't
+    # rewrite the file.
+    labs_path = args.labs_csv or os.path.join(args.outdir, "data", "labs.csv")
+    sync_public_snapshot(
+        args.csv, labs_path, os.path.join(args.outdir, "data", "snapshot.json"))
 
 
 if __name__ == "__main__":

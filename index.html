@@ -3,15 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
 <title>Sophia Index — every Sophia course, counted</title>
-<meta name="description" content="The counts Sophia doesn't publish: exact challenges, touchstones, and milestones for all 82 courses, which ones require zero writing, how many schools accept each — plus community-reported hours. Free, no signup.">
+<meta name="description" content="Exact challenge, touchstone, and milestone counts for every Sophia course — which need no writing, how many schools accept each, and community-reported hours.">
 <link rel="canonical" href="https://sophiaindex.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sophia Index">
 <meta property="og:title" content="Every Sophia course, counted">
-<meta property="og:description" content="Exact challenge, touchstone, and milestone counts for all 82 Sophia courses. Which need zero writing. How many schools accept each. Community-reported hours. Free, no signup.">
+<meta property="og:description" content="Exact challenge, touchstone, and milestone counts for every Sophia course — which need no writing, how many schools accept each, and community-reported hours.">
 <meta property="og:url" content="https://sophiaindex.org/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sophia Index — every Sophia course, counted">
+<meta name="twitter:description" content="Exact challenge, touchstone, and milestone counts for every Sophia course — which need no writing, how many schools accept each, and community-reported hours.">
+<meta name="twitter:image" content="https://sophiaindex.org/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sophiaindex.org/#website",
+      "name": "Sophia Index",
+      "url": "https://sophiaindex.org/",
+      "description": "Exact challenge, touchstone, and milestone counts for every Sophia course, plus community-reported hours.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://sophiaindex.org/#dataset",
+      "name": "Sophia course structure index",
+      "description": "Challenge, milestone, touchstone, and credit-transfer partner counts for Sophia Learning courses, with community-reported workload.",
+      "url": "https://sophiaindex.org/",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@type": "Organization",
+        "name": "Sophia Index",
+        "url": "https://sophiaindex.org/"
+      },
+      "license": "https://sophiaindex.org/terms.html",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://sophiaindex.org/data/courses.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://sophiaindex.org/data/labs.csv"
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 <!-- favicons -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -44,7 +90,7 @@ a:hover{text-decoration:underline}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 header.site{position:sticky;top:0;z-index:20;background:rgba(25,26,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .hrow{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-.wordmark{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
+.wordmark{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text);margin:0;line-height:1.2}
 .wordmark .dot{color:var(--teal)}
 .meta{font:12px var(--mono);color:var(--muted)}
 .meta b{color:var(--text);font-weight:600}
@@ -199,10 +245,10 @@ footer.site .sep{margin:0 8px;opacity:.5}
 <header class="site">
   <div class="wrap">
     <div class="hrow">
-      <span class="wordmark">sophia<span class="dot">·</span>index</span>
+      <h1 class="wordmark">sophia<span class="dot">·</span>index</h1>
       <span class="meta">verified <b id="mVerified">—</b></span>
       <button id="btnUpdates" class="updbtn" type="button" aria-haspopup="dialog"><span class="dotnew"></span>Updates</button>
-      <span class="meta">community hours: <b id="mReported">0/82</b> courses reported</span>
+      <span class="meta">community hours: <b id="mReported">—</b> courses reported</span>
       <span class="spacer"></span>
      <a class="contactlink" href="mailto:sophiaindexinfo@gmail.com">Contact</a>
       <nav class="views" aria-label="Views">
@@ -225,7 +271,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
       <div class="keyscale"><b>Hours</b> = community median · <b>Difficulty</b> = community median on a 1–5 scale, where <b>1 = easiest</b> and <b>5 = hardest</b> · <code style="font-family:var(--mono)">n</code> = number of reports (faded until n ≥ 3)</div>
     </div>
     <div class="controls">
-      <input type="search" id="q" placeholder="Search 82 courses…" aria-label="Search courses">
+      <input type="search" id="q" placeholder="Search courses…" aria-label="Search courses">
       <select id="fCat" aria-label="Filter by category"><option value="">All categories</option></select>
       <select id="fCr" aria-label="Filter by credits"><option value="">Any credits</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
       <label class="toggle" id="tZero"><input type="checkbox" id="cbZero">No writing (0 touchstones)</label>
@@ -289,7 +335,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
       <p>You. Every hours figure is the <b>median</b> of community reports for that course, with <code>n</code> shown so you can judge it. Figures with fewer than 3 reports are shown faded. Report yours with the button above — it takes 30 seconds and is anonymous.</p>
       <h3>Accuracy</h3>
       <p>Counts describe the <b>current</b> version of each course as listed in Sophia's catalog. Sophia revises courses; if you enrolled a while ago your dashboard may differ. Assignment counts are structure, not effort — a course with 8 assignments can be slower than one with 20 if three of them are essays. That's what the hours column is for.</p>
-      <p>Data lives in a public sheet and updates on this page automatically. Last verified date is in the header. Spot an error? Report it through the same form.</p>
+      <p>Course counts are checked against Sophia's public catalog and stored with this site. Hours come from the community form and update on this page automatically. Last verified date is in the header. Spot an error? Report it through the same form.</p>
     </div></div>
   </section>
 </main>
@@ -306,7 +352,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
 </footer>
 
 <script data-goatcounter="https://sophiaidx.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function(){
 "use strict";
@@ -388,6 +434,7 @@ function applyData(courses,labs,ratings){
   var total=S.courses.length+S.labs.length, rep=0;
   S.courses.concat(S.labs).forEach(function(r){var g=S.ratings[r.course_name]; if(g&&g.n>0) rep++;});
   document.getElementById("mReported").textContent = rep+"/"+total;
+  document.getElementById("q").placeholder = "Search " + S.courses.length + " courses…";
   buildCatFilter(); render(); renderTiers(); renderUpdates();
 }
 function load(){
