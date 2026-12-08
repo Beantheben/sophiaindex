@@ -10,8 +10,10 @@ The page is vanilla HTML, CSS, and JavaScript. There is no build step. GitHub Pa
 |---|---|
 | `data/courses.csv` | Source of truth for standard courses |
 | `data/labs.csv` | Source of truth for lab courses |
-| `data/changelog.json` | Dated corrections and courses noticed on Sophia |
+| `data/changelog.json` | Dated corrections and courses the verifier added |
+| `data/partners.json` | Partner schools and the courses their public transfer pages list. Rebuilt by `scripts/collect_partners.py` |
 | `data/snapshot.json` | Offline fallback if a CSV fetch fails. Rebuilt from the CSVs by the verifier when they differ |
+| `courses/<slug>/index.html` | One static page per course. Rewritten by `scripts/generate_course_pages.py` whenever the CSVs or partner file change. Commit the HTML; GitHub Pages does not build it |
 | `data/verified.txt` | Date of the last successful check against sophia.org. The header prefers this over per-row dates |
 | `state/live_snapshot.json` | The verifier's last parse. Not shown on the site |
 
@@ -21,9 +23,11 @@ Community hours and difficulty still come from a published Google Sheet fed by t
 
 `.github/workflows/verify.yml` runs `scripts/verify_sophia.py` daily (about 09:17 UTC) and on demand. The script reads Sophia's public catalog and course pages.
 
-- A high-confidence count change opens or refreshes a pull request on `auto/course-corrections`. Nothing in the CSVs changes on the live site until that PR is merged.
-- A new course, a course that disappeared, or a page the parser does not trust becomes a review issue. Those are not auto-applied.
-- After a successful run the workflow commits `data/verified.txt` (and `data/snapshot.json` when the CSVs and the fallback have drifted).
+- A high-confidence count change opens or refreshes one pull request on `auto/course-corrections`. Nothing in the CSVs changes on the live site until that PR is merged.
+- A new course is added on that same pull request when the public page and the syllabus PDF yield every field the CSV needs (code, ACE id, counts, credits, units, partner total, and whether the final milestone is separate). The pull request also regenerates `courses/<slug>/` and `sitemap.xml`. If any of those fields cannot be read, the course is not guessed: the run opens an issue instead, and it does not push the course to `main`.
+- A course that disappears from the catalog is reported and is not deleted.
+- Partner transfer lists are re-read from each school's public Sophia page. When they change, the same pull request carries `data/partners.json` and the regenerated course pages. An open pull request is updated in place rather than replaced with a second one.
+- After a successful run with nothing to review, the workflow commits `data/verified.txt` on `main` (and `data/snapshot.json` when the CSVs and the fallback have drifted). That commit does not add courses.
 
 Details, the mobile review path, and what the script refuses to guess are in [RUNBOOK.md](RUNBOOK.md).
 
@@ -44,4 +48,11 @@ pip install requests beautifulsoup4
 python3 scripts/verify_sophia.py --csv data/courses.csv --labs-csv data/labs.csv
 ```
 
-`--propose` rewrites the CSVs with confident corrections. `--sync-snapshot` only refreshes `data/snapshot.json`.
+`--propose` rewrites the CSVs with confident corrections and appends a new course when its page and syllabus are complete. `--sync-snapshot` only refreshes `data/snapshot.json`.
+
+```bash
+python3 scripts/collect_partners.py --dry-run   # fetch school lists, do not write
+python3 scripts/generate_course_pages.py        # rewrite courses/ and sitemap.xml
+```
+
+School lists on the site are what each partner publishes. A course under “without transfer equivalency” is not shown as accepted. Schools that are not partners are searchable, and the page says Sophia does not publish a course list for them. Students still have to confirm with the registrar.

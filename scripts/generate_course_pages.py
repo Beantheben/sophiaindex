@@ -1,0 +1,613 @@
+#!/usr/bin/env python3
+"""
+generate_course_pages.py — Write one static page per course and refresh sitemap.xml.
+
+GitHub Pages serves the repository with no build. This script is the build:
+run it whenever data/courses.csv, data/labs.csv, or data/partners.json changes,
+and commit the HTML. The daily workflow does that inside the review pull request.
+
+    python3 scripts/generate_course_pages.py
+    python3 scripts/generate_course_pages.py --dry-run   # print the plan, write nothing
+
+Pages live at courses/<sophia_slug>/index.html so the public URL is
+/courses/<slug>/. A slug that leaves the CSV is deleted here so a retired
+URL does not keep serving stale counts.
+"""
+
+import argparse
+import csv
+import datetime
+import html
+import json
+import os
+import re
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://sophiaindex.org"
+COURSES_DIR = "courses"
+SITEMAP = "sitemap.xml"
+
+# Display category -> Sophia catalog path segment. Labs are filed under science.
+CATEGORY_PATH = {
+    "Business": "business",
+    "Career Success": "career-success",
+    "Computer Science and IT": "computer-science-and-it",
+    "English and Communication": "english-and-communication",
+    "Humanities": "humanities",
+    "Language": "language",
+    "Math": "math",
+    "Science": "science",
+    "Social Science": "social-science",
+}
+
+CSP = (
+    "default-src 'self'; base-uri 'self'; object-src 'none'; "
+    "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src 'self' https://fonts.gstatic.com data:; "
+    "img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; "
+    "connect-src 'self' https://docs.google.com https://*.googleusercontent.com "
+    "https://sophiaidx.goatcounter.com https://gc.zgo.at; "
+    "form-action 'self' https://docs.google.com"
+)
+
+STATIC_URLS = [
+    f"{SITE}/",
+    f"{SITE}/privacy.html",
+    f"{SITE}/terms.html",
+]
+
+
+def norm(s):
+    s = (s or "").lower().strip().replace("&", "and").replace("’", "'")
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    s = re.sub(r"\s+", " ", s)
+    s = re.sub(r"\biii\b", "3", s)
+    s = re.sub(r"\bii\b", "2", s)
+    s = re.sub(r"\bi\b", "1", s)
+    return s.strip()
+
+
+def read_csv(path):
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def esc(s):
+    return html.escape("" if s is None else str(s), quote=True)
+
+
+def slug_ok(slug):
+    return bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug or ""))
+
+
+def sophia_url(row, kind):
+    slug = row["sophia_slug"]
+    if kind == "lab":
+        section = "science"
+    else:
+        section = CATEGORY_PATH.get(row.get("category") or "")
+    if not section:
+        return "https://www.sophia.org/online-courses/all-courses/"
+    return f"https://www.sophia.org/online-courses/{section}/{slug}/"
+
+
+def load_partners(path):
+    if not path or not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def match_school(school, row):
+    """'accepts', 'declined', or None. ACE id wins; the course name is the fallback."""
+    ace = (row.get("ace_id") or "").strip()
+    name = norm(row.get("course_name"))
+
+    def hit(items):
+        for item in items or []:
+            if ace and item.get("ace") == ace:
+                return item
+            if name and norm(item.get("name")) == name:
+                return item
+        return None
+
+    found = hit(school.get("accepts"))
+    if found:
+        return "accepts", found
+    found = hit(school.get("declined"))
+    if found:
+        return "declined", found
+    return None, None
+
+
+def schools_for(row, partners):
+    accepts, declined = [], []
+    if not partners:
+        return accepts, declined
+    for school in partners.get("schools") or []:
+        if not school.get("partner"):
+            continue
+        kind, item = match_school(school, row)
+        if not kind:
+            continue
+        entry = {
+            "name": school.get("name") or "",
+            "state": school.get("state") or "",
+            "url": school.get("url") or "",
+            "equiv": (item or {}).get("equiv") or "",
+        }
+        (accepts if kind == "accepts" else declined).append(entry)
+    accepts.sort(key=lambda s: s["name"].lower())
+    declined.sort(key=lambda s: s["name"].lower())
+    return accepts, declined
+
+
+def num(v):
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return None
+
+
+def count_phrase(value, singular, plural):
+    n = num(value)
+    if n is None:
+        return f"— {plural}"
+    return f"{n} {singular if n == 1 else plural}"
+
+
+def meta_description(row, kind, n_accept):
+    name = row["course_name"]
+    code = row.get("course_code") or ""
+    credits = row.get("credits") or ""
+    partners = row.get("transfer_partners") or ""
+    if kind == "lab":
+        body = (
+            f"{name} ({code}) is a {credits}-credit Sophia lab: "
+            f"{count_phrase(row.get('lessons'), 'lesson', 'lessons')}, "
+            f"{count_phrase(row.get('activities'), 'activity', 'activities')}, "
+            f"{count_phrase(row.get('touchstones'), 'touchstone', 'touchstones')}, no exams."
+        )
+    else:
+        kc = num(row.get("knowledge_checks")) or 0
+        kc_bit = f", {count_phrase(kc, 'knowledge check', 'knowledge checks')}" if kc else ""
+        body = (
+            f"{name} ({code}) is a {credits}-credit Sophia course: "
+            f"{count_phrase(row.get('challenges'), 'challenge', 'challenges')}, "
+            f"{count_phrase(row.get('touchstones'), 'touchstone', 'touchstones')}, "
+            f"{count_phrase(row.get('milestones'), 'milestone', 'milestones')}{kc_bit}."
+        )
+    school = f" {n_accept} schools list it as accepted."
+    confirm = " Confirm with your registrar."
+    text = body + school + confirm
+    if len(text) <= 170:
+        return text
+    shorter = body.replace(f" ({code})", "", 1)
+    text = shorter + school + confirm
+    if len(text) <= 170:
+        return text
+    return (shorter + confirm).strip()
+
+
+def page_title(row, kind):
+    name = row["course_name"]
+    if kind == "lab":
+        detail = f"{count_phrase(row.get('touchstones'), 'touchstone', 'touchstones')}, {count_phrase(row.get('activities'), 'activity', 'activities')}"
+    else:
+        detail = f"{count_phrase(row.get('touchstones'), 'touchstone', 'touchstones')}, {count_phrase(row.get('challenges'), 'challenge', 'challenges')}"
+    return f"{name}: {detail} — Sophia Index"
+
+
+def json_ld(row, kind, url, description, sophia):
+    credits = num(row.get("credits"))
+    course = {
+        "@type": "Course",
+        "@id": url + "#course",
+        "name": row["course_name"],
+        "description": description,
+        "url": url,
+        "courseCode": row.get("course_code") or None,
+        "identifier": row.get("ace_id") or None,
+        "provider": {
+            "@type": "EducationalOrganization",
+            "name": "Sophia Learning",
+            "url": "https://www.sophia.org/",
+            "sameAs": sophia,
+        },
+        "mainEntityOfPage": url,
+    }
+    if credits is not None:
+        course["numberOfCredits"] = credits
+    if row.get("category"):
+        course["about"] = row["category"]
+    course = {k: v for k, v in course.items() if v not in (None, "")}
+    graph = [
+        {
+            "@type": "WebPage",
+            "@id": url + "#webpage",
+            "url": url,
+            "name": page_title(row, kind),
+            "description": description,
+            "isPartOf": {"@id": SITE + "/#website"},
+            "about": {"@id": url + "#course"},
+            "inLanguage": "en",
+            "breadcrumb": {"@id": url + "#breadcrumb"},
+        },
+        course,
+        {
+            "@type": "BreadcrumbList",
+            "@id": url + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Sophia Index", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": row["course_name"], "item": url},
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph},
+                      ensure_ascii=True, indent=2)
+
+
+def stat(label, value, extra_class=""):
+    classes = "val" + (f" {extra_class}" if extra_class else "")
+    shown = "—" if value is None or str(value).strip() == "" else str(value)
+    return (
+        f'<div class="stat"><span class="lbl">{esc(label)}</span>'
+        f'<span class="{classes}">{esc(shown)}</span></div>'
+    )
+
+
+def render_page(row, kind, partners):
+    slug = row["sophia_slug"]
+    url = f"{SITE}/courses/{slug}/"
+    accepts, declined = schools_for(row, partners)
+    description = meta_description(row, kind, len(accepts))
+    title = page_title(row, kind)
+    sophia = sophia_url(row, kind)
+    collected = (partners or {}).get("collected") or ""
+    retired = (row.get("retired") or "").upper() == "Y"
+    touchstones = num(row.get("touchstones"))
+    ts_class = "zero" if touchstones == 0 else ""
+
+    if kind == "lab":
+        thresh = row.get("pass_threshold") or ""
+        stats = [
+            stat("Credits", row.get("credits") or "—"),
+            stat("Units", row.get("units") or "—"),
+            stat("Lessons", row.get("lessons") or "—"),
+            stat("Activities", row.get("activities") or "—"),
+            stat("Touchstones", row.get("touchstones") or "—", ts_class),
+            stat("Pass threshold", (thresh + "%") if thresh else "—"),
+            stat("Partners on Sophia's page", row.get("transfer_partners") or "—"),
+        ]
+        structure = (
+            "<p class=\"note\">Labs are separate 1-credit, pass/fail enrollments. "
+            "They use lessons and activities instead of challenges and milestones, and they have no final exam. "
+            "A touchstone is a written or project assignment.</p>"
+        )
+    else:
+        kc = num(row.get("knowledge_checks")) or 0
+        stats = [
+            stat("Credits", row.get("credits") or "—"),
+            stat("Units", row.get("units") or "—"),
+            stat("Challenges", row.get("challenges") or "—"),
+            stat("Touchstones", row.get("touchstones") or "—", ts_class),
+            stat("Milestones", row.get("milestones") or "—"),
+            stat("Separate final", row.get("standalone_final") or "—"),
+            stat("Pass threshold", (row.get("pass_threshold") or "—") + ("%" if row.get("pass_threshold") else "")),
+            stat("Partners on Sophia's page", row.get("transfer_partners") or "—"),
+        ]
+        if kc:
+            stats.insert(5, stat("Knowledge checks", str(kc)))
+        structure = (
+            "<p class=\"note\">A <b>challenge</b> is a short multiple-choice quiz. "
+            "A <b>milestone</b> is a unit exam. A <b>touchstone</b> is written or project work "
+            "(the part you cannot speed through). Counts describe the current catalog version.</p>"
+        )
+
+    ids = " · ".join(p for p in [
+        row.get("course_code") or "",
+        row.get("ace_id") or "",
+        row.get("category") or ("Lab" if kind == "lab" else ""),
+        ("verified " + row["last_verified"]) if row.get("last_verified") else "",
+    ] if p)
+
+    if retired:
+        banner = '<p class="banner">Sophia no longer lists this course in the public catalog. Counts are the last version this index recorded.</p>'
+    else:
+        banner = ""
+
+    school_items = []
+    for s in accepts:
+        where = f" <span class=\"state\">· {esc(s['state'])}</span>" if s["state"] else ""
+        equiv = f'<span class="equiv">Transfers as {esc(s["equiv"])}</span>' if s["equiv"] else '<span class="equiv">Accepted — equivalency not printed on the page</span>'
+        link = ""
+        if s["url"]:
+            link = f' <a class="ext" href="{esc(s["url"])}" rel="noopener nofollow">School page</a>'
+        school_items.append(
+            f'<li data-name="{esc(s["name"].lower())}"><span class="sn">{esc(s["name"])}</span>{where}'
+            f'{link}<br>{equiv}</li>'
+        )
+    school_html = "\n".join(school_items) or '<li class="empty">No partner transfer page currently lists this course as accepted.</li>'
+
+    declined_blob = json.dumps(
+        [{"name": s["name"], "state": s["state"]} for s in declined],
+        ensure_ascii=True,
+    ).replace("<", "\\u003c")
+
+    fresh = ""
+    if collected:
+        fresh = (
+            f"School lists were collected from Sophia on {esc(collected)}. "
+            "The daily check updates them when a transfer page changes. "
+        )
+    disclaimer = (
+        f"<p class=\"disclaimer\">{fresh}"
+        "A school is listed here only when its own Sophia transfer page puts this course in the "
+        "equivalency table. The partner number on Sophia's course page is a separate count and "
+        "can be higher or lower. "
+        f"{len(declined)} partner page"
+        f"{'' if len(declined) == 1 else 's'} list this course under "
+        "“without transfer equivalency,” which means Sophia does not currently show an established "
+        "agreement — the school may still review it. "
+        "This is not an official evaluation. Confirm with your registrar before you enroll.</p>"
+    )
+
+    ld = json_ld(row, kind, url, description, sophia)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sophia Index">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{SITE}/og-card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{ld}
+</script>
+<style>
+:root{{
+  --base:#191A1A; --panel:#202222; --panel2:#26292A; --border:#2D2F2F;
+  --text:#E8E8E6; --muted:#8D9191; --teal:#20B8CD; --teal-dim:#1A8D9D;
+  --amber:#D9A441; --radius:12px;
+  --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}}
+*{{box-sizing:border-box}}
+html{{color-scheme:dark}}
+body{{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}}
+a{{color:var(--teal);text-decoration:none}}
+a:hover{{text-decoration:underline}}
+:focus-visible{{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}}
+@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
+.wrap{{max-width:820px;margin:0 auto;padding:0 16px}}
+header.site{{position:sticky;top:0;z-index:20;background:rgba(25,26,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}}
+.hrow{{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}}
+.wordmark{{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}}
+.wordmark .dot{{color:var(--teal)}}
+.wordmark:hover{{text-decoration:none}}
+nav{{margin-left:auto;display:flex;gap:14px;font:600 13px var(--sans)}}
+nav a{{color:var(--muted)}}
+nav a:hover{{color:var(--text);text-decoration:none}}
+.crumb{{margin:22px 0 0;font:12px var(--mono);color:var(--muted)}}
+h1{{margin:8px 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.15}}
+.ids{{font:12.5px var(--mono);color:var(--muted);margin:0 0 16px}}
+.banner{{margin:0 0 14px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px}}
+.stats{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 14px}}
+.stat{{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}}
+.stat .lbl{{display:block;color:var(--muted);font:11.5px var(--sans);letter-spacing:.02em}}
+.stat .val{{font:600 18px var(--mono);font-variant-numeric:tabular-nums}}
+.stat .val.zero{{color:var(--teal)}}
+.note{{color:#c9cbc9;font-size:14.5px;margin:0 0 14px}}
+.note b{{color:var(--text)}}
+.links{{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 22px;font:600 13.5px var(--sans)}}
+section.schools{{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 18px;margin-bottom:28px}}
+section.schools h2{{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}}
+.disclaimer{{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px}}
+input[type=search]{{width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;margin:0 0 12px}}
+ul.schools{{list-style:none;margin:0;padding:0}}
+ul.schools li{{padding:9px 0;border-top:1px solid var(--border);font-size:14px}}
+ul.schools li.empty{{color:var(--muted);border-top:none}}
+ul.schools .sn{{font-weight:600}}
+ul.schools .state,.equiv{{color:var(--muted);font-size:13px}}
+ul.schools .ext{{font:600 12px var(--sans);margin-left:8px}}
+#school-miss{{display:none;margin:8px 0 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;color:#c9cbc9;font-size:13.5px}}
+#school-miss.show{{display:block}}
+footer.site{{padding:10px 0 36px;color:var(--muted);font-size:12.5px;text-align:center}}
+footer.site a{{margin:0 6px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="hrow">
+      <a class="wordmark" href="/">sophia<span class="dot">·</span>index</a>
+      <nav aria-label="Site">
+        <a href="/">All courses</a>
+        <a href="/?view=school">Does my school accept this?</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="/">Sophia Index</a> · {esc(row["course_name"])}</p>
+  <h1>{esc(row["course_name"])}</h1>
+  <p class="ids">{esc(ids)}</p>
+  {banner}
+  <div class="stats">
+    {''.join(stats)}
+  </div>
+  {structure}
+  <p class="links"><a href="{esc(sophia)}" rel="noopener nofollow">View on Sophia</a><a href="/">Back to the index</a><a href="#schools">Schools that accept it</a></p>
+  <section class="schools" id="schools">
+    <h2>Schools whose transfer page accepts this</h2>
+    {disclaimer}
+    <input type="search" id="school-q" placeholder="Search these schools…" aria-label="Search schools that accept this course">
+    <ul class="schools" id="accept-list">
+      {school_html}
+    </ul>
+    <p id="school-miss" role="status"></p>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <a href="/terms.html">Terms of Use</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <div>sophiaindex.org · free, no signup, no ads · not affiliated with Sophia Learning</div>
+  </div>
+</footer>
+<script type="application/json" id="declined-schools">{declined_blob}</script>
+<script>
+(function(){{
+"use strict";
+var q = document.getElementById("school-q");
+var list = document.getElementById("accept-list");
+var miss = document.getElementById("school-miss");
+var items = [].slice.call(list.querySelectorAll("li[data-name]"));
+var declined = [];
+try {{ declined = JSON.parse(document.getElementById("declined-schools").textContent || "[]"); }} catch (e) {{}}
+function show(text){{ miss.textContent = text; miss.classList.add("show"); }}
+function hide(){{ miss.textContent = ""; miss.classList.remove("show"); }}
+q.addEventListener("input", function(){{
+  var needle = q.value.trim().toLowerCase();
+  var n = 0;
+  items.forEach(function(li){{
+    var on = !needle || li.getAttribute("data-name").indexOf(needle) >= 0;
+    li.hidden = !on;
+    if (on) n++;
+  }});
+  if (!needle || n) {{ hide(); return; }}
+  var hit = declined.filter(function(s){{ return (s.name || "").toLowerCase().indexOf(needle) >= 0; }});
+  if (hit.length) {{
+    var name = hit.length === 1 ? hit[0].name : (hit.length + " schools");
+    show(name + (hit.length === 1 ? " lists" : " list") + " this course under “without transfer equivalency.” Sophia is not showing an established agreement. The school may still review it — confirm with the registrar.");
+  }} else {{
+    show("No partner transfer page on this list matches that name. Not being listed is not a rejection: Sophia’s course page counts partners separately, and schools that are not partners have no public course list. Confirm with the registrar.");
+  }}
+}});
+}})();
+</script>
+<script data-goatcounter="https://sophiaidx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
+"""
+
+
+def sitemap(rows):
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc in STATIC_URLS:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{loc}</loc>")
+        lines.append("  </url>")
+    for row in rows:
+        slug = row["sophia_slug"]
+        lines.append("  <url>")
+        lines.append(f"    <loc>{SITE}/courses/{slug}/</loc>")
+        verified = row.get("last_verified") or ""
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", verified):
+            lines.append(f"    <lastmod>{verified}</lastmod>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def load_rows(root):
+    courses = read_csv(os.path.join(root, "data", "courses.csv"))
+    labs = read_csv(os.path.join(root, "data", "labs.csv"))
+    rows = []
+    seen = set()
+    for row, kind in [(r, "course") for r in courses] + [(r, "lab") for r in labs]:
+        slug = (row.get("sophia_slug") or "").strip()
+        if not slug_ok(slug):
+            raise SystemExit(f"Refusing slug {slug!r} on {row.get('course_name')}")
+        if slug in seen:
+            raise SystemExit(f"Duplicate sophia_slug {slug}")
+        seen.add(slug)
+        row = dict(row)
+        row["_kind"] = kind
+        rows.append(row)
+    rows.sort(key=lambda r: r["sophia_slug"])
+    return rows
+
+
+def generate(root, dry_run=False):
+    os.chdir(root)
+    rows = load_rows(root)
+    partners = load_partners(os.path.join(root, "data", "partners.json"))
+    wanted = {r["sophia_slug"] for r in rows}
+    course_root = os.path.join(root, COURSES_DIR)
+    existing = set()
+    if os.path.isdir(course_root):
+        existing = {name for name in os.listdir(course_root)
+                    if os.path.isdir(os.path.join(course_root, name))}
+    stale = sorted(existing - wanted)
+    print(f"courses={len(rows)} partners={'yes' if partners else 'no'} stale={len(stale)}")
+    if dry_run:
+        for slug in stale:
+            print(f"would remove courses/{slug}/")
+        print(f"would write {len(rows)} pages and {SITEMAP}")
+        return
+    for slug in stale:
+        shutil.rmtree(os.path.join(course_root, slug))
+        print(f"removed courses/{slug}/")
+    for row in rows:
+        slug = row["sophia_slug"]
+        dest_dir = os.path.join(course_root, slug)
+        os.makedirs(dest_dir, exist_ok=True)
+        body = render_page(row, row["_kind"], partners)
+        path = os.path.join(dest_dir, "index.html")
+        # Avoid touching mtime when the bytes already match, so a clean
+        # regen does not look like a change to every tool that watches files.
+        prev = ""
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                prev = fh.read()
+        if prev != body:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(body)
+    sm = sitemap(rows)
+    sm_path = os.path.join(root, SITEMAP)
+    prev_sm = ""
+    if os.path.exists(sm_path):
+        with open(sm_path, encoding="utf-8") as fh:
+            prev_sm = fh.read()
+    if prev_sm != sm:
+        with open(sm_path, "w", encoding="utf-8") as fh:
+            fh.write(sm)
+    print(f"wrote {len(rows)} course pages and {SITEMAP}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=ROOT)
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+    generate(args.root, dry_run=args.dry_run)
+
+
+if __name__ == "__main__":
+    main()

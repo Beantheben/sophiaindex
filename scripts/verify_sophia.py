@@ -19,6 +19,12 @@ Design rules:
     (standard: challenges/milestones/touchstones; lab: activities/touchstones).
   * Fail loudly: if the catalog yields fewer than MIN_CATALOG courses or too
     many pages fail to parse, exit 2 so CI alarms.
+  * A course that is on Sophia but missing from the CSV is added (--propose)
+    only when the requirements sentence, credits, partner count, and the
+    syllabus PDF (course code, ACE id, unit count, and whether the final
+    milestone is separate) all parse. Anything short of that is reported
+    and left for a human. Courses that disappear from the catalog are
+    reported and never deleted.
 
 Outputs (relative to --outdir):
   state/live_snapshot.json   raw parse results per course (verifier state)
@@ -59,6 +65,20 @@ except ImportError:
 
 CATALOG_URL = "https://www.sophia.org/online-courses/all-courses/"
 BASE = "https://www.sophia.org"
+# Catalog path segment -> the category label stored in courses.csv.
+# Built from the public catalog on 2026-12-08. An unknown segment is a
+# reason to leave a new course for review rather than invent a label.
+CATEGORY_LABELS = {
+    "business": "Business",
+    "science": "Science",
+    "computer-science-and-it": "Computer Science and IT",
+    "social-science": "Social Science",
+    "career-success": "Career Success",
+    "humanities": "Humanities",
+    "english-and-communication": "English and Communication",
+    "math": "Math",
+    "language": "Language",
+}
 UA = "sophiaindex-verifier/1.0 (+https://sophiaindex.org; contact sophiaindexinfo@gmail.com)"
 DELAY = 1.5          # seconds between requests — be polite
 # (connect, read). Sophia's pages are server-rendered but stall under load;
@@ -191,6 +211,21 @@ def parse_page(html):
     pm = PARTNERS_RE.search(text)
     if pm:
         extras["transfer_partners"] = int(pm.group(1))
+    if confident and scope:
+        tm = re.search(r"(\d{2,3})\s*%", scope)
+        if tm:
+            extras["pass_threshold"] = int(tm.group(1))
+
+    syllabus_url = ""
+    pdf = soup.select_one(".pdf-url")
+    if pdf:
+        syllabus_url = " ".join(pdf.get_text(" ").split())
+    if not syllabus_url:
+        node = soup.find(attrs={"data-syllabus": True})
+        if node and node.get("data-syllabus"):
+            syllabus_url = node["data-syllabus"].strip()
+    h1 = soup.find("h1")
+    page_name = " ".join(h1.get_text(" ").split()) if h1 else ""
 
     return {
         "counts": counts,
@@ -199,6 +234,8 @@ def parse_page(html):
         "ambiguous_fields": ambiguous,
         "schema": schema,
         "evidence": (scope or "")[:200],
+        "syllabus_url": syllabus_url,
+        "page_name": page_name,
     }
 
 
@@ -249,7 +286,7 @@ def scrape_catalog(session):
         if not label or len(label) < 3:
             label = slug.replace("-", " ").title()
         url = href if href.startswith("http") else BASE + "/" + "/".join(parts) + "/"
-        found.setdefault(slug, {"url": url, "name": label})
+        found.setdefault(slug, {"url": url, "name": label, "category": parts[1]})
     return found
 
 
@@ -269,7 +306,11 @@ def fetch_all(limit=0):
     slugs = list(catalog)[:limit] if limit else list(catalog)
     for i, slug in enumerate(slugs, 1):
         url = catalog[slug]["url"]
-        entry = {"url": url, "name": catalog[slug]["name"]}
+        entry = {
+            "url": url,
+            "name": catalog[slug]["name"],
+            "category_slug": catalog[slug].get("category") or "",
+        }
         try:
             r = get(session, url)
             entry.update(parse_page(r.text))
@@ -395,6 +436,282 @@ def apply_corrections(local_rows, fieldnames, findings, matches, live, slug_col)
     return fieldnames, applied
 
 
+def parse_syllabus(text):
+    """Course code, ACE id, unit count, and separate-final flag from a syllabus PDF.
+
+    Returns a dict. Missing pieces are blank/None — the caller decides whether
+    that is enough to add a row. Unit numbers are read only from the
+    competencies section, and only when they are 1..N with no gaps.
+    """
+    text = text or ""
+    code, ace, name = "", "", ""
+    m = re.search(r"\b([A-Z]{2,8}\d{3,4})\s*:\s*([^\n(]+)", text)
+    if m:
+        code = m.group(1)
+        name = " ".join(m.group(2).split())
+        name = re.sub(r"\s*ACE recommends.*$", "", name, flags=re.I).strip(" -")
+    # Standard syllabi say "ACE ID: SOPH-0032". Lab syllabi put the id in
+    # parentheses on the recommendation line: "(SOPH-0067)".
+    m = re.search(r"ACE ID:\s*(SOPH-\d+)", text, re.I)
+    if not m:
+        m = re.search(r"\((SOPH-\d+)\)", text, re.I)
+    if m:
+        ace = m.group(1).upper()
+    section = text
+    marker = "COURSE COMPETENCIES AND TOPICS"
+    if marker in text:
+        section = text.split(marker, 1)[1]
+    nums = []
+    for raw in re.findall(r"(?:^|\n)\s*(\d{1,2})\.\s+\S", section):
+        n = int(raw)
+        if n not in nums:
+            nums.append(n)
+    units = None
+    if nums and nums == list(range(1, nums[-1] + 1)) and 1 <= nums[-1] <= 12:
+        units = nums[-1]
+    if re.search(r"\bFinal Milestone\b", text):
+        standalone = "Y"
+    elif re.search(r"\bMilestones\b", text):
+        standalone = "N"
+    else:
+        standalone = None
+    return {
+        "course_code": code,
+        "ace_id": ace,
+        "syllabus_name": name,
+        "units": units,
+        "standalone_final": standalone,
+    }
+
+
+def display_name(entry, syllabus):
+    page = (entry.get("page_name") or "").strip()
+    if page and len(page) <= 80 and "sophia" not in page.lower():
+        return page
+    if syllabus.get("syllabus_name"):
+        return syllabus["syllabus_name"]
+    return (entry.get("name") or "").strip()
+
+
+def whole_number(value):
+    number = float(value)
+    return str(int(number)) if number == int(number) else str(number)
+
+
+def assess_new_course(slug, entry, syllabus):
+    """Return (kind, missing, name). kind is 'standard', 'lab', or None.
+
+    missing is every fact the CSV row needs that this run could not read.
+    An empty missing list is the only case that may append a row.
+    """
+    schema = entry.get("schema")
+    kind = "lab" if schema == "lab" else ("standard" if schema == "standard" else None)
+    missing = []
+    if entry.get("error"):
+        missing.append("page fetch")
+    if not entry.get("confident"):
+        missing.append("requirements sentence")
+    if kind is None:
+        missing.append("assessment schema")
+    counts = entry.get("counts") or {}
+    extras = entry.get("extras") or {}
+    if "credits" not in extras:
+        missing.append("credits")
+    if "transfer_partners" not in extras:
+        missing.append("transfer_partners")
+    if "pass_threshold" not in extras:
+        missing.append("pass_threshold")
+    if not syllabus.get("course_code"):
+        missing.append("course_code")
+    if not syllabus.get("ace_id"):
+        missing.append("ace_id")
+    if not syllabus.get("units"):
+        missing.append("units")
+    if kind == "standard" and not syllabus.get("standalone_final"):
+        missing.append("standalone_final")
+    if kind == "standard" and not CATEGORY_LABELS.get(entry.get("category_slug") or ""):
+        missing.append("category")
+    needed = (("lessons", "activities", "touchstones") if kind == "lab"
+              else ("challenges", "milestones", "touchstones"))
+    if kind:
+        for field in needed:
+            if field not in counts:
+                missing.append(field)
+    if not display_name(entry, syllabus):
+        missing.append("course_name")
+    # de-dupe, keep order
+    seen = set()
+    missing = [m for m in missing if not (m in seen or seen.add(m))]
+    return kind, missing, display_name(entry, syllabus)
+
+
+def row_for_new_course(slug, entry, syllabus, kind, name, fieldnames):
+    counts = entry.get("counts") or {}
+    extras = entry.get("extras") or {}
+    today = datetime.date.today().isoformat()
+    values = {
+        "course_code": syllabus["course_code"],
+        "ace_id": syllabus["ace_id"],
+        "course_name": name,
+        "last_verified": today,
+        "credits": whole_number(extras["credits"]),
+        "retired": "N",
+        "units": str(syllabus["units"]),
+        "touchstones": str(counts.get("touchstones", 0)),
+        "pass_threshold": str(extras["pass_threshold"]),
+        "transfer_partners": str(extras["transfer_partners"]),
+        "sophia_slug": slug,
+    }
+    if kind == "standard":
+        values.update({
+            "category": CATEGORY_LABELS[entry["category_slug"]],
+            "challenges": str(counts.get("challenges", 0)),
+            "knowledge_checks": str(counts.get("knowledge_checks", 0)),
+            "milestones": str(counts.get("milestones", 0)),
+            "standalone_final": syllabus["standalone_final"],
+        })
+    else:
+        values.update({
+            "lessons": str(counts.get("lessons", 0)),
+            "activities": str(counts.get("activities", 0)),
+        })
+    return {key: values.get(key, "") for key in fieldnames}
+
+
+def append_csv_row(path, fieldnames, row):
+    needs_nl = False
+    if os.path.exists(path) and os.path.getsize(path):
+        with open(path, "rb") as fh:
+            fh.seek(-1, os.SEEK_END)
+            needs_nl = fh.read(1) not in (b"\n", b"\r")
+    with open(path, "a", newline="", encoding="utf-8") as fh:
+        if needs_nl:
+            fh.write("\n")
+        writer = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n",
+                                extrasaction="ignore")
+        writer.writerow(row)
+
+
+def fetch_syllabus_text(session, url):
+    from io import BytesIO
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        raise RuntimeError("pypdf is not installed")
+    pdf = get(session, url).content
+    if not pdf.startswith(b"%PDF"):
+        raise RuntimeError("syllabus URL did not return a PDF")
+    reader = PdfReader(BytesIO(pdf))
+    return "\n".join((page.extract_text() or "") for page in reader.pages)
+
+
+def dataset_for(datasets, kind):
+    for ds in datasets:
+        fields = ds["fieldnames"]
+        if kind == "lab" and "lessons" in fields:
+            return ds
+        if kind == "standard" and "challenges" in fields:
+            return ds
+    return None
+
+
+def known_ids(datasets):
+    aces, slugs, names = set(), set(), set()
+    for ds in datasets:
+        for row in ds["rows"]:
+            if row.get("ace_id"):
+                aces.add(row["ace_id"].strip())
+            if row.get("sophia_slug"):
+                slugs.add(row["sophia_slug"].strip())
+            if row.get("course_name"):
+                names.add(norm(row["course_name"]))
+    return aces, slugs, names
+
+
+def add_new_courses(datasets, new_slugs, live, offline):
+    """Append CSV rows for new courses whose facts all parsed.
+
+    Returns (added, undetermined). added items carry the row that was written.
+    Undetermined items are the ones a human still has to resolve; nothing was
+    written for them. offline skips the syllabus download and reports that.
+    """
+    added, undetermined = [], []
+    if not new_slugs:
+        return added, undetermined
+    session = None
+    if not offline:
+        session = requests.Session()
+        session.headers["User-Agent"] = UA
+    aces, slugs, names = known_ids(datasets)
+    for slug in new_slugs:
+        entry = live.get(slug) or {}
+        syllabus = {}
+        syllabus_error = ""
+        if offline:
+            syllabus_error = "offline run does not download syllabi"
+        elif entry.get("error"):
+            syllabus_error = ""
+        elif not entry.get("syllabus_url"):
+            syllabus_error = "no syllabus link on the page"
+        else:
+            try:
+                time.sleep(DELAY)
+                syllabus = parse_syllabus(fetch_syllabus_text(session, entry["syllabus_url"]))
+            except Exception as e:
+                syllabus_error = str(e)
+        kind, missing, name = assess_new_course(slug, entry, syllabus)
+        if syllabus_error and "course_code" in missing:
+            missing = missing + [syllabus_error]
+        if slug in slugs:
+            continue
+        if syllabus.get("ace_id") and syllabus["ace_id"] in aces:
+            undetermined.append({
+                "slug": slug, "name": name or slug, "url": entry.get("url", ""),
+                "missing": [f"ACE id {syllabus['ace_id']} is already on a different row"],
+            })
+            continue
+        if name and norm(name) in names:
+            undetermined.append({
+                "slug": slug, "name": name, "url": entry.get("url", ""),
+                "missing": ["a row with this course name already exists under another slug"],
+            })
+            continue
+        if missing or kind is None:
+            undetermined.append({
+                "slug": slug,
+                "name": name or entry.get("name") or slug,
+                "url": entry.get("url", ""),
+                "syllabus_url": entry.get("syllabus_url", ""),
+                "missing": missing or ["assessment schema"],
+            })
+            continue
+        ds = dataset_for(datasets, kind)
+        if ds is None:
+            undetermined.append({
+                "slug": slug, "name": name, "url": entry.get("url", ""),
+                "missing": ["no CSV loaded for this course type"],
+            })
+            continue
+        row = row_for_new_course(slug, entry, syllabus, kind, name, ds["fieldnames"])
+        append_csv_row(ds["path"], ds["fieldnames"], row)
+        ds["rows"].append(row)
+        aces.add(row["ace_id"])
+        slugs.add(slug)
+        names.add(norm(name))
+        added.append({
+            "slug": slug,
+            "name": name,
+            "kind": kind,
+            "url": entry.get("url", ""),
+            "course_code": row["course_code"],
+            "ace_id": row["ace_id"],
+            "credits": row["credits"],
+            "counts": entry.get("counts") or {},
+            "evidence": entry.get("evidence", ""),
+        })
+        print(f"added {kind} course {name} ({row['course_code']} / {row['ace_id']})")
+    return added, undetermined
+
 
 def log_course_events(log, today, new_courses, removed, live, prev_live):
     """Append course_added / course_removed entries to the public changelog.
@@ -431,12 +748,15 @@ def log_course_events(log, today, new_courses, removed, live, prev_live):
                     "note": "", "source": ""})
 
 
-def write_report(path, findings, new, removed, live, n_weak_pages, proposed):
+def write_report(path, findings, new, removed, live, n_weak_pages, proposed,
+                 added=None, undetermined=None):
     today = datetime.date.today().isoformat()
+    added = added or []
+    undetermined = undetermined or []
     conf = [f for f in findings if f["confident"]]
     weak = [f for f in findings if not f["confident"]]
     lines = [f"## Sophia verification — {today}", ""]
-    if not (findings or new or removed or n_weak_pages):
+    if not (findings or new or removed or n_weak_pages or added or undetermined):
         lines.append("All checked fields agree with Sophia's public pages. ✅")
 
     if conf:
@@ -457,7 +777,31 @@ def write_report(path, findings, new, removed, live, n_weak_pages, proposed):
             lines.append(f"- **{f['course_name']}** `{f['field']}`: CSV={f['csv_value'] or '—'} "
                          f"vs parsed={f['sophia_value']} — [check the page]({f['url']})")
         lines.append("")
-    if new:
+    if added:
+        lines += [f"### New courses added in this pull request ({len(added)})", "",
+                  "Each row was filled only from the public course page and its syllabus PDF. "
+                  "Merge to publish the course, its page, and the sitemap entry.",
+                  "",
+                  "| Course | Code | ACE | Kind | Source |",
+                  "|---|---|---|---|---|"]
+        for a in added:
+            lines.append(f"| {a['name']} | {a['course_code']} | {a['ace_id']} | {a['kind']} | [page]({a['url']}) |")
+        lines += ["", "<details><summary>Evidence sentences</summary>", ""]
+        for a in added:
+            lines.append(f"- **{a['name']}**: “{a['evidence']}”")
+        lines += ["", "</details>", ""]
+    if undetermined:
+        lines += [f"### Could not add — the page did not determine every field ({len(undetermined)})", "",
+                  "These courses are on Sophia and not in the CSV. No row was written, "
+                  "because a blank or a guess would ship. The missing pieces are listed.",
+                  ""]
+        for item in undetermined:
+            bits = ", ".join(item.get("missing") or [])
+            url = item.get("url") or ""
+            link = f"[{item['name']}]({url})" if url else item["name"]
+            lines.append(f"- {link} (`{item['slug']}`) — missing: {bits}")
+        lines.append("")
+    elif new:
         lines += [f"### 🆕 On Sophia but not in the CSV ({len(new)})", ""]
         for s in new:
             e = live[s]
@@ -474,7 +818,9 @@ def write_report(path, findings, new, removed, live, n_weak_pages, proposed):
     lines += ["---",
               f"_Checked {len(live)} live course pages; "
               f"{n_weak_pages} page(s) lacked an explicit requirements sentence. "
-              "Weak parses and catalog membership changes are never auto-applied._"]
+              "A new course is added only when the requirements sentence and the syllabus "
+              "PDF both yield every field the CSV needs. Removals are never auto-applied. "
+              "Weak parses are never auto-applied._"]
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
@@ -551,15 +897,15 @@ def main():
 
     hash_path = os.path.join(args.outdir, "state", "report_hash.txt")
 
-    def emit(outcome, n_conf=0, n_review=0, report_changed=True):
+    def emit(outcome, n_conf=0, n_review=0, report_changed=True, n_new=0):
         out = os.environ.get("GITHUB_OUTPUT")
         if out:
             with open(out, "a", encoding="utf-8") as fh:
                 fh.write(f"outcome={outcome}\nn_confident={n_conf}\n"
-                         f"n_review={n_review}\n"
+                         f"n_review={n_review}\nn_new={n_new}\n"
                          f"report_changed={'true' if report_changed else 'false'}\n")
         print(f"\noutcome={outcome} confident={n_conf} review={n_review} "
-              f"report_changed={report_changed}")
+              f"new={n_new} report_changed={report_changed}")
 
     def report_hash_changed():
         """True if the report body (minus the dated header) differs from last
@@ -637,6 +983,7 @@ def main():
 
     proposed = False
     count_changes = []
+    added, undetermined = [], []
     if args.propose:
         for ds in datasets:
             fieldnames, applied = apply_corrections(
@@ -650,6 +997,12 @@ def main():
                 w.writeheader()
                 w.writerows(ds["rows"])
             count_changes += [a for a in applied if a["type"] == "count"]
+        # New courses are a separate write: append, so a correction rewrite
+        # above cannot drop a row this run just added.
+        added, undetermined = add_new_courses(
+            datasets, new_courses, live, offline=args.offline)
+        if added:
+            proposed = True
     # Changelog is written on EVERY run, not just correction runs: a day with
     # zero count changes but a new course on Sophia still needs to reach the
     # site so it can flag the missing row.
@@ -666,24 +1019,34 @@ def main():
         log.append({"date": today, "course": a["course_name"],
                     "field": a["field"], "old": a["csv_value"],
                     "new": a["sophia_value"], "source": a["url"]})
-    log_course_events(log, today, new_courses, removed, live, prev_live)
+    # Only courses this run actually appended. Removals stay in the report;
+    # a catalog miss is not proof enough to tell the site a course is gone.
+    # prev_live is ignored here ({}) so a course noticed yesterday and added
+    # today still gets its changelog line. The "already logged" guard inside
+    # log_course_events stops a second line for the same name.
+    log_course_events(log, today, [a["slug"] for a in added], [], live, {})
     if len(log) != before:
         os.makedirs(os.path.dirname(changelog_path), exist_ok=True)
         with open(changelog_path, "w", encoding="utf-8") as fh:
             json.dump(log, fh, indent=1)
         print(f"changelog: +{len(log) - before} entr(y/ies)")
 
-    write_report(report_path, findings, new_courses, removed, live, n_weak_pages, proposed)
+    # With --propose, unresolved new courses are `undetermined` (and `new`
+    # would repeat them). Without it, nothing was added, so list every new slug.
+    report_new = [] if args.propose else new_courses
+    write_report(report_path, findings, report_new, removed, live, n_weak_pages,
+                 proposed, added=added, undetermined=undetermined if args.propose else [])
 
     n_conf = sum(1 for f in findings if f["confident"])
-    n_review = (len(findings) - n_conf) + len(new_courses) + len(removed) + n_weak_pages
+    n_unresolved_new = len(undetermined) if args.propose else len(new_courses)
+    n_review = (len(findings) - n_conf) + n_unresolved_new + len(removed) + n_weak_pages
     changed = report_hash_changed()
     if proposed or (n_conf and not args.propose):
-        emit("changes", n_conf, n_review, changed)
+        emit("changes", n_conf, n_review, changed, n_new=len(added))
     elif n_review:
-        emit("review_only", n_conf, n_review, changed)
+        emit("review_only", n_conf, n_review, changed, n_new=0)
     else:
-        emit("clean", report_changed=changed)
+        emit("clean", report_changed=changed, n_new=0)
 
     print(f"report -> {report_path}")
 
