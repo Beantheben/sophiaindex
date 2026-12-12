@@ -1854,5 +1854,117 @@
   "type": "course_added",
   "note": "12 challenges, 5 milestones, 1 touchstones",
   "source": "https://www.sophia.org/online-courses/science/introduction-to-sustainability/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Business Law",
+  "field": "transfer_partners",
+  "old": "81",
+  "new": 82,
+  "source": "https://www.sophia.org/online-courses/business/business-law/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Financial Accounting",
+  "field": "transfer_partners",
+  "old": "86",
+  "new": 87,
+  "source": "https://www.sophia.org/online-courses/business/financial-accounting/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Principles of Leadership",
+  "field": "transfer_partners",
+  "old": "30",
+  "new": 31,
+  "source": "https://www.sophia.org/online-courses/business/principles-of-leadership/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Healthcare Career Exploration",
+  "field": "transfer_partners",
+  "old": "11",
+  "new": 12,
+  "source": "https://www.sophia.org/online-courses/career-success/healthcare-career-exploration/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "AI Literacy",
+  "field": "transfer_partners",
+  "old": "5",
+  "new": 7,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/ai-literacy/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Computer Applications",
+  "field": "transfer_partners",
+  "old": "24",
+  "new": 25,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/computer-applications/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Introduction to C++ Programming",
+  "field": "transfer_partners",
+  "old": "0",
+  "new": 4,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-c-programming/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Introduction to Cybersecurity",
+  "field": "transfer_partners",
+  "old": "0",
+  "new": 4,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-cybersecurity/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Introduction to Philosophy",
+  "field": "transfer_partners",
+  "old": "0",
+  "new": 4,
+  "source": "https://www.sophia.org/online-courses/humanities/introduction-to-philosophy/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Health, Fitness, and Wellness",
+  "field": "transfer_partners",
+  "old": "55",
+  "new": 56,
+  "source": "https://www.sophia.org/online-courses/science/health-fitness-and-wellness/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Introduction to Sustainability",
+  "field": "transfer_partners",
+  "old": "0",
+  "new": 4,
+  "source": "https://www.sophia.org/online-courses/science/introduction-to-sustainability/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Introduction to Criminal Justice",
+  "field": "transfer_partners",
+  "old": "55",
+  "new": 56,
+  "source": "https://www.sophia.org/online-courses/social-science/introduction-to-criminal-justice/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Introduction to Education",
+  "field": "transfer_partners",
+  "old": "22",
+  "new": 23,
+  "source": "https://www.sophia.org/online-courses/social-science/introduction-to-education/"
+ },
+ {
+  "date": "2026-12-12",
+  "course": "Social Psychology",
+  "field": "transfer_partners",
+  "old": "24",
+  "new": 25,
+  "source": "https://www.sophia.org/online-courses/social-science/social-psychology/"
  }
 ]

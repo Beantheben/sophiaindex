@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-12",
  "courses": [
   {
    "course_code": "BUSI1025",
@@ -59,7 +59,7 @@
    "course_code": "BUSI1050",
    "ace_id": "SOPH-0032",
    "course_name": "Business Law",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Business",
    "retired": "N",
@@ -70,14 +70,14 @@
    "milestones": "4",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "81",
+   "transfer_partners": "82",
    "sophia_slug": "business-law"
   },
   {
    "course_code": "BUSI1010",
    "ace_id": "SOPH-0010",
    "course_name": "Financial Accounting",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Business",
    "retired": "N",
@@ -88,7 +88,7 @@
    "milestones": "5",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "86",
+   "transfer_partners": "87",
    "sophia_slug": "financial-accounting"
   },
   {
@@ -239,7 +239,7 @@
    "course_code": "BUSI2040",
    "ace_id": "SOPH-0096",
    "course_name": "Principles of Leadership",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Business",
    "retired": "N",
@@ -250,7 +250,7 @@
    "milestones": "4",
    "standalone_final": "N",
    "pass_threshold": "70",
-   "transfer_partners": "30",
+   "transfer_partners": "31",
    "sophia_slug": "principles-of-leadership"
   },
   {
@@ -383,7 +383,7 @@
    "course_code": "HLTH1003",
    "ace_id": "SOPH-0100",
    "course_name": "Healthcare Career Exploration",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "1",
    "category": "Career Success",
    "retired": "N",
@@ -394,7 +394,7 @@
    "milestones": "2",
    "standalone_final": "N",
    "pass_threshold": "70",
-   "transfer_partners": "11",
+   "transfer_partners": "12",
    "sophia_slug": "healthcare-career-exploration"
   },
   {
@@ -491,7 +491,7 @@
    "course_code": "CS0080",
    "ace_id": "SOPH-0102",
    "course_name": "AI Literacy",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "1",
    "category": "Computer Science and IT",
    "retired": "N",
@@ -502,14 +502,14 @@
    "milestones": "1",
    "standalone_final": "N",
    "pass_threshold": "70",
-   "transfer_partners": "5",
+   "transfer_partners": "7",
    "sophia_slug": "ai-literacy"
   },
   {
    "course_code": "CS0050",
    "ace_id": "SOPH-0093",
    "course_name": "Computer Applications",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "1",
    "category": "Computer Science and IT",
    "retired": "N",
@@ -520,7 +520,7 @@
    "milestones": "2",
    "standalone_final": "N",
    "pass_threshold": "70",
-   "transfer_partners": "24",
+   "transfer_partners": "25",
    "sophia_slug": "computer-applications"
   },
   {
@@ -563,7 +563,7 @@
    "course_code": "CS1102",
    "ace_id": "SOPH-0105",
    "course_name": "Introduction to C++ Programming",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Computer Science and IT",
    "retired": "N",
@@ -574,14 +574,14 @@
    "milestones": "6",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "0",
+   "transfer_partners": "4",
    "sophia_slug": "introduction-to-c-programming"
   },
   {
    "course_code": "CS1020",
    "ace_id": "SOPH-0104",
    "course_name": "Introduction to Cybersecurity",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Computer Science and IT",
    "retired": "N",
@@ -592,7 +592,7 @@
    "milestones": "6",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "0",
+   "transfer_partners": "4",
    "sophia_slug": "introduction-to-cybersecurity"
   },
   {
@@ -923,7 +923,7 @@
    "course_code": "PHIL1003",
    "ace_id": "SOPH-0108",
    "course_name": "Introduction to Philosophy",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Humanities",
    "retired": "N",
@@ -934,7 +934,7 @@
    "milestones": "4",
    "standalone_final": "N",
    "pass_threshold": "70",
-   "transfer_partners": "0",
+   "transfer_partners": "4",
    "sophia_slug": "introduction-to-philosophy"
   },
   {
@@ -1139,7 +1139,7 @@
    "course_code": "HLTH1011",
    "ace_id": "SOPH-0080",
    "course_name": "Health, Fitness, and Wellness",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Science",
    "retired": "N",
@@ -1150,7 +1150,7 @@
    "milestones": "5",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "55",
+   "transfer_partners": "56",
    "sophia_slug": "health-fitness-and-wellness"
   },
   {
@@ -1229,7 +1229,7 @@
    "course_code": "SCIE1090",
    "ace_id": "SOPH-0103",
    "course_name": "Introduction to Sustainability",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Science",
    "retired": "N",
@@ -1240,7 +1240,7 @@
    "milestones": "5",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "0",
+   "transfer_partners": "4",
    "sophia_slug": "introduction-to-sustainability"
   },
   {
@@ -1337,7 +1337,7 @@
    "course_code": "CRIM1001",
    "ace_id": "SOPH-0090",
    "course_name": "Introduction to Criminal Justice",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Social Science",
    "retired": "N",
@@ -1348,14 +1348,14 @@
    "milestones": "4",
    "standalone_final": "N",
    "pass_threshold": "70",
-   "transfer_partners": "55",
+   "transfer_partners": "56",
    "sophia_slug": "introduction-to-criminal-justice"
   },
   {
    "course_code": "EDUC1005",
    "ace_id": "SOPH-0098",
    "course_name": "Introduction to Education",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Social Science",
    "retired": "N",
@@ -1366,7 +1366,7 @@
    "milestones": "5",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "22",
+   "transfer_partners": "23",
    "sophia_slug": "introduction-to-education"
   },
   {
@@ -1463,7 +1463,7 @@
    "course_code": "PSYC2025",
    "ace_id": "SOPH-0101",
    "course_name": "Social Psychology",
-   "last_verified": "2026-12-08",
+   "last_verified": "2026-12-12",
    "credits": "3",
    "category": "Social Science",
    "retired": "N",
@@ -1474,7 +1474,7 @@
    "milestones": "4",
    "standalone_final": "N",
    "pass_threshold": "70",
-   "transfer_partners": "24",
+   "transfer_partners": "25",
    "sophia_slug": "social-psychology"
   },
   {

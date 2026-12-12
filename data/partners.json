@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-08",
+ "collected": "2026-12-12",
  "source": "https://www.sophia.org/find-your-school/",
  "note": "Partner schools are read from each school's public Sophia transfer page: a course under the equivalency table is listed as accepted, and a course under “Sophia Courses Without Transfer Equivalency” is listed as not currently transferring. Other transfer institutions have no per-course list on Sophia. This is not an evaluation by the school. Confirm with the registrar before enrolling.",
  "partner_count": 124,
@@ -16173,6 +16173,11 @@
    "parsed": true,
    "accepts": [
     {
+     "name": "AI Literacy",
+     "ace": "SOPH-0102",
+     "equiv": "1"
+    },
+    {
      "name": "Anatomy and Physiology I",
      "ace": "SOPH-0073",
      "equiv": "3"
@@ -16614,12 +16619,6 @@
     }
    ],
    "declined": [
-    {
-     "name": "AI Literacy",
-     "ace": "SOPH-0102",
-     "credits": "1",
-     "category": "Computer Science and IT"
-    },
     {
      "name": "Foundations of English Composition",
      "ace": "SOPH-0019",
@@ -28880,61 +28879,73 @@
     {
      "name": "Anatomy and Physiology I",
      "ace": "SOPH-0073",
+     "equiv": "Anatomy and Physiology I",
      "credits": "3"
     },
     {
      "name": "Anatomy and Physiology I Lab",
      "ace": "SOPH-0072",
+     "equiv": "Anatomy and Physiology I Lab",
      "credits": "1"
     },
     {
      "name": "Anatomy and Physiology II",
      "ace": "SOPH-0081",
+     "equiv": "Anatomy and Physiology II",
      "credits": "3"
     },
     {
      "name": "Anatomy and Physiology II Lab",
      "ace": "SOPH-0082",
+     "equiv": "Anatomy and Physiology II Lab",
      "credits": "1"
     },
     {
      "name": "Human Biology",
      "ace": "SOPH-0002",
+     "equiv": "Human Biology",
      "credits": "3"
     },
     {
      "name": "Human Biology Lab",
      "ace": "SOPH-0067",
+     "equiv": "Human Biology Lab",
      "credits": "1"
     },
     {
      "name": "Introduction to Chemistry",
      "ace": "SOPH-0056",
+     "equiv": "Introduction to Chemistry",
      "credits": "3"
     },
     {
      "name": "Introduction to Chemistry Lab",
      "ace": "SOPH-0070",
+     "equiv": "Introduction to Chemistry Lab",
      "credits": "1"
     },
     {
      "name": "Introduction to Nutrition",
      "ace": "SOPH-0063",
+     "equiv": "Introduction to Nutrition",
      "credits": "3"
     },
     {
      "name": "Introduction to Psychology",
      "ace": "SOPH-0048",
+     "equiv": "Introduction to Psychology",
      "credits": "3"
     },
     {
      "name": "Lifespan Development",
      "ace": "SOPH-0078",
+     "equiv": "Lifespan Development",
      "credits": "3"
     },
     {
      "name": "Medical Terminology",
      "ace": "SOPH-0094",
+     "equiv": "Medical Terminology",
      "credits": "3"
     }
    ],
@@ -42918,6 +42929,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to Philosophy",
+     "ace": "SOPH-0108",
+     "equiv": "General Humanities",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Physics",
      "ace": "SOPH-0095",
      "equiv": "General Science",
@@ -43182,12 +43199,6 @@
      "ace": "SOPH-0063",
      "credits": "3",
      "category": "Science"
-    },
-    {
-     "name": "Introduction to Philosophy",
-     "ace": "SOPH-0108",
-     "credits": "3",
-     "category": "Humanities"
     },
     {
      "name": "Introduction to Python Programming",
@@ -44654,6 +44665,12 @@
      "credits": "4.5"
     },
     {
+     "name": "Introduction to C++ Programming",
+     "ace": "SOPH-0105",
+     "equiv": "COP1350 C++ Programming (4 Qtr Credits)",
+     "credits": "4.5"
+    },
+    {
      "name": "Introduction to Chemistry",
      "ace": "SOPH-0056",
      "equiv": "BOTH Intro to Chemistry + Intro to Chemistry Lab required to satisfy CHM1100C General Chemistry (4 Qtr Credits) or MLT1782 Intro to Chemistry (3 Core Qtr Credits)",
@@ -44678,6 +44695,12 @@
      "credits": "4.5"
     },
     {
+     "name": "Introduction to Cybersecurity",
+     "ace": "SOPH-0104",
+     "equiv": "ISM 2321 Managing Information Security (3 Qtr Credits)",
+     "credits": "4.5"
+    },
+    {
      "name": "Introduction to Ethics",
      "ace": "SOPH-0020",
      "equiv": "PHI1520 Ethics Around the Globe (4 Qtr Credits)",
@@ -44699,6 +44722,12 @@
      "name": "Introduction to Nutrition",
      "ace": "SOPH-0063",
      "equiv": "HUN2000 Human Nutrition (4 Qtr Credits)",
+     "credits": "4.5"
+    },
+    {
+     "name": "Introduction to Philosophy",
+     "ace": "SOPH-0108",
+     "equiv": "Gen Ed Elective (4 Qtr Credits)",
      "credits": "4.5"
     },
     {
@@ -44735,6 +44764,12 @@
      "name": "Introduction to Statistics",
      "ace": "SOPH-0005",
      "equiv": "STA1625 Essential Statistics and Analytics (4 Qtr Credits)",
+     "credits": "4.5"
+    },
+    {
+     "name": "Introduction to Sustainability",
+     "ace": "SOPH-0103",
+     "equiv": "Gen Ed Elective (4 Qtr Credits)",
      "credits": "4.5"
     },
     {
@@ -44962,22 +44997,10 @@
      "category": "Science"
     },
     {
-     "name": "Introduction to C++ Programming",
-     "ace": "SOPH-0105",
-     "credits": "4.5",
-     "category": "Computer Science and IT"
-    },
-    {
      "name": "Introduction to Career Readiness",
      "ace": "SOPH-0061",
      "credits": "1.5",
      "category": "Career Success"
-    },
-    {
-     "name": "Introduction to Cybersecurity",
-     "ace": "SOPH-0104",
-     "credits": "4.5",
-     "category": "Computer Science and IT"
     },
     {
      "name": "Introduction to Education",
@@ -44990,18 +45013,6 @@
      "ace": "SOPH-0023",
      "credits": "4.5",
      "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Philosophy",
-     "ace": "SOPH-0108",
-     "credits": "4.5",
-     "category": "Humanities"
-    },
-    {
-     "name": "Introduction to Sustainability",
-     "ace": "SOPH-0103",
-     "credits": "4.5",
-     "category": "Science"
     },
     {
      "name": "IT Career Exploration",
@@ -58039,6 +58050,7 @@
     {
      "name": "Digital Literacy",
      "ace": "SOPH-0097",
+     "equiv": "Digital Literacy",
      "credits": "1"
     },
     {
@@ -61186,6 +61198,12 @@
      "credits": "4.5"
     },
     {
+     "name": "Computer Applications",
+     "ace": "SOPH-0093",
+     "equiv": "TRANXXX: General Elective (1 credit)",
+     "credits": "1.5"
+    },
+    {
      "name": "Conflict Resolution",
      "ace": "SOPH-0007",
      "equiv": "TRANXXX General Elective (3 credits)",
@@ -61244,6 +61262,12 @@
      "ace": "SOPH-0080",
      "equiv": "HLTH236 Health and Wellness (3 credits)",
      "credits": "4.5"
+    },
+    {
+     "name": "Healthcare Career Exploration",
+     "ace": "SOPH-0100",
+     "equiv": "HLTH 1XXXX: Health Elective (1 credit)",
+     "credits": "1.5"
     },
     {
      "name": "Healthcare Management",
@@ -61572,12 +61596,6 @@
      "category": "Computer Science and IT"
     },
     {
-     "name": "Computer Applications",
-     "ace": "SOPH-0093",
-     "credits": "1.5",
-     "category": "Computer Science and IT"
-    },
-    {
      "name": "Data Literacy",
      "ace": "SOPH-0099",
      "credits": "1.5",
@@ -61600,12 +61618,6 @@
      "ace": "SOPH-0017",
      "credits": "3",
      "category": "Math"
-    },
-    {
-     "name": "Healthcare Career Exploration",
-     "ace": "SOPH-0100",
-     "credits": "1.5",
-     "category": "Career Success"
     },
     {
      "name": "Introduction to C++ Programming",
