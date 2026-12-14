@@ -2,1405 +2,1991 @@
  "business-communication": {
   "url": "https://www.sophia.org/online-courses/business/business-communication/",
   "name": "Business Communication",
+  "category_slug": "business",
   "counts": {
    "challenges": 13,
    "milestones": 4,
-   "touchstones": 4
+   "touchstones": 4,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 84
+   "transfer_partners": 82,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 13 Challenges (formative assessments), 4 Milestones (summative assessments), and 4 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 13 Challenges (formative assessments), 4 Milestones (summative assessments), and 4 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/287/syllabus_pdf/427dc67e7425619e4de0bf0e5ef53e2d.pdf",
+  "page_name": "Business Communication"
  },
  "business-data-analytics": {
   "url": "https://www.sophia.org/online-courses/business/business-data-analytics/",
   "name": "Business Data Analytics",
+  "category_slug": "business",
   "counts": {
    "challenges": 15,
    "milestones": 6,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 46
+   "transfer_partners": 47,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 15 Challenges (formative assessments), 6 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 15 Challenges (formative assessments), 6 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/295/syllabus_pdf/b885384fd1fca0a56e76b2f0065cde6a.pdf",
+  "page_name": "Business Data Analytics"
  },
  "business-ethics": {
   "url": "https://www.sophia.org/online-courses/business/business-ethics/",
   "name": "Business Ethics",
+  "category_slug": "business",
   "counts": {
    "challenges": 12,
    "milestones": 5,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 73
+   "transfer_partners": 71,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+  "page_name": "Business Ethics"
  },
  "business-law": {
   "url": "https://www.sophia.org/online-courses/business/business-law/",
   "name": "Business Law",
+  "category_slug": "business",
   "counts": {
    "challenges": 11,
    "milestones": 4,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 82
+   "transfer_partners": 82,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 11 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 11 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/360/syllabus_pdf/6b61edd10d803b8636c326958612952e.pdf",
+  "page_name": "Business Law"
  },
  "financial-accounting": {
   "url": "https://www.sophia.org/online-courses/business/financial-accounting/",
   "name": "Financial Accounting",
+  "category_slug": "business",
   "counts": {
    "challenges": 9,
    "milestones": 5,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 87
+   "transfer_partners": 87,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 9 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 9 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+  "page_name": "Financial Accounting"
  },
  "healthcare-management": {
   "url": "https://www.sophia.org/online-courses/business/healthcare-management/",
   "name": "Healthcare Management",
+  "category_slug": "business",
   "counts": {
    "challenges": 18,
    "milestones": 4,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 46
+   "transfer_partners": 47,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 18 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 18 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/308/syllabus_pdf/6cc3d879efa36fa08dd905c7cadaa89d.pdf",
+  "page_name": "Healthcare Management"
  },
  "human-resource-management": {
   "url": "https://www.sophia.org/online-courses/business/human-resource-management/",
   "name": "Human Resource Management",
+  "category_slug": "business",
   "counts": {
    "challenges": 16,
    "milestones": 4,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 59
+   "transfer_partners": 58,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 16 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 16 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/294/syllabus_pdf/894b07fa5579ca85384628f65e21e136.pdf",
+  "page_name": "Human Resource Management"
  },
  "introduction-to-business": {
   "url": "https://www.sophia.org/online-courses/business/introduction-to-business/",
   "name": "Introduction to Business",
+  "category_slug": "business",
   "counts": {
    "challenges": 12,
    "milestones": 5,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 89
+   "transfer_partners": 89,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/338/syllabus_pdf/2ce4286152aaae63b728b0650524b0f8.pdf",
+  "page_name": "Introduction to Business"
  },
  "managerial-accounting": {
   "url": "https://www.sophia.org/online-courses/business/managerial-accounting/",
   "name": "Managerial Accounting",
+  "category_slug": "business",
   "counts": {
    "challenges": 14,
    "milestones": 5,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 73
+   "transfer_partners": 72,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 14 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 14 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+  "page_name": "Managerial Accounting"
  },
  "operations-management": {
   "url": "https://www.sophia.org/online-courses/business/operations-management/",
   "name": "Operations Management",
+  "category_slug": "business",
   "counts": {
    "challenges": 12,
    "milestones": 4,
-   "touchstones": 4
+   "touchstones": 4,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 60
+   "transfer_partners": 58,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 4 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 4 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+  "page_name": "Operations Management"
  },
  "organizational-behavior": {
   "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
   "name": "Organizational Behavior",
+  "category_slug": "business",
   "counts": {
    "challenges": 16,
    "milestones": 4,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 61
+   "transfer_partners": 60,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 16 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 16 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+  "page_name": "Organizational Behavior"
  },
  "personal-finance": {
   "url": "https://www.sophia.org/online-courses/business/personal-finance/",
   "name": "Personal Finance",
+  "category_slug": "business",
   "counts": {
    "challenges": 19,
    "milestones": 5,
    "touchstone_tasks": 1,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 76
+   "transfer_partners": 74,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 19 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone Task and 1 Touchstone (project-based or written assessments) with an overall score of 7"
+  "evidence": " You must complete 19 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone Task and 1 Touchstone (project-based or written assessments) with an overall score of 7",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/296/syllabus_pdf/63d63d19a96f9589777f07393a56de4f.pdf",
+  "page_name": "Personal Finance"
  },
  "principles-of-finance": {
   "url": "https://www.sophia.org/online-courses/business/principles-of-finance/",
   "name": "Principles of Finance",
+  "category_slug": "business",
   "counts": {
    "challenges": 15,
    "milestones": 5,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 85
+   "transfer_partners": 84,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 15 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 15 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+  "page_name": "Principles of Finance"
  },
  "principles-of-leadership": {
   "url": "https://www.sophia.org/online-courses/business/principles-of-leadership/",
   "name": "Principles of Leadership",
+  "category_slug": "business",
   "counts": {
    "challenges": 19,
    "milestones": 4,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 17
+   "transfer_partners": 31,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 19 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 19 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/350/syllabus_pdf/f348a9430c58bb4f7bcaa99fcfdd5f87.pdf",
+  "page_name": "Principles of Leadership"
  },
  "principles-of-management": {
   "url": "https://www.sophia.org/online-courses/business/principles-of-management/",
   "name": "Principles of Management",
+  "category_slug": "business",
   "counts": {
    "challenges": 16,
    "milestones": 4,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 85
+   "transfer_partners": 84,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 16 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 16 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/284/syllabus_pdf/c3dbc7d85d1d4b4dc638b9262bc6092b.pdf",
+  "page_name": "Principles of Management"
  },
  "principles-of-marketing": {
   "url": "https://www.sophia.org/online-courses/business/principles-of-marketing/",
   "name": "Principles of Marketing",
+  "category_slug": "business",
   "counts": {
    "challenges": 15,
    "milestones": 4,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 69
+   "transfer_partners": 67,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 15 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 15 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+  "page_name": "Principles of Marketing"
  },
  "project-management": {
   "url": "https://www.sophia.org/online-courses/business/project-management/",
   "name": "Project Management",
+  "category_slug": "business",
   "counts": {
    "challenges": 14,
    "milestones": 6,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 84
+   "transfer_partners": 83,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 14 Challenges (formative assessments), 6 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 14 Challenges (formative assessments), 6 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/342/syllabus_pdf/7203cc8a07b6a67c646978dcf4015f44.pdf",
+  "page_name": "Project Management"
  },
  "career-readiness": {
   "url": "https://www.sophia.org/online-courses/career-success/career-readiness/",
   "name": "Career Readiness",
+  "category_slug": "career-success",
   "counts": {
    "challenges": 13,
    "milestones": 4,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 65
+   "transfer_partners": 65,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 13 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 13 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/300/syllabus_pdf/a5555a6114ac538531c49f0f3c1ff260.pdf",
+  "page_name": "Career Readiness"
  },
  "college-readiness": {
   "url": "https://www.sophia.org/online-courses/career-success/college-readiness/",
   "name": "College Readiness",
+  "category_slug": "career-success",
   "counts": {
    "challenges": 8,
    "milestones": 4,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 67
+   "transfer_partners": 65,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 8 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 8 Challenges (formative assessments), 4 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/343/syllabus_pdf/955c017e06cdb720cff16ed05aa3b1da.pdf",
+  "page_name": "College Readiness"
  },
  "conflict-resolution": {
   "url": "https://www.sophia.org/online-courses/career-success/conflict-resolution/",
   "name": "Conflict Resolution",
+  "category_slug": "career-success",
   "counts": {
    "challenges": 19,
    "milestones": 6,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 83
+   "transfer_partners": 80,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 19 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 19 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/290/syllabus_pdf/41b331241903285b7c0f37f40cd1a2ad.pdf",
+  "page_name": "Conflict Resolution"
  },
  "developing-effective-teams": {
   "url": "https://www.sophia.org/online-courses/career-success/developing-effective-teams/",
   "name": "Developing Effective Teams",
+  "category_slug": "career-success",
   "counts": {
    "challenges": 3,
    "milestones": 1,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 64
+   "transfer_partners": 60,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 3 Challenges (formative assessments) and 1 Milestone (summative assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 3 Challenges (formative assessments) and 1 Milestone (summative assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/281/syllabus_pdf/931f81250d1999d6060bfc38e664eb48.pdf",
+  "page_name": "Developing Effective Teams"
+ },
+ "healthcare-career-exploration": {
+  "url": "https://www.sophia.org/online-courses/career-success/healthcare-career-exploration/",
+  "name": "Healthcare Career Exploration",
+  "category_slug": "career-success",
+  "counts": {
+   "challenges": 6,
+   "milestones": 2,
+   "touchstones": 1,
+   "knowledge_checks": 0
+  },
+  "extras": {
+   "credits": 1.0,
+   "transfer_partners": 12,
+   "pass_threshold": 70
+  },
+  "confident": true,
+  "ambiguous_fields": [],
+  "schema": "standard",
+  "evidence": " You must complete 6 Challenges (formative assessments), 2 Milestones (summative assessments), and 1 Touchstone (project-based or written assignments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/374/syllabus_pdf/cc95dc819e4edffda3a581ecc9c367c4.pdf",
+  "page_name": "Healthcare Career Exploration"
  },
  "it-career-exploration": {
   "url": "https://www.sophia.org/online-courses/career-success/it-career-exploration/",
   "name": "IT Career Exploration",
+  "category_slug": "career-success",
   "counts": {
    "challenges": 3,
    "milestones": 1,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 56
+   "transfer_partners": 51,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 3 Challenges (formative assessments), 1 Milestone (summative assessment), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 3 Challenges (formative assessments), 1 Milestone (summative assessment), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/344/syllabus_pdf/b31bce7db21c4c54b9bf64d680e4f109.pdf",
+  "page_name": "IT Career Exploration"
  },
  "introduction-to-career-readiness": {
   "url": "https://www.sophia.org/online-courses/career-success/introduction-to-career-readiness/",
   "name": "Introduction to Career Readiness",
+  "category_slug": "career-success",
   "counts": {
    "challenges": 4,
    "milestones": 1,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 54
+   "transfer_partners": 50,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 4 Challenges (formative assessments), 1 Milestone (summative assessment), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 4 Challenges (formative assessments), 1 Milestone (summative assessment), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/301/syllabus_pdf/6b6522b8bbb72470c1919ba38d661e47.pdf",
+  "page_name": "Introduction to Career Readiness"
  },
  "the-essentials-of-managing-conflict": {
   "url": "https://www.sophia.org/online-courses/career-success/the-essentials-of-managing-conflict/",
   "name": "The Essentials of Managing Conflict",
+  "category_slug": "career-success",
   "counts": {
    "challenges": 3,
    "milestones": 1,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 59
+   "transfer_partners": 56,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 3 Challenges (formative assessments) and 1 Milestone (summative assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 3 Challenges (formative assessments) and 1 Milestone (summative assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/339/syllabus_pdf/e786885016cade9bd12a77157cdc4ff1.pdf",
+  "page_name": "The Essentials of Managing Conflict"
  },
  "workplace-writing-i": {
   "url": "https://www.sophia.org/online-courses/career-success/workplace-writing-i/",
   "name": "Workplace Writing I",
+  "category_slug": "career-success",
   "counts": {
    "challenges": 12,
    "touchstones": 5,
-   "milestones": 0
+   "milestones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 72
+   "transfer_partners": 72,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments) and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments) and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/211/syllabus_pdf/6958caf93dc99bbf1b37837552578ea9.pdf",
+  "page_name": "Workplace Writing I"
  },
  "workplace-writing-ii": {
   "url": "https://www.sophia.org/online-courses/career-success/workplace-writing-ii/",
   "name": "Workplace Writing II",
+  "category_slug": "career-success",
   "counts": {
    "challenges": 10,
    "touchstones": 6,
-   "milestones": 0
+   "milestones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 77
+   "transfer_partners": 78,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 10 Challenges (formative assessments) and 6 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 10 Challenges (formative assessments) and 6 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/209/syllabus_pdf/b2a7d8a8933412575b6a5d5ebb77b77c.pdf",
+  "page_name": "Workplace Writing II"
+ },
+ "ai-literacy": {
+  "url": "https://www.sophia.org/online-courses/computer-science-and-it/ai-literacy/",
+  "name": "AI Literacy",
+  "category_slug": "computer-science-and-it",
+  "counts": {
+   "challenges": 3,
+   "milestones": 1,
+   "touchstones": 1,
+   "knowledge_checks": 0
+  },
+  "extras": {
+   "credits": 1.0,
+   "transfer_partners": 7,
+   "pass_threshold": 70
+  },
+  "confident": true,
+  "ambiguous_fields": [],
+  "schema": "standard",
+  "evidence": " Students must complete 3 Challenges (formative assessments), 1 Milestone (summative assessment), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/379/syllabus_pdf/3ad91af3757b12122f575257414064db.pdf",
+  "page_name": "AI Literacy"
  },
  "computer-applications": {
   "url": "https://www.sophia.org/online-courses/computer-science-and-it/computer-applications/",
   "name": "Computer Applications",
+  "category_slug": "computer-science-and-it",
   "counts": {
    "challenges": 4,
    "milestones": 2,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 25
+   "transfer_partners": 25,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 4 Challenges (formative assessments), 2 Milestones (summative assessments), and 2 Touchstones (project-based assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 4 Challenges (formative assessments), 2 Milestones (summative assessments), and 2 Touchstones (project-based assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/345/syllabus_pdf/46392b48756d79a5ade9ce112d138ee3.pdf",
+  "page_name": "Computer Applications"
+ },
+ "data-literacy": {
+  "url": "https://www.sophia.org/online-courses/computer-science-and-it/data-literacy/",
+  "name": "Data Literacy",
+  "category_slug": "computer-science-and-it",
+  "counts": {
+   "challenges": 6,
+   "milestones": 2,
+   "touchstones": 1,
+   "knowledge_checks": 0
+  },
+  "extras": {
+   "credits": 1.0,
+   "transfer_partners": 9,
+   "pass_threshold": 70
+  },
+  "confident": true,
+  "ambiguous_fields": [],
+  "schema": "standard",
+  "evidence": " You must complete 6 Challenges (formative assessments), 2 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/375/syllabus_pdf/44861ee123d62655a0b02fa304d67748.pdf",
+  "page_name": "Data Literacy"
  },
  "digital-literacy": {
   "url": "https://www.sophia.org/online-courses/computer-science-and-it/digital-literacy/",
   "name": "Digital Literacy",
+  "category_slug": "computer-science-and-it",
   "counts": {
    "challenges": 6,
    "milestones": 2,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 11
+   "transfer_partners": 15,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 6 Challenges (formative assessments), 2 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 6 Challenges (formative assessments), 2 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/365/syllabus_pdf/35ae5a8ae48f6241289fc91a5096ecea.pdf",
+  "page_name": "Digital Literacy"
+ },
+ "introduction-to-c-programming": {
+  "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-c-programming/",
+  "name": "Introduction to C++ Programming",
+  "category_slug": "computer-science-and-it",
+  "counts": {
+   "challenges": 18,
+   "milestones": 6,
+   "touchstones": 3,
+   "knowledge_checks": 0
+  },
+  "extras": {
+   "credits": 3.0,
+   "transfer_partners": 4,
+   "pass_threshold": 70
+  },
+  "confident": true,
+  "ambiguous_fields": [],
+  "schema": "standard",
+  "evidence": " To pass, you must complete 18 Challenges (formative assessments), 6 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or higher",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/373/syllabus_pdf/32f2b106d4314374e5bf6ad2a1e2798e.pdf",
+  "page_name": "Introduction to C++ Programming"
+ },
+ "introduction-to-cybersecurity": {
+  "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-cybersecurity/",
+  "name": "Introduction to Cybersecurity",
+  "category_slug": "computer-science-and-it",
+  "counts": {
+   "challenges": 18,
+   "milestones": 6,
+   "touchstones": 3,
+   "knowledge_checks": 0
+  },
+  "extras": {
+   "credits": 3.0,
+   "transfer_partners": 4,
+   "pass_threshold": 70
+  },
+  "confident": true,
+  "ambiguous_fields": [],
+  "schema": "standard",
+  "evidence": " You must complete 18 Challenges (formative assessments), 6 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/394/syllabus_pdf/2f66b462f21599136ea6719fdf26d035.pdf",
+  "page_name": "Introduction to Cybersecurity"
  },
  "introduction-to-information-technology": {
   "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-information-technology/",
   "name": "Introduction to Information Technology",
+  "category_slug": "computer-science-and-it",
   "counts": {
    "challenges": 11,
    "milestones": 5,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 91
+   "transfer_partners": 90,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 11 Challenges (formative assessments), and 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 11 Challenges (formative assessments), and 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/327/syllabus_pdf/e2f99fdbba06a5aebe19e1a43673edc0.pdf",
+  "page_name": "Introduction to Information Technology"
  },
  "introduction-to-java-programming": {
   "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-java-programming/",
   "name": "Introduction to Java Programming",
+  "category_slug": "computer-science-and-it",
   "counts": {
    "challenges": 11,
    "milestones": 3,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 73
+   "transfer_partners": 73,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 11 Challenges (formative assessments), 3 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 11 Challenges (formative assessments), 3 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/231/syllabus_pdf/f8789831cad6f8796990dabcd19d5da0.pdf",
+  "page_name": "Introduction to Java Programming"
  },
  "introduction-to-networking": {
   "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-networking/",
   "name": "Introduction to Networking",
+  "category_slug": "computer-science-and-it",
   "counts": {
    "challenges": 15,
    "milestones": 6,
    "touchstone_tasks": 4,
-   "touchstones": 5
+   "touchstones": 5,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 67
+   "transfer_partners": 66,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 15 Challenges (formative assessments), 6 Milestones (summative assessments), and 4 Touchstone Tasks and 1 Touchstone (project-based or written assessments) with an overall score of "
+  "evidence": " You must complete 15 Challenges (formative assessments), 6 Milestones (summative assessments), and 4 Touchstone Tasks and 1 Touchstone (project-based or written assessments) with an overall score of ",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/352/syllabus_pdf/dcae2dcbac7470ab77c5ff595e5ce6b9.pdf",
+  "page_name": "Introduction to Networking"
  },
  "introduction-to-python-programming": {
   "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-python-programming/",
   "name": "Introduction to Python Programming",
+  "category_slug": "computer-science-and-it",
   "counts": {
    "challenges": 11,
    "milestones": 3,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 72
+   "transfer_partners": 72,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 11 Challenges (formative assessments), 3 Milestones (summative assessments), and 1 Touchstone (project-based assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 11 Challenges (formative assessments), 3 Milestones (summative assessments), and 1 Touchstone (project-based assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/224/syllabus_pdf/1a76d071d1551a21edae939390ac2652.pdf",
+  "page_name": "Introduction to Python Programming"
  },
  "introduction-to-relational-databases": {
   "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
   "name": "Introduction to Relational Databases",
+  "category_slug": "computer-science-and-it",
   "counts": {
    "challenges": 19,
    "milestones": 6,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 78
+   "transfer_partners": 78,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 19 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 19 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/268/syllabus_pdf/92d90cb74e2319280717d078c74c17db.pdf",
+  "page_name": "Introduction to Relational Databases"
  },
  "introduction-to-web-development": {
   "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-web-development/",
   "name": "Introduction to Web Development",
+  "category_slug": "computer-science-and-it",
   "counts": {
    "challenges": 15,
    "milestones": 6,
    "touchstone_tasks": 1,
-   "touchstones": 4
+   "touchstones": 4,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 78
+   "transfer_partners": 77,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 15 Challenges (formative assessments), 6 Milestones (summative assessments), and 1 Touchstone Task and 3 Touchstones (project-based or written assessments) with an overall score of "
+  "evidence": " You must complete 15 Challenges (formative assessments), 6 Milestones (summative assessments), and 1 Touchstone Task and 3 Touchstones (project-based or written assessments) with an overall score of ",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/366/syllabus_pdf/aaf950db8230f0c3224a3f861a2adafe.pdf",
+  "page_name": "Introduction to Web Development"
  },
  "english-composition-i": {
   "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-i/",
   "name": "English Composition I",
+  "category_slug": "english-and-communication",
   "counts": {
    "challenges": 14,
    "touchstones": 5,
-   "milestones": 0
+   "milestones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 104
+   "transfer_partners": 103,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 14 Challenges (formative assessments) and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 14 Challenges (formative assessments) and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+  "page_name": "English Composition I"
  },
  "english-composition-ii": {
   "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-ii/",
   "name": "English Composition II",
+  "category_slug": "english-and-communication",
   "counts": {
    "challenges": 9,
    "touchstones": 7,
-   "milestones": 0
+   "milestones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 103
+   "transfer_partners": 101,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 9 Challenges (formative assessments) and 7 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 9 Challenges (formative assessments) and 7 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/319/syllabus_pdf/6abd3255e0cd9cfeab7b42cfc6314ce6.pdf",
+  "page_name": "English Composition II"
  },
  "foundations-of-english-composition": {
   "url": "https://www.sophia.org/online-courses/english-and-communication/foundations-of-english-composition/",
   "name": "Foundations of English Composition",
+  "category_slug": "english-and-communication",
   "counts": {
    "challenges": 8,
    "milestones": 4,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 50
+   "transfer_partners": 46,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 8 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 8 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/275/syllabus_pdf/5981bc42aa50c55c191fbe9cf1a9fd0b.pdf",
+  "page_name": "Foundations of English Composition"
  },
  "public-speaking": {
   "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
   "name": "Public Speaking",
+  "category_slug": "english-and-communication",
   "counts": {
    "challenges": 14,
    "milestones": 5,
-   "touchstones": 5
+   "touchstones": 5,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 105
+   "transfer_partners": 104,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 14 Challenges (formative assessments), 5 Milestones (summative assessments), and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 14 Challenges (formative assessments), 5 Milestones (summative assessments), and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+  "page_name": "Public Speaking"
  },
  "visual-communications": {
   "url": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/",
   "name": "Visual Communications",
+  "category_slug": "english-and-communication",
   "counts": {
    "challenges": 11,
    "milestones": 5,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 87
+   "transfer_partners": 85,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 11 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 11 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/291/syllabus_pdf/2bcf41edecb1bc179a1294f47fc89a78.pdf",
+  "page_name": "Visual Communications"
  },
  "workplace-communication": {
   "url": "https://www.sophia.org/online-courses/english-and-communication/workplace-communication/",
   "name": "Workplace Communication",
+  "category_slug": "english-and-communication",
   "counts": {
    "challenges": 12,
    "milestones": 4,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 87
+   "transfer_partners": 85,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/363/syllabus_pdf/d80f04dc1be61a084e04c12e5d7a40fc.pdf",
+  "page_name": "Workplace Communication"
  },
  "ancient-greek-philosophers": {
   "url": "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
   "name": "Ancient Greek Philosophers",
+  "category_slug": "humanities",
   "counts": {
    "challenges": 4,
    "milestones": 1,
    "touchstone_tasks": 1,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 89
+   "transfer_partners": 85,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 4 Challenges (formative assessments), 1 Milestone (summative assessment), and 1 Touchstone Tasks and 2 Touchstones (project-based or written assessment) with an overall score of 70%"
+  "evidence": " You must complete 4 Challenges (formative assessments), 1 Milestone (summative assessment), and 1 Touchstone Tasks and 2 Touchstones (project-based or written assessment) with an overall score of 70%",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
+  "page_name": "Ancient Greek Philosophers"
  },
  "approaches-to-studying-religions": {
   "url": "https://www.sophia.org/online-courses/humanities/approaches-to-studying-religions/",
   "name": "Approaches to Studying Religions",
+  "category_slug": "humanities",
   "counts": {
    "challenges": 15,
    "milestones": 4,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 89
+   "transfer_partners": 86,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 15 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 15 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/269/syllabus_pdf/be1b2d2b8473f3820335eef8c118a421.pdf",
+  "page_name": "Approaches to Studying Religions"
  },
  "art-history-i": {
   "url": "https://www.sophia.org/online-courses/humanities/art-history-i/",
   "name": "Art History I",
+  "category_slug": "humanities",
   "counts": {
    "challenges": 16,
    "milestones": 5,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 99
+   "transfer_partners": 96,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 16 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 16 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+  "page_name": "Art History I"
  },
  "art-history-ii": {
   "url": "https://www.sophia.org/online-courses/humanities/art-history-ii/",
   "name": "Art History II",
+  "category_slug": "humanities",
   "counts": {
    "challenges": 14,
    "milestones": 5,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 91
+   "transfer_partners": 87,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 14 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 14 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/289/syllabus_pdf/65e53b85a6f63e6e17f38692cdca063d.pdf",
+  "page_name": "Art History II"
  },
  "critical-thinking": {
   "url": "https://www.sophia.org/online-courses/humanities/critical-thinking/",
   "name": "Critical Thinking",
+  "category_slug": "humanities",
   "counts": {
    "challenges": 13,
    "milestones": 4,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 86
+   "transfer_partners": 85,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete all 13 Challenges (formative assessments), 4 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete all 13 Challenges (formative assessments), 4 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/304/syllabus_pdf/2f6d8ec75f264abcf395d416b21a5bb0.pdf",
+  "page_name": "Critical Thinking"
  },
  "introduction-to-ethics": {
   "url": "https://www.sophia.org/online-courses/humanities/introduction-to-ethics/",
   "name": "Introduction to Ethics",
+  "category_slug": "humanities",
   "counts": {
    "challenges": 13,
    "milestones": 5,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 96
+   "transfer_partners": 94,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 13 Challenges (formative assessments), 5 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 13 Challenges (formative assessments), 5 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/314/syllabus_pdf/ee85ce764766dde040e355e1150fed1e.pdf",
+  "page_name": "Introduction to Ethics"
+ },
+ "introduction-to-philosophy": {
+  "url": "https://www.sophia.org/online-courses/humanities/introduction-to-philosophy/",
+  "name": "Introduction to Philosophy",
+  "category_slug": "humanities",
+  "counts": {
+   "challenges": 19,
+   "milestones": 4,
+   "touchstones": 3,
+   "knowledge_checks": 0
+  },
+  "extras": {
+   "credits": 3.0,
+   "transfer_partners": 4,
+   "pass_threshold": 70
+  },
+  "confident": true,
+  "ambiguous_fields": [],
+  "schema": "standard",
+  "evidence": " Students must complete 19 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/384/syllabus_pdf/b8d64b39c41269aecab6e227c4dfcc67.pdf",
+  "page_name": "Introduction to Philosophy"
  },
  "french-i": {
   "url": "https://www.sophia.org/online-courses/language/french-i/",
   "name": "French I",
+  "category_slug": "language",
   "counts": {
    "challenges": 12,
    "milestones": 4,
-   "touchstones": 5
+   "touchstones": 5,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 72
+   "transfer_partners": 69,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/372/syllabus_pdf/ed79820e6bd78ddb9dfa00d74a123956.pdf",
+  "page_name": "French I"
  },
  "spanish-i": {
   "url": "https://www.sophia.org/online-courses/language/spanish-i/",
   "name": "Spanish I",
+  "category_slug": "language",
   "counts": {
    "challenges": 9,
    "milestones": 4,
-   "touchstones": 5
+   "touchstones": 5,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 86
+   "transfer_partners": 85,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 9 Challenges (formative assessments), 4 Milestones (summative assessments), and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 9 Challenges (formative assessments), 4 Milestones (summative assessments), and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/298/syllabus_pdf/4861e29cf1fb73b5e242b2b35bb965e1.pdf",
+  "page_name": "Spanish I"
  },
  "spanish-ii": {
   "url": "https://www.sophia.org/online-courses/language/spanish-ii/",
   "name": "Spanish II",
+  "category_slug": "language",
   "counts": {
    "challenges": 9,
    "milestones": 4,
-   "touchstones": 5
+   "touchstones": 5,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 84
+   "transfer_partners": 83,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 9 Challenges (formative assessments), 4 Milestones (summative assessments), and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 9 Challenges (formative assessments), 4 Milestones (summative assessments), and 5 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/315/syllabus_pdf/f4db759f9b76b5e0382f8ad0587b810d.pdf",
+  "page_name": "Spanish II"
  },
  "calculus-i": {
   "url": "https://www.sophia.org/online-courses/math/calculus-i/",
   "name": "Calculus I",
+  "category_slug": "math",
   "counts": {
    "challenges": 21,
    "milestones": 6,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 4.0,
-   "transfer_partners": 93
+   "transfer_partners": 91,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 21 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 21 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/313/syllabus_pdf/b4b5bb54ae8a43cf600da080a89dfd2e.pdf",
+  "page_name": "Calculus I"
  },
  "college-algebra": {
   "url": "https://www.sophia.org/online-courses/math/college-algebra/",
   "name": "College Algebra",
+  "category_slug": "math",
   "counts": {
    "challenges": 22,
    "milestones": 6,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 105
+   "transfer_partners": 104,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 22 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 22 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/305/syllabus_pdf/4a9c935f7f3a5f1f9797ba6f34e413a7.pdf",
+  "page_name": "College Algebra"
  },
  "foundations-of-statistics": {
   "url": "https://www.sophia.org/online-courses/math/foundations-of-statistics/",
   "name": "Foundations of Statistics",
+  "category_slug": "math",
   "counts": {
    "challenges": 5,
    "milestones": 3,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 2.0,
-   "transfer_partners": 51
+   "transfer_partners": 45,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 5 Challenges (formative assessments) and 3 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 5 Challenges (formative assessments) and 3 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/279/syllabus_pdf/d5f960cefcf72c4167de2cb3be90f006.pdf",
+  "page_name": "Foundations of Statistics"
  },
  "introduction-to-college-mathematics": {
   "url": "https://www.sophia.org/online-courses/math/introduction-to-college-mathematics/",
   "name": "Introduction to College Mathematics",
+  "category_slug": "math",
   "counts": {
    "challenges": 15,
    "milestones": 6,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 77
+   "transfer_partners": 76,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 15 Challenge assessments (these are like quizzes) and 6 Milestone assessments (these are like tests) with an overall score of 70% or better."
+  "evidence": " You must complete 15 Challenge assessments (these are like quizzes) and 6 Milestone assessments (these are like tests) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/288/syllabus_pdf/4ef9cdc688b587f2609ca7d505d4139d.pdf",
+  "page_name": "Introduction to College Mathematics"
  },
  "introduction-to-statistics": {
   "url": "https://www.sophia.org/online-courses/math/introduction-to-statistics/",
   "name": "Introduction to Statistics",
+  "category_slug": "math",
   "counts": {
    "challenges": 20,
    "milestones": 6,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 103
+   "transfer_partners": 102,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 20 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 20 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/280/syllabus_pdf/f69c3ad26643f08e1956762b842b99ea.pdf",
+  "page_name": "Introduction to Statistics"
  },
  "precalculus": {
   "url": "https://www.sophia.org/online-courses/math/precalculus/",
   "name": "Precalculus",
+  "category_slug": "math",
   "counts": {
    "challenges": 17,
    "milestones": 6,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 84
+   "transfer_partners": 82,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 17 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 17 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/325/syllabus_pdf/570732fea52f098e37aedeefaaab0a5b.pdf",
+  "page_name": "Precalculus"
  },
  "anatomy-and-physiology-i": {
   "url": "https://www.sophia.org/online-courses/science/anatomy-and-physiology-i/",
   "name": "Anatomy and Physiology I",
+  "category_slug": "science",
   "counts": {
    "challenges": 17,
    "milestones": 5,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 83
+   "transfer_partners": 83,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 17 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 17 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/244/syllabus_pdf/c730c5c9d021d2f6f98c49ed72ff7b51.pdf",
+  "page_name": "Anatomy and Physiology I"
  },
  "anatomy-and-physiology-i-lab": {
   "url": "https://www.sophia.org/online-courses/science/anatomy-and-physiology-i-lab/",
   "name": "Anatomy and Physiology I Lab",
+  "category_slug": "science",
   "counts": {
    "activities": 13,
    "touchstones": 2,
    "challenges": 0,
-   "milestones": 0
+   "milestones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 66
+   "transfer_partners": 67,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "lab",
-  "evidence": " You must complete 13 Activities (formative assessments) and 2 Touchstones (written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 13 Activities (formative assessments) and 2 Touchstones (written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/354/syllabus_pdf/ac16aa0a3cbef338100f41547932cbe2.pdf",
+  "page_name": "Anatomy and Physiology I Lab"
  },
  "anatomy-and-physiology-ii": {
   "url": "https://www.sophia.org/online-courses/science/anatomy-and-physiology-ii/",
   "name": "Anatomy and Physiology II",
+  "category_slug": "science",
   "counts": {
    "challenges": 13,
    "milestones": 4,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 72
+   "transfer_partners": 71,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 13 Challenges (formative assessments), and 4 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 13 Challenges (formative assessments), and 4 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/257/syllabus_pdf/4796a55e65e232ac4b18b5bdec207b0d.pdf",
+  "page_name": "Anatomy and Physiology II"
  },
  "anatomy-and-physiology-ii-lab": {
   "url": "https://www.sophia.org/online-courses/science/anatomy-and-physiology-ii-lab/",
   "name": "Anatomy and Physiology II Lab",
+  "category_slug": "science",
   "counts": {
    "activities": 15,
    "touchstones": 2,
    "challenges": 0,
-   "milestones": 0
+   "milestones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 58
+   "transfer_partners": 58,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "lab",
-  "evidence": " You must complete 15 Activities (formative assessments) and 2 Touchstones (written assignments) with an overall score of 70% or better."
+  "evidence": " You must complete 15 Activities (formative assessments) and 2 Touchstones (written assignments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/258/syllabus_pdf/52a70dd0bcbd4e990e195ae4adb74c25.pdf",
+  "page_name": "Anatomy and Physiology II Lab"
  },
  "environmental-science": {
   "url": "https://www.sophia.org/online-courses/science/environmental-science/",
   "name": "Environmental Science",
+  "category_slug": "science",
   "counts": {
    "challenges": 13,
+   "knowledge_checks": 4,
    "milestones": 5,
    "touchstones": 1
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 95
+   "transfer_partners": 92,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 13 Challenges (formative assessments), 4 Knowledge Checks (short answer responses), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) wit"
+  "evidence": " You must complete 13 Challenges (formative assessments), 4 Knowledge Checks (short answer responses), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) wit",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/341/syllabus_pdf/28fa2c4567b78f16fc7a02da90ee3404.pdf",
+  "page_name": "Environmental Science"
  },
  "health-fitness-and-wellness": {
   "url": "https://www.sophia.org/online-courses/science/health-fitness-and-wellness/",
   "name": "Health, Fitness, and Wellness",
+  "category_slug": "science",
   "counts": {
    "challenges": 13,
    "milestones": 5,
-   "touchstones": 1
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 56
+   "transfer_partners": 56,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 13 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone with an overall score of 70% or better."
+  "evidence": " You must complete 13 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/256/syllabus_pdf/6773a1d89b78c003184c7a1d6da17705.pdf",
+  "page_name": "Health, Fitness, and Wellness"
  },
  "human-biology": {
   "url": "https://www.sophia.org/online-courses/science/human-biology/",
   "name": "Human Biology",
+  "category_slug": "science",
   "counts": {
    "challenges": 21,
    "milestones": 7,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 101
+   "transfer_partners": 99,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 21 Challenges (formative assessments) and 7 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 21 Challenges (formative assessments) and 7 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/297/syllabus_pdf/12e5201c898036a057551e01b85d2e06.pdf",
+  "page_name": "Human Biology"
  },
  "human-biology-lab": {
   "url": "https://www.sophia.org/online-courses/science/human-biology-lab/",
   "name": "Human Biology Lab",
+  "category_slug": "science",
   "counts": {
    "activities": 14,
    "touchstones": 2,
    "challenges": 0,
-   "milestones": 0
+   "milestones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 68
+   "transfer_partners": 63,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "lab",
-  "evidence": " You must complete 14 Activities (formative assessments) and 2 Touchstones (written assignments) with an overall course average of 70% or better."
+  "evidence": " You must complete 14 Activities (formative assessments) and 2 Touchstones (written assignments) with an overall course average of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/316/syllabus_pdf/435ead2731492002a6fa4bd709be79ad.pdf",
+  "page_name": "Human Biology Lab"
  },
  "introduction-to-chemistry": {
   "url": "https://www.sophia.org/online-courses/science/introduction-to-chemistry/",
   "name": "Introduction to Chemistry",
+  "category_slug": "science",
   "counts": {
    "challenges": 12,
    "milestones": 4,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 91
+   "transfer_partners": 88,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenge assessments (these are like quizzes), and 4 Milestone assessments (these are like tests), with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenge assessments (these are like quizzes), and 4 Milestone assessments (these are like tests), with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/286/syllabus_pdf/a452e15d203b77080748304b71723885.pdf",
+  "page_name": "Introduction to Chemistry"
  },
  "introduction-to-chemistry-lab": {
   "url": "https://www.sophia.org/online-courses/science/introduction-to-chemistry-lab/",
   "name": "Introduction to Chemistry Lab",
+  "category_slug": "science",
   "counts": {
    "activities": 15,
    "touchstones": 2,
    "challenges": 0,
-   "milestones": 0
+   "milestones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 68
+   "transfer_partners": 66,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "lab",
-  "evidence": " You must complete 15 Activities (formative assessments), and 2 Touchstones (written assignments) with an overall course average of 70% or better."
+  "evidence": " You must complete 15 Activities (formative assessments), and 2 Touchstones (written assignments) with an overall course average of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/317/syllabus_pdf/f5d434c9da3c6e6c1d5de145a752d720.pdf",
+  "page_name": "Introduction to Chemistry Lab"
  },
  "introduction-to-nutrition": {
   "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
   "name": "Introduction to Nutrition",
+  "category_slug": "science",
   "counts": {
    "challenges": 17,
    "milestones": 4,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 86
+   "transfer_partners": 87,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 17 Challenges (formative assessments) and 4 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 17 Challenges (formative assessments) and 4 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/320/syllabus_pdf/0323cc15afe54dc1952096a5a7687999.pdf",
+  "page_name": "Introduction to Nutrition"
  },
  "introduction-to-physics": {
   "url": "https://www.sophia.org/online-courses/science/introduction-to-physics/",
   "name": "Introduction to Physics",
+  "category_slug": "science",
   "counts": {
    "challenges": 18,
    "milestones": 7,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 28
+   "transfer_partners": 34,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 18 Challenges (formative assessments) and 7 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 18 Challenges (formative assessments) and 7 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/355/syllabus_pdf/efc59e632ada957b327c4eaefb0a26bb.pdf",
+  "page_name": "Introduction to Physics"
+ },
+ "introduction-to-sustainability": {
+  "url": "https://www.sophia.org/online-courses/science/introduction-to-sustainability/",
+  "name": "Introduction to Sustainability",
+  "category_slug": "science",
+  "counts": {
+   "challenges": 12,
+   "milestones": 5,
+   "touchstones": 1,
+   "knowledge_checks": 0
+  },
+  "extras": {
+   "credits": 3.0,
+   "transfer_partners": 4,
+   "pass_threshold": 70
+  },
+  "confident": true,
+  "ambiguous_fields": [],
+  "schema": "standard",
+  "evidence": " Students must complete 12 Challenges (formative assessments), 5 Milestones (summative assessments), and 1 Touchstone (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/387/syllabus_pdf/f34cf2eb9372b60a8d5124c55021b855.pdf",
+  "page_name": "Introduction to Sustainability"
  },
  "medical-terminology": {
   "url": "https://www.sophia.org/online-courses/science/medical-terminology/",
   "name": "Medical Terminology",
+  "category_slug": "science",
   "counts": {
    "challenges": 21,
    "milestones": 7,
    "touchstone_tasks": 1,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 36
+   "transfer_partners": 43,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 21 Challenges (formative assessments), 7 Milestones (summative assessments), and 1 Touchstone Task and 1 Touchstone (project-based or written assessments) with an overall score of 7"
+  "evidence": " You must complete 21 Challenges (formative assessments), 7 Milestones (summative assessments), and 1 Touchstone Task and 1 Touchstone (project-based or written assessments) with an overall score of 7",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/326/syllabus_pdf/babd3c8c498bc7c99e06c0cd02d2c5cc.pdf",
+  "page_name": "Medical Terminology"
  },
  "microbiology": {
   "url": "https://www.sophia.org/online-courses/science/microbiology/",
   "name": "Microbiology",
+  "category_slug": "science",
   "counts": {
    "challenges": 19,
    "milestones": 6,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 83
+   "transfer_partners": 81,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 19 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 19 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/358/syllabus_pdf/4a5520b34877995cb7d4e94b2ea0d913.pdf",
+  "page_name": "Microbiology"
  },
  "microbiology-lab": {
   "url": "https://www.sophia.org/online-courses/science/microbiology-lab/",
   "name": "Microbiology Lab",
+  "category_slug": "science",
   "counts": {
    "activities": 15,
    "touchstones": 2,
    "challenges": 0,
-   "milestones": 0
+   "milestones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 1.0,
-   "transfer_partners": 67
+   "transfer_partners": 66,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "lab",
-  "evidence": " You must complete 15 Activities (formative assessments) and 2 Touchstones (written assignments) with an overall course average of 70% or better."
+  "evidence": " You must complete 15 Activities (formative assessments) and 2 Touchstones (written assignments) with an overall course average of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/252/syllabus_pdf/870e9323bbee6b16fbe6b886baaaf1b9.pdf",
+  "page_name": "Microbiology Lab"
  },
  "public-and-community-health": {
   "url": "https://www.sophia.org/online-courses/science/public-and-community-health/",
   "name": "Public and Community Health",
+  "category_slug": "science",
   "counts": {
    "challenges": 19,
    "milestones": 6,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 57
+   "transfer_partners": 55,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 19 Challenges (formative assessments), 6 Milestones (summative assessments), and 2 Touchstones with an overall score of 70% or better."
+  "evidence": " You must complete 19 Challenges (formative assessments), 6 Milestones (summative assessments), and 2 Touchstones with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/276/syllabus_pdf/9715c4d6336a59a7f1bec1cf0aa748cc.pdf",
+  "page_name": "Public and Community Health"
  },
  "criminology": {
   "url": "https://www.sophia.org/online-courses/social-science/criminology/",
   "name": "Criminology",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 12,
    "milestones": 4,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 63
+   "transfer_partners": 61,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/277/syllabus_pdf/8016b467097b252e20da71ee11f5cd13.pdf",
+  "page_name": "Criminology"
  },
  "introduction-to-criminal-justice": {
   "url": "https://www.sophia.org/online-courses/social-science/introduction-to-criminal-justice/",
   "name": "Introduction to Criminal Justice",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 12,
    "milestones": 4,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 56
+   "transfer_partners": 56,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/299/syllabus_pdf/cf2eeb1ff44fcc94d626b19209c7bb14.pdf",
+  "page_name": "Introduction to Criminal Justice"
  },
  "introduction-to-education": {
   "url": "https://www.sophia.org/online-courses/social-science/introduction-to-education/",
   "name": "Introduction to Education",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 13,
    "milestones": 5,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 14
+   "transfer_partners": 23,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 13 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 13 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/356/syllabus_pdf/96f3cb11deaa2a4d133437f6526751d4.pdf",
+  "page_name": "Introduction to Education"
  },
  "introduction-to-psychology": {
   "url": "https://www.sophia.org/online-courses/social-science/introduction-to-psychology/",
   "name": "Introduction to Psychology",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 13,
    "milestones": 4,
-   "touchstones": 3
+   "touchstones": 3,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 105
+   "transfer_partners": 103,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 13 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 13 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/272/syllabus_pdf/0d546fa22a229e55a0a8919f5db3891e.pdf",
+  "page_name": "Introduction to Psychology"
  },
  "introduction-to-sociology": {
   "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
   "name": "Introduction to Sociology",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 12,
    "milestones": 4,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 105
+   "transfer_partners": 103,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments), 4 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/274/syllabus_pdf/5fd5341e247af8aaf8d241ba988749bf.pdf",
+  "page_name": "Introduction to Sociology"
  },
  "lifespan-development": {
   "url": "https://www.sophia.org/online-courses/social-science/lifespan-development/",
   "name": "Lifespan Development",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 20,
    "milestones": 6,
-   "touchstones": 0
+   "touchstones": 1,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 76
+   "transfer_partners": 75,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 20 Challenges (formative assessments) and 6 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " Students must complete 20 Challenges (formative assessments) and 6 Milestones (summative assessments), 1 Touchstone (writing assignment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/361/syllabus_pdf/a101cc63be34ba1b055aa459c8687715.pdf",
+  "page_name": "Lifespan Development"
  },
  "macroeconomics": {
   "url": "https://www.sophia.org/online-courses/social-science/macroeconomics/",
   "name": "Macroeconomics",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 10,
    "milestones": 5,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 99
+   "transfer_partners": 98,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 10 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 10 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/318/syllabus_pdf/0cd4a460c70b857939d556908c5e87d7.pdf",
+  "page_name": "Macroeconomics"
  },
  "microeconomics": {
   "url": "https://www.sophia.org/online-courses/social-science/microeconomics/",
   "name": "Microeconomics",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 12,
    "milestones": 4,
-   "touchstones": 0
+   "touchstones": 0,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 98
+   "transfer_partners": 97,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments) and 4 Milestones (summative assessments) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments) and 4 Milestones (summative assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/335/syllabus_pdf/7c7de9b605602dc44b9d4da5f99e116d.pdf",
+  "page_name": "Microeconomics"
+ },
+ "social-psychology": {
+  "url": "https://www.sophia.org/online-courses/social-science/social-psychology/",
+  "name": "Social Psychology",
+  "category_slug": "social-science",
+  "counts": {
+   "challenges": 17,
+   "milestones": 4,
+   "touchstones": 3,
+   "knowledge_checks": 0
+  },
+  "extras": {
+   "credits": 3.0,
+   "transfer_partners": 25,
+   "pass_threshold": 70
+  },
+  "confident": true,
+  "ambiguous_fields": [],
+  "schema": "standard",
+  "evidence": " You must complete 17 Challenges (formative assessments), 4 Milestones (summative assessments), and 3 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/368/syllabus_pdf/5b43be4e92cd15d75d80d8b31c61ddd5.pdf",
+  "page_name": "Social Psychology"
  },
  "us-government": {
   "url": "https://www.sophia.org/online-courses/social-science/us-government/",
   "name": "U.S. Government",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 17,
    "milestones": 5,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 83
+   "transfer_partners": 81,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " Students must complete 17 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better."
+  "evidence": " Students must complete 17 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessments) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/367/syllabus_pdf/7d8d9e30d1c728461a1fabd0869ffe58.pdf",
+  "page_name": "U.S. Government"
  },
  "us-history-i": {
   "url": "https://www.sophia.org/online-courses/social-science/us-history-i/",
   "name": "U.S. History I",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 12,
    "milestones": 5,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 100
+   "transfer_partners": 98,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 12 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 12 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/353/syllabus_pdf/a5363eefee75728424920a2d26c1acdf.pdf",
+  "page_name": "U.S. History I"
  },
  "us-history-ii": {
   "url": "https://www.sophia.org/online-courses/social-science/us-history-ii/",
   "name": "U.S. History II",
+  "category_slug": "social-science",
   "counts": {
    "challenges": 17,
    "milestones": 5,
-   "touchstones": 2
+   "touchstones": 2,
+   "knowledge_checks": 0
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 99
+   "transfer_partners": 97,
+   "pass_threshold": 70
   },
   "confident": true,
   "ambiguous_fields": [],
   "schema": "standard",
-  "evidence": " You must complete 17 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessment) with an overall score of 70% or better."
+  "evidence": " You must complete 17 Challenges (formative assessments), 5 Milestones (summative assessments), and 2 Touchstones (project-based or written assessment) with an overall score of 70% or better.",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/357/syllabus_pdf/0017b148f4126c90294ecd22a87a56ce.pdf",
+  "page_name": "U.S. History II"
  }
 }
