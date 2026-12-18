@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-18",
  "courses": [
   {
    "course_code": "BUSI1025",
@@ -923,7 +923,7 @@
    "course_code": "PHIL1003",
    "ace_id": "SOPH-0108",
    "course_name": "Introduction to Philosophy",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-18",
    "credits": "3",
    "category": "Humanities",
    "retired": "N",
@@ -934,7 +934,7 @@
    "milestones": "4",
    "standalone_final": "N",
    "pass_threshold": "70",
-   "transfer_partners": "4",
+   "transfer_partners": "5",
    "sophia_slug": "introduction-to-philosophy"
   },
   {
