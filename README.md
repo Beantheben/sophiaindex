@@ -26,7 +26,7 @@ Community hours and difficulty still come from a published Google Sheet fed by t
 - A high-confidence count change opens or refreshes one pull request on `auto/course-corrections`. Nothing in the CSVs changes on the live site until that PR is merged.
 - A new course is added on that same pull request when the public page and the syllabus PDF yield every field the CSV needs (code, ACE id, counts, credits, units, partner total, and whether the final milestone is separate). The pull request also regenerates `courses/<slug>/` and `sitemap.xml`. If any of those fields cannot be read, the course is not guessed: the run opens an issue instead, and it does not push the course to `main`.
 - A course that disappears from the catalog is reported and is not deleted.
-- Partner transfer lists are re-read from each school's public Sophia page. When they change, the same pull request carries `data/partners.json` and the regenerated course pages. An open pull request is updated in place rather than replaced with a second one.
+- Partner transfer lists are re-read from each school's public Sophia page. When they change, the same pull request carries `data/partners.json` and the regenerated course pages. An open pull request is updated in place rather than replaced with a second one. A partner URL that redirects to `/disabled` and says the program is no longer active is treated as ended: the stale course list is dropped and the dead link is not kept.
 - After a successful run with nothing to review, the workflow commits `data/verified.txt` on `main` (and `data/snapshot.json` when the CSVs and the fallback have drifted). That commit does not add courses.
 
 Details, the mobile review path, and what the script refuses to guess are in [RUNBOOK.md](RUNBOOK.md).
