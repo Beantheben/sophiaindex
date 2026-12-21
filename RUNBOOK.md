@@ -89,7 +89,10 @@ Daily at ~09:17 UTC the Action rescrapes all 82 pages. Outcomes:
   the CSV if you can, close it.
 - **Partner lists** are re-fetched from each school's public `*.sophia.org`
   page. A real change rides the same PR. A failed crawl keeps the previous
-  file and does not block a course correction.
+  file and does not block a course correction. A page that redirects to
+  `/disabled` and says the program is no longer active is not a failed
+  crawl: the previous course list and dead URL are dropped, and the school
+  is stored without a published partner list.
 - **Scraper broken** (catalog < 70 courses, >20 % parse failures, any crash)
   → 🚨 issue + failed workflow (GitHub also emails you on scheduled-run
   failure). The site keeps serving the last-good CSV — breakage never

@@ -1974,5 +1974,12 @@
   "old": "4",
   "new": 5,
   "source": "https://www.sophia.org/online-courses/humanities/introduction-to-philosophy/"
+ },
+ {
+  "date": "2026-12-21",
+  "course": "Central Michigan University Online",
+  "type": "partner_inactive",
+  "note": "Sophia's Central Michigan University Online program page redirects to /disabled and says the program is no longer active. The stale transfer list and dead School page link were removed. Confirm with the registrar.",
+  "source": "https://cmich.sophia.org/disabled"
  }
 ]

@@ -11,6 +11,9 @@ What Sophia publishes (checked 2026-12-08):
   * Each partner has a page on its own subdomain (https://snhu.sophia.org/)
     with two server-rendered tables: courses that transfer, with the
     school's equivalency, and "Sophia Courses Without Transfer Equivalency".
+  * A partner subdomain that redirects to /disabled and says "This program
+    is no longer active" is an ended program, not a transient parse failure.
+    The previous course list is not kept, and the dead URL is not stored.
   * A course page's "See Partners" modal
     (/bin/sophia/listofprograms?programId=sophia&slug=...) lists featured
     partners for that course. It is a count-shaped summary, not the
@@ -71,7 +74,7 @@ SKIP_TITLES = {
 }
 
 
-def get(session, url):
+def get(session, url, allow_http_error=False):
     last = None
     for attempt in range(1, RETRIES + 1):
         try:
@@ -81,6 +84,10 @@ def get(session, url):
         else:
             if r.status_code < 400:
                 return r
+            # Partner pages that have been shut down redirect to /disabled
+            # and then return 404. The caller needs that body, not an exception.
+            if allow_http_error and r.status_code < 500 and r.status_code != 429:
+                return r
             if r.status_code < 500 and r.status_code != 429:
                 r.raise_for_status()
             last = requests.HTTPError(f"{r.status_code} {url}", response=r)
@@ -89,6 +96,38 @@ def get(session, url):
             print(f"       retry {attempt}/{RETRIES - 1} in {wait}s — {last}")
             time.sleep(wait)
     raise last
+
+
+INACTIVE_MARK = "this program is no longer active"
+
+
+def https_sophia_url(url):
+    """Directory rows still publish a few partner links as http://.
+
+    Those hosts redirect to HTTPS. Store the HTTPS form so course pages
+    do not send visitors through an extra hop.
+    """
+    url = (url or "").strip()
+    if url.startswith("http://") and ".sophia.org" in url.lower():
+        return "https://" + url[len("http://"):]
+    return url
+
+
+def program_inactive(response):
+    """True when Sophia has shut the partner program down.
+
+    A timeout or an unexplained 404 is not enough: those still keep the
+    previous list. The disabled landing page is explicit.
+    """
+    if response is None:
+        return False
+    final = (response.url or "").lower()
+    text = (response.text or "").lower()
+    if "/disabled" in final:
+        return True
+    if INACTIVE_MARK in text:
+        return True
+    return False
 
 
 def slugify(name):
@@ -244,6 +283,7 @@ def record_from_directory(raw, partner, used):
     url = raw.get("url") or ""
     if url == "null":
         url = ""
+    url = https_sophia_url(url)
     state = clean(raw.get("state") or "")
     slug = unique_slug(school_slug(name, url), used)
     rec = {
@@ -305,21 +345,39 @@ def collect(limit=0, dry_run=False, out_path="data/partners.json"):
     schools = []
     failed = []
     kept_previous = []
+    inactive_programs = []
     for i, raw in enumerate(partners, 1):
         rec = record_from_directory(raw, True, used)
         url = rec.get("url") or ""
         print(f"  [{i:>3}/{len(partners)}] {rec['slug'][:28]:28} {rec['name'][:48]}")
         parsed = None
+        inactive = False
         if url:
             try:
-                html = get(session, url).text
-                parsed = parse_partner_page(html)
+                response = get(session, url, allow_http_error=True)
+                if program_inactive(response):
+                    inactive = True
+                    inactive_programs.append(rec["slug"])
+                    print("       program is no longer active; dropping the stale list")
+                elif response.status_code >= 400:
+                    raise requests.HTTPError(
+                        f"{response.status_code} {url}", response=response)
+                else:
+                    parsed = parse_partner_page(response.text)
             except Exception as e:
                 print(f"       ERROR {e}")
                 failed.append(rec["slug"])
         else:
             failed.append(rec["slug"])
-        if parsed:
+        if inactive:
+            # Directory can still list a shut-down program. Do not keep the
+            # previous transfer table or the dead School page URL.
+            rec["partner"] = False
+            rec.pop("url", None)
+            rec.pop("parsed", None)
+            rec.pop("accepts", None)
+            rec.pop("declined", None)
+        elif parsed:
             rec["parsed"] = True
             rec["accepts"] = parsed["accepts"]
             rec["declined"] = parsed["declined"]
@@ -350,7 +408,7 @@ def collect(limit=0, dry_run=False, out_path="data/partners.json"):
     if fail_frac > MAX_FAIL_FRAC:
         print(f"\n{len(failed)}/{len(partners)} partner pages failed. "
               "Refusing to replace partners.json.")
-        _write_status(out_path, "failed", failed, kept_previous)
+        _write_status(out_path, "failed", failed, kept_previous, inactive_programs)
         return {"status": "failed", "failed": failed}
 
     for raw in others:
@@ -383,7 +441,7 @@ def collect(limit=0, dry_run=False, out_path="data/partners.json"):
     print(f"\nstatus={status} partners={doc['partner_count']} "
           f"others={doc['other_count']} failed={len(failed)} "
           f"kept_previous={len(kept_previous)}")
-    _write_status(out_path, status, failed, kept_previous)
+    _write_status(out_path, status, failed, kept_previous, inactive_programs)
     if dry_run:
         print("dry-run: not writing", out_path)
         return {"status": status, "dry_run": True, "failed": failed}
@@ -398,7 +456,7 @@ def collect(limit=0, dry_run=False, out_path="data/partners.json"):
     return {"status": status, "failed": failed}
 
 
-def _write_status(out_path, status, failed, kept_previous):
+def _write_status(out_path, status, failed, kept_previous, inactive_programs=None):
     """A side file the workflow can append to a pull request. Not site data."""
     report_dir = "reports"
     # When --outdir isn't a thing, reports/ sits next to the cwd (repo root).
@@ -411,6 +469,8 @@ def _write_status(out_path, status, failed, kept_previous):
             fh.write(f"fail {slug}\n")
         for slug in kept_previous:
             fh.write(f"kept {slug}\n")
+        for slug in inactive_programs or []:
+            fh.write(f"inactive {slug}\n")
     summary = os.path.join(report_dir, "partners_summary.md")
     with open(summary, "w", encoding="utf-8") as fh:
         fh.write("### Partner school lists\n\n")
@@ -431,6 +491,11 @@ def _write_status(out_path, status, failed, kept_previous):
             fh.write("\nKept the previous list because this fetch failed:\n\n")
             for slug in kept_previous:
                 fh.write(f"- `{slug}`\n")
+        if inactive_programs:
+            fh.write("\nProgram pages that say they are no longer active. "
+                     "The previous course list and dead School page URL were dropped:\n\n")
+            for slug in inactive_programs:
+                fh.write(f"- `{slug}`\n")
 
 
 def main():
@@ -448,7 +513,7 @@ def main():
         # The log and reports/partners_status.txt are the signal.
         print(f"ERROR {e}", file=sys.stderr)
         try:
-            _write_status(args.out, "failed", [str(e)], [])
+            _write_status(args.out, "failed", [str(e)], [], [])
         except Exception:
             pass
         sys.exit(0)
