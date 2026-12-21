@@ -51409,6 +51409,12 @@
    "parsed": true,
    "accepts": [
     {
+     "name": "AI Literacy",
+     "ace": "SOPH-0102",
+     "equiv": "Lower-Division Elective",
+     "credits": "1"
+    },
+    {
      "name": "Anatomy and Physiology I",
      "ace": "SOPH-0073",
      "equiv": "Lower-Division Elective, Liberal Art, Does Not Satisfy Nursing Prerequisite",
@@ -51525,8 +51531,14 @@
     {
      "name": "Critical Thinking",
      "ace": "SOPH-0065",
-     "equiv": "PHL 104 Critical Thinking",
+     "equiv": "Lower-Division Elective",
      "credits": "3"
+    },
+    {
+     "name": "Data Literacy",
+     "ace": "SOPH-0099",
+     "equiv": "Lower-Division Elective",
+     "credits": "1"
     },
     {
      "name": "Developing Effective Teams",
@@ -51579,7 +51591,7 @@
     {
      "name": "French I",
      "ace": "SOPH-0077",
-     "equiv": "FRN 111 Beginning French I",
+     "equiv": "Lower-Division Elective",
      "credits": "3"
     },
     {
@@ -51589,9 +51601,15 @@
      "credits": "3"
     },
     {
+     "name": "Healthcare Career Exploration",
+     "ace": "SOPH-0100",
+     "equiv": "Lower-Division Elective",
+     "credits": "1"
+    },
+    {
      "name": "Healthcare Management",
      "ace": "SOPH-0092",
-     "equiv": "HCS 310 Healthcare Systems",
+     "equiv": "Lower-Division Elective",
      "credits": "3"
     },
     {
@@ -51616,6 +51634,12 @@
      "name": "Introduction to Business",
      "ace": "SOPH-0014",
      "equiv": "Lower-Division Elective, Non-Liberal Art",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to C++ Programming",
+     "ace": "SOPH-0105",
+     "equiv": "Lower-Division Elective",
      "credits": "3"
     },
     {
@@ -51646,6 +51670,12 @@
      "name": "Introduction to Criminal Justice",
      "ace": "SOPH-0090",
      "equiv": "Lower-Division Elective, Liberal Art",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Cybersecurity",
+     "ace": "SOPH-0104",
+     "equiv": "Lower-Division Elective",
      "credits": "3"
     },
     {
@@ -51685,6 +51715,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to Philosophy",
+     "ace": "SOPH-0108",
+     "equiv": "Lower-Division Elective",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Physics",
      "ace": "SOPH-0095",
      "equiv": "Lower-Division Elective Credit, Non-Liberal Art",
@@ -51718,6 +51754,12 @@
      "name": "Introduction to Statistics",
      "ace": "SOPH-0005",
      "equiv": "Lower-Division Elective, Liberal Art, Math Gen Ed, Does Not Satisfy Nursing Prerequisite",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Sustainability",
+     "ace": "SOPH-0103",
+     "equiv": "Lower-Division Elective",
      "credits": "3"
     },
     {
@@ -51841,15 +51883,21 @@
      "credits": "3"
     },
     {
+     "name": "Social Psychology",
+     "ace": "SOPH-0101",
+     "equiv": "Lower-Division Elective",
+     "credits": "3"
+    },
+    {
      "name": "Spanish I",
      "ace": "SOPH-0057",
-     "equiv": "SPN 111 Beginning Spanish I",
+     "equiv": "Lower-Division Elective",
      "credits": "3"
     },
     {
      "name": "Spanish II",
      "ace": "SOPH-0064",
-     "equiv": "SPN 112 Beginning Spanish II",
+     "equiv": "Lower-Division Elective",
      "credits": "3"
     },
     {
@@ -51902,54 +51950,6 @@
     }
    ],
    "declined": [
-    {
-     "name": "AI Literacy",
-     "ace": "SOPH-0102",
-     "credits": "1",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Data Literacy",
-     "ace": "SOPH-0099",
-     "credits": "1",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Healthcare Career Exploration",
-     "ace": "SOPH-0100",
-     "credits": "1",
-     "category": "Career Success"
-    },
-    {
-     "name": "Introduction to C++ Programming",
-     "ace": "SOPH-0105",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Cybersecurity",
-     "ace": "SOPH-0104",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Philosophy",
-     "ace": "SOPH-0108",
-     "credits": "3",
-     "category": "Humanities"
-    },
-    {
-     "name": "Introduction to Sustainability",
-     "ace": "SOPH-0103",
-     "credits": "3",
-     "category": "Science"
-    },
-    {
-     "name": "Social Psychology",
-     "ace": "SOPH-0101",
-     "credits": "3",
-     "category": "Social Science"
-    },
     {
      "name": "Your AI-Era Job Search",
      "credits": "0",
