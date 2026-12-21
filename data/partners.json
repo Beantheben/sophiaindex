@@ -1,8 +1,8 @@
 {
- "collected": "2026-12-14",
+ "collected": "2026-12-20",
  "source": "https://www.sophia.org/find-your-school/",
  "note": "Partner schools are read from each school's public Sophia transfer page: a course under the equivalency table is listed as accepted, and a course under “Sophia Courses Without Transfer Equivalency” is listed as not currently transferring. Other transfer institutions have no per-course list on Sophia. This is not an evaluation by the school. Confirm with the registrar before enrolling.",
- "partner_count": 124,
+ "partner_count": 123,
  "other_count": 858,
  "schools": [
   {
@@ -11230,6 +11230,12 @@
      "credits": "4.5"
     },
     {
+     "name": "Introduction to C++ Programming",
+     "ace": "SOPH-0105",
+     "equiv": "IT2249 Introduction to Programming with Java",
+     "credits": "4.5"
+    },
+    {
      "name": "Introduction to Career Readiness",
      "ace": "SOPH-0061",
      "equiv": "GEN1500 General Transfer Elective",
@@ -11257,6 +11263,12 @@
      "name": "Introduction to Criminal Justice",
      "ace": "SOPH-0090",
      "equiv": "GEN1500 General Transfer Elective",
+     "credits": "4.5"
+    },
+    {
+     "name": "Introduction to Cybersecurity",
+     "ace": "SOPH-0104",
+     "equiv": "IT1500 Technology Transfer Elective",
      "credits": "4.5"
     },
     {
@@ -11296,6 +11308,12 @@
      "credits": "4.5"
     },
     {
+     "name": "Introduction to Philosophy",
+     "ace": "SOPH-0108",
+     "equiv": "HUM1500 Humanities Transfer",
+     "credits": "4.5"
+    },
+    {
      "name": "Introduction to Physics",
      "ace": "SOPH-0095",
      "equiv": "NSC1500 Natural Science",
@@ -11329,6 +11347,12 @@
      "name": "Introduction to Statistics",
      "ace": "SOPH-0005",
      "equiv": "Students starting at Capella prior to Fall 2026: MAT2001 Statistical Reasoning or MAT2150 Data Statistics for Everyday Life // Students starting Fall 2026 & afterwards: MAT2010 Practical Statistics",
+     "credits": "4.5"
+    },
+    {
+     "name": "Introduction to Sustainability",
+     "ace": "SOPH-0103",
+     "equiv": "GEN1500 General Elective Transfer",
      "credits": "4.5"
     },
     {
@@ -11519,26 +11543,6 @@
     }
    ],
    "declined": [
-    {
-     "name": "Introduction to C++ Programming",
-     "credits": "4.5",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Cybersecurity",
-     "credits": "4.5",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Philosophy",
-     "credits": "4.5",
-     "category": "Humanities"
-    },
-    {
-     "name": "Introduction to Sustainability",
-     "credits": "4.5",
-     "category": "Science"
-    },
     {
      "name": "Your AI-Era Job Search",
      "credits": "0",
@@ -33263,131 +33267,6 @@
    "partner": false
   },
   {
-   "slug": "mcc",
-   "name": "Middlesex Community College",
-   "partner": true,
-   "state": "Massachusetts",
-   "url": "https://mcc.sophia.org/",
-   "parsed": true,
-   "accepts": [
-    {
-     "name": "Art History I",
-     "ace": "SOPH-0006",
-     "equiv": "ART 105 - Art History Before 1500",
-     "credits": "3"
-    },
-    {
-     "name": "Business Communication",
-     "ace": "SOPH-0059",
-     "equiv": "BUS 213 - Business Communications",
-     "credits": "3"
-    },
-    {
-     "name": "Computer Applications",
-     "ace": "SOPH-0093",
-     "equiv": "CAP 101 - Computer Applications",
-     "credits": "1"
-    },
-    {
-     "name": "English Composition I",
-     "ace": "SOPH-0015",
-     "equiv": "ENG 101 - English Composition I",
-     "credits": "3"
-    },
-    {
-     "name": "English Composition II",
-     "ace": "SOPH-0030",
-     "equiv": "ENG 102 - English Composition II",
-     "credits": "3"
-    },
-    {
-     "name": "Environmental Science",
-     "ace": "SOPH-0016",
-     "equiv": "ENV 115 - Environmental Studies",
-     "credits": "3"
-    },
-    {
-     "name": "Human Biology",
-     "ace": "SOPH-0002",
-     "equiv": "BIO 105 - Basic Anatomy And Physiology",
-     "credits": "3"
-    },
-    {
-     "name": "Introduction to Business",
-     "ace": "SOPH-0014",
-     "equiv": "BUS 110 - Introduction To Business",
-     "credits": "3"
-    },
-    {
-     "name": "Introduction to Ethics",
-     "ace": "SOPH-0020",
-     "equiv": "ETH 101 - Ethics and Society",
-     "credits": "3"
-    },
-    {
-     "name": "Introduction to Psychology",
-     "ace": "SOPH-0048",
-     "equiv": "PSY 101 - Introduction To Psychology",
-     "credits": "3"
-    },
-    {
-     "name": "Introduction to Sociology",
-     "ace": "SOPH-0051",
-     "equiv": "SOC 101 - Introduction To Sociology",
-     "credits": "3"
-    },
-    {
-     "name": "Introduction to Statistics",
-     "ace": "SOPH-0005",
-     "equiv": "MAT 177 - Statistics",
-     "credits": "3"
-    },
-    {
-     "name": "Macroeconomics",
-     "ace": "SOPH-0012",
-     "equiv": "ECO 140 - Principles Of Macroeconomics",
-     "credits": "3"
-    },
-    {
-     "name": "Microeconomics",
-     "ace": "SOPH-0011",
-     "equiv": "ECO 150 - Principles Of Microeconomics",
-     "credits": "3"
-    },
-    {
-     "name": "Principles of Management",
-     "ace": "SOPH-0054",
-     "equiv": "BUS 210 - Principles Of Management",
-     "credits": "3"
-    },
-    {
-     "name": "Principles of Marketing",
-     "ace": "SOPH-0085",
-     "equiv": "BUS 240 - Principles of Marketing",
-     "credits": "3"
-    },
-    {
-     "name": "U.S. Government",
-     "ace": "SOPH-0071",
-     "equiv": "GOV 120 - American Government",
-     "credits": "3"
-    },
-    {
-     "name": "U.S. History I",
-     "ace": "SOPH-0022",
-     "equiv": "HST 121 - U.S. History Through 1876",
-     "credits": "3"
-    },
-    {
-     "name": "U.S. History II",
-     "ace": "SOPH-0025",
-     "equiv": "HST 122 - U.S. History After 1876",
-     "credits": "3"
-    }
-   ],
-   "declined": []
-  },
-  {
    "slug": "midland-university",
    "name": "Midland University",
    "partner": false
@@ -41685,7 +41564,7 @@
     {
      "name": "Approaches to Studying Religions",
      "ace": "SOPH-0008",
-     "equiv": "200 Level Philosophy Elective",
+     "equiv": "200 Level Global Issues Elective",
      "credits": "3"
     },
     {
@@ -41715,7 +41594,7 @@
     {
      "name": "Business Ethics",
      "ace": "SOPH-0076",
-     "equiv": "200 Level Open Elective or 200 Level Business Elective",
+     "equiv": "200 Level Civics Elective or 200 Level Business Elective",
      "credits": "3"
     },
     {
@@ -41733,7 +41612,7 @@
     {
      "name": "Career Readiness",
      "ace": "SOPH-0066",
-     "equiv": "100 Level Open Elective",
+     "equiv": "FYE 110 - The Empowered Learner: Habits for Success",
      "credits": "3"
     },
     {
@@ -41757,19 +41636,19 @@
     {
      "name": "Criminology",
      "ace": "SOPH-0084",
-     "equiv": "200 Level Criminal Justice Elective",
+     "equiv": "CRJ 101 - Introduction to Criminal Justice",
      "credits": "3"
     },
     {
      "name": "Critical Thinking",
      "ace": "SOPH-0065",
-     "equiv": "100 Level Humanities or Open Elective",
+     "equiv": "100 Level Arts or Humanities Elective",
      "credits": "3"
     },
     {
      "name": "English Composition I",
      "ace": "SOPH-0015",
-     "equiv": "100 Level English Elective / ENG110 College Writing",
+     "equiv": "ENG110 College Writing / IDS 105 - Interdisciplinary Writing",
      "credits": "3"
     },
     {
@@ -41793,7 +41672,7 @@
     {
      "name": "French I",
      "ace": "SOPH-0077",
-     "equiv": "100 Level Liberal Arts or Open Elective",
+     "equiv": "100 Level Liberal Arts / 100 Level Arts or Humanities Elective",
      "credits": "3"
     },
     {
@@ -41827,6 +41706,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to C++ Programming",
+     "ace": "SOPH-0105",
+     "equiv": "200 Level Computer Inforamtion Systems Elective",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Chemistry",
      "ace": "SOPH-0056",
      "equiv": "CHM 115 - General Chemistry I",
@@ -41851,6 +41736,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to Cybersecurity",
+     "ace": "SOPH-0104",
+     "equiv": "CYB 210 - Cybersecurity Fundamentals",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Education",
      "ace": "SOPH-0098",
      "equiv": "100 Level Open Elective",
@@ -41871,7 +41762,7 @@
     {
      "name": "Introduction to Java Programming",
      "ace": "SOPH-0062",
-     "equiv": "100 Level CIS Elective or 100 Level Open Elective",
+     "equiv": "100 Level Computer Information Systems Elective",
      "credits": "3"
     },
     {
@@ -41884,6 +41775,12 @@
      "name": "Introduction to Nutrition",
      "ace": "SOPH-0063",
      "equiv": "BIO150 Nutrition",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Philosophy",
+     "ace": "SOPH-0108",
+     "equiv": "PHL 101 - Introduction to Philosophy",
      "credits": "3"
     },
     {
@@ -41907,19 +41804,25 @@
     {
      "name": "Introduction to Relational Databases",
      "ace": "SOPH-0047",
-     "equiv": "CIS400 Elective",
+     "equiv": "CIS 400 Level Elective",
      "credits": "3"
     },
     {
      "name": "Introduction to Sociology",
      "ace": "SOPH-0051",
-     "equiv": "SOC101 Principles of Sociolog",
+     "equiv": "SOC101 Principles of Sociology",
      "credits": "3"
     },
     {
      "name": "Introduction to Statistics",
      "ace": "SOPH-0005",
      "equiv": "MAT220 Statistics I",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Sustainability",
+     "ace": "SOPH-0103",
+     "equiv": "ENV 110 - Exploring Environmental Issues",
      "credits": "3"
     },
     {
@@ -41931,7 +41834,7 @@
     {
      "name": "Lifespan Development",
      "ace": "SOPH-0078",
-     "equiv": "Open Elective",
+     "equiv": "200 Level Social and Behavioral Science Elective",
      "credits": "3"
     },
     {
@@ -41973,7 +41876,7 @@
     {
      "name": "Operations Management",
      "ace": "SOPH-0086",
-     "equiv": "BUS or MGT 200 Level Elective",
+     "equiv": "MGT 105 - Principles of Management",
      "credits": "3"
     },
     {
@@ -42027,7 +41930,7 @@
     {
      "name": "Public and Community Health",
      "ace": "SOPH-0087",
-     "equiv": "Liberal Arts Elective or Open Elective",
+     "equiv": "200 Level Liberal Arts Elective /200 Level Civics Elective",
      "credits": "3"
     },
     {
@@ -42045,13 +41948,13 @@
     {
      "name": "Spanish I",
      "ace": "SOPH-0057",
-     "equiv": "100 Level Liberal Arts or Open Elective",
+     "equiv": "SPA 103 - Conversational Spanish",
      "credits": "3"
     },
     {
      "name": "Spanish II",
      "ace": "SOPH-0064",
-     "equiv": "100 Level Liberal Arts or Open Elective",
+     "equiv": "100 Level Arts or Humanities Elective",
      "credits": "3"
     },
     {
@@ -42075,7 +41978,7 @@
     {
      "name": "Visual Communications",
      "ace": "SOPH-0009",
-     "equiv": "100 Elective Communications Elective",
+     "equiv": "COM 125 - Content Creation",
      "credits": "3"
     },
     {
@@ -42087,7 +41990,7 @@
     {
      "name": "Workplace Writing I",
      "ace": "SOPH-0050",
-     "equiv": "ENG 200 Elective or HUM 100 Elective",
+     "equiv": "FYE 140 - College Writing: Finding Your Voice",
      "credits": "3"
     },
     {
@@ -42153,34 +42056,10 @@
      "category": "Science"
     },
     {
-     "name": "Introduction to C++ Programming",
-     "ace": "SOPH-0105",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
      "name": "Introduction to Career Readiness",
      "ace": "SOPH-0061",
      "credits": "1",
      "category": "Career Success"
-    },
-    {
-     "name": "Introduction to Cybersecurity",
-     "ace": "SOPH-0104",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Philosophy",
-     "ace": "SOPH-0108",
-     "credits": "3",
-     "category": "Humanities"
-    },
-    {
-     "name": "Introduction to Sustainability",
-     "ace": "SOPH-0103",
-     "credits": "3",
-     "category": "Science"
     },
     {
      "name": "IT Career Exploration",
@@ -42242,7 +42121,7 @@
     {
      "name": "Approaches to Studying Religions",
      "ace": "SOPH-0008",
-     "equiv": "200 Level Philosophy Elective",
+     "equiv": "200 Level Global Issues Elective",
      "credits": "3"
     },
     {
@@ -42272,7 +42151,7 @@
     {
      "name": "Business Ethics",
      "ace": "SOPH-0076",
-     "equiv": "200 Level Open Elective or 200 Level Business Elective",
+     "equiv": "200 Level Civics Elective or 200 Level Business Elective",
      "credits": "3"
     },
     {
@@ -42290,7 +42169,7 @@
     {
      "name": "Career Readiness",
      "ace": "SOPH-0066",
-     "equiv": "100 Level Open Elective",
+     "equiv": "FYE 110 - The Empowered Learner: Habits for Success",
      "credits": "3"
     },
     {
@@ -42314,19 +42193,19 @@
     {
      "name": "Criminology",
      "ace": "SOPH-0084",
-     "equiv": "200 Level Criminal Justice Elective",
+     "equiv": "CRJ 101 - Introduction to Criminal Justice",
      "credits": "3"
     },
     {
      "name": "Critical Thinking",
      "ace": "SOPH-0065",
-     "equiv": "100 Level Humanities or Open Elective",
+     "equiv": "100 Level Arts or Humanities Elective",
      "credits": "3"
     },
     {
      "name": "English Composition I",
      "ace": "SOPH-0015",
-     "equiv": "100 Level English Elective / ENG110 College Writing",
+     "equiv": "ENG110 College Writing / IDS 105 - Interdisciplinary Writing",
      "credits": "3"
     },
     {
@@ -42350,7 +42229,7 @@
     {
      "name": "French I",
      "ace": "SOPH-0077",
-     "equiv": "100 Level Liberal Arts or Open Elective",
+     "equiv": "100 Level Liberal Arts / 100 Level Arts or Humanities Elective",
      "credits": "3"
     },
     {
@@ -42384,6 +42263,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to C++ Programming",
+     "ace": "SOPH-0105",
+     "equiv": "200 Level Computer Inforamtion Systems Elective",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Chemistry",
      "ace": "SOPH-0056",
      "equiv": "CHM 115 - General Chemistry I",
@@ -42408,6 +42293,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to Cybersecurity",
+     "ace": "SOPH-0104",
+     "equiv": "CYB 210 - Cybersecurity Fundamentals",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Education",
      "ace": "SOPH-0098",
      "equiv": "100 Level Open Elective",
@@ -42428,7 +42319,7 @@
     {
      "name": "Introduction to Java Programming",
      "ace": "SOPH-0062",
-     "equiv": "100 Level CIS Elective or 100 Level Open Elective",
+     "equiv": "100 Level Computer Information Systems Elective",
      "credits": "3"
     },
     {
@@ -42441,6 +42332,12 @@
      "name": "Introduction to Nutrition",
      "ace": "SOPH-0063",
      "equiv": "BIO150 Nutrition",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Philosophy",
+     "ace": "SOPH-0108",
+     "equiv": "PHL 101 - Introduction to Philosophy",
      "credits": "3"
     },
     {
@@ -42480,6 +42377,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to Sustainability",
+     "ace": "SOPH-0103",
+     "equiv": "ENV 110 - Exploring Environmental Issues",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Web Development",
      "ace": "SOPH-0043",
      "equiv": "CIS350 Advanced Multimedia Web Design and Development",
@@ -42488,7 +42391,7 @@
     {
      "name": "Lifespan Development",
      "ace": "SOPH-0078",
-     "equiv": "Open Elective",
+     "equiv": "200 Level Social and Behavioral Science Elective",
      "credits": "3"
     },
     {
@@ -42530,7 +42433,7 @@
     {
      "name": "Operations Management",
      "ace": "SOPH-0086",
-     "equiv": "Bus or MGT 200 level elective",
+     "equiv": "MGT 105 - Principles of Management",
      "credits": "3"
     },
     {
@@ -42584,7 +42487,7 @@
     {
      "name": "Public and Community Health",
      "ace": "SOPH-0087",
-     "equiv": "Liberal Arts Elective or Open Elective",
+     "equiv": "200 Level Liberal Arts Elective /200 Level Civics Elective",
      "credits": "3"
     },
     {
@@ -42602,13 +42505,13 @@
     {
      "name": "Spanish I",
      "ace": "SOPH-0057",
-     "equiv": "100 Level Liberal Arts or Open Elective",
+     "equiv": "SPA 103 - Conversational Spanish",
      "credits": "3"
     },
     {
      "name": "Spanish II",
      "ace": "SOPH-0064",
-     "equiv": "100 Level Liberal Arts or Open Elective",
+     "equiv": "100 Level Arts or Humanities Elective",
      "credits": "3"
     },
     {
@@ -42632,7 +42535,7 @@
     {
      "name": "Visual Communications",
      "ace": "SOPH-0009",
-     "equiv": "100 Elective Communications Elective",
+     "equiv": "COM 125 - Content Creation",
      "credits": "3"
     },
     {
@@ -42644,7 +42547,7 @@
     {
      "name": "Workplace Writing I",
      "ace": "SOPH-0050",
-     "equiv": "200 Level English or Humanities Elective",
+     "equiv": "FYE 140 - College Writing: Finding Your Voice",
      "credits": "3"
     },
     {
@@ -42710,34 +42613,10 @@
      "category": "Science"
     },
     {
-     "name": "Introduction to C++ Programming",
-     "ace": "SOPH-0105",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
      "name": "Introduction to Career Readiness",
      "ace": "SOPH-0061",
      "credits": "1",
      "category": "Career Success"
-    },
-    {
-     "name": "Introduction to Cybersecurity",
-     "ace": "SOPH-0104",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Philosophy",
-     "ace": "SOPH-0108",
-     "credits": "3",
-     "category": "Humanities"
-    },
-    {
-     "name": "Introduction to Sustainability",
-     "ace": "SOPH-0103",
-     "credits": "3",
-     "category": "Science"
     },
     {
      "name": "IT Career Exploration",
@@ -43356,7 +43235,7 @@
     {
      "name": "Approaches to Studying Religions",
      "ace": "SOPH-0008",
-     "equiv": "200 Level Philosophy Elective",
+     "equiv": "200 Level Global Issues Elective",
      "credits": "3"
     },
     {
@@ -43386,7 +43265,7 @@
     {
      "name": "Business Ethics",
      "ace": "SOPH-0076",
-     "equiv": "200 Level Open Elective or 200 Level Business Elective",
+     "equiv": "200 Level Civics Elective or 200 Level Business Elective",
      "credits": "3"
     },
     {
@@ -43404,7 +43283,7 @@
     {
      "name": "Career Readiness",
      "ace": "SOPH-0066",
-     "equiv": "100 Level Open Elective",
+     "equiv": "FYE 110 - The Empowered Learner: Habits for Success",
      "credits": "3"
     },
     {
@@ -43428,19 +43307,19 @@
     {
      "name": "Criminology",
      "ace": "SOPH-0084",
-     "equiv": "200 Level Criminal Justice Elective",
+     "equiv": "CRJ 101 - Introduction to Criminal Justice",
      "credits": "3"
     },
     {
      "name": "Critical Thinking",
      "ace": "SOPH-0065",
-     "equiv": "100 Level Humanities or Open Elective",
+     "equiv": "100 Level Arts or Humanities Elective",
      "credits": "3"
     },
     {
      "name": "English Composition I",
      "ace": "SOPH-0015",
-     "equiv": "100 Level English Elective / ENG110 College Writing",
+     "equiv": "ENG110 College Writing / IDS 105 - Interdisciplinary Writing",
      "credits": "3"
     },
     {
@@ -43464,7 +43343,7 @@
     {
      "name": "French I",
      "ace": "SOPH-0077",
-     "equiv": "100 Level Liberal Arts or Open Elective",
+     "equiv": "100 Level Liberal Arts / 100 Level Arts or Humanities Elective",
      "credits": "3"
     },
     {
@@ -43498,6 +43377,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to C++ Programming",
+     "ace": "SOPH-0105",
+     "equiv": "200 Level Computer Inforamtion Systems Elective",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Chemistry",
      "ace": "SOPH-0056",
      "equiv": "CHM 115 - General Chemistry I",
@@ -43522,6 +43407,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to Cybersecurity",
+     "ace": "SOPH-0104",
+     "equiv": "CYB 210 - Cybersecurity Fundamentals",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Education",
      "ace": "SOPH-0098",
      "equiv": "100 Level Open Elective",
@@ -43542,7 +43433,7 @@
     {
      "name": "Introduction to Java Programming",
      "ace": "SOPH-0062",
-     "equiv": "100 Level CIS Elective or 100 Level Open Elective",
+     "equiv": "100 Level Computer Information Systems Elective",
      "credits": "3"
     },
     {
@@ -43555,6 +43446,12 @@
      "name": "Introduction to Nutrition",
      "ace": "SOPH-0063",
      "equiv": "BIO150 Nutrition",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Philosophy",
+     "ace": "SOPH-0108",
+     "equiv": "PHL 101 - Introduction to Philosophy",
      "credits": "3"
     },
     {
@@ -43578,7 +43475,7 @@
     {
      "name": "Introduction to Relational Databases",
      "ace": "SOPH-0047",
-     "equiv": "CIS 400 Elective",
+     "equiv": "CIS 400 Level Elective",
      "credits": "3"
     },
     {
@@ -43594,6 +43491,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to Sustainability",
+     "ace": "SOPH-0103",
+     "equiv": "ENV 110 - Exploring Environmental Issues",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Web Development",
      "ace": "SOPH-0043",
      "equiv": "CIS350 Advanced Multimedia Web Design and Development",
@@ -43602,7 +43505,7 @@
     {
      "name": "Lifespan Development",
      "ace": "SOPH-0078",
-     "equiv": "Open Elective",
+     "equiv": "200 Level Social and Behavioral Science Elective",
      "credits": "3"
     },
     {
@@ -43644,7 +43547,7 @@
     {
      "name": "Operations Management",
      "ace": "SOPH-0086",
-     "equiv": "Bus or MGT 200 level elective",
+     "equiv": "MGT 105 - Principles of Management",
      "credits": "3"
     },
     {
@@ -43698,7 +43601,7 @@
     {
      "name": "Public and Community Health",
      "ace": "SOPH-0087",
-     "equiv": "Liberal Arts Elective or Open Elective",
+     "equiv": "200 Level Liberal Arts Elective /200 Level Civics Elective",
      "credits": "3"
     },
     {
@@ -43716,13 +43619,13 @@
     {
      "name": "Spanish I",
      "ace": "SOPH-0057",
-     "equiv": "100 Level Liberal Arts or Open Elective",
+     "equiv": "SPA 103 - Conversational Spanish",
      "credits": "3"
     },
     {
      "name": "Spanish II",
      "ace": "SOPH-0064",
-     "equiv": "100 Level Liberal Arts or Open Elective",
+     "equiv": "100 Level Arts or Humanities Elective",
      "credits": "3"
     },
     {
@@ -43746,7 +43649,7 @@
     {
      "name": "Visual Communications",
      "ace": "SOPH-0009",
-     "equiv": "100 Elective Communications Elective",
+     "equiv": "COM 125 - Content Creation",
      "credits": "3"
     },
     {
@@ -43758,7 +43661,7 @@
     {
      "name": "Workplace Writing I",
      "ace": "SOPH-0050",
-     "equiv": "200 Level English or Humanities Elective",
+     "equiv": "FYE 140 - College Writing: Finding Your Voice",
      "credits": "3"
     },
     {
@@ -43824,34 +43727,10 @@
      "category": "Science"
     },
     {
-     "name": "Introduction to C++ Programming",
-     "ace": "SOPH-0105",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
      "name": "Introduction to Career Readiness",
      "ace": "SOPH-0061",
      "credits": "1",
      "category": "Career Success"
-    },
-    {
-     "name": "Introduction to Cybersecurity",
-     "ace": "SOPH-0104",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Philosophy",
-     "ace": "SOPH-0108",
-     "credits": "3",
-     "category": "Humanities"
-    },
-    {
-     "name": "Introduction to Sustainability",
-     "ace": "SOPH-0103",
-     "credits": "3",
-     "category": "Science"
     },
     {
      "name": "IT Career Exploration",
@@ -51783,7 +51662,7 @@
     {
      "name": "Introduction to College Mathematics",
      "ace": "SOPH-0055",
-     "equiv": "Using Math to Inform Your World (MAT110) OR Algebra with Applications (MAT104)",
+     "equiv": "Using Math to Inform Your World (MAT110) OR Algebra with Applications",
      "credits": "4.5"
     },
     {
@@ -51855,7 +51734,7 @@
     {
      "name": "Introduction to Sociology",
      "ace": "SOPH-0051",
-     "equiv": "Introduction to Sociology (SOC 100) OR Story of Us: Embracing Diversity & Collaboration (SOC 101)",
+     "equiv": "Introduction to Sociology OR Story of Us: Embracing Diversity & Collaboration (SOC 101)",
      "credits": "4.5"
     },
     {
@@ -52017,13 +51896,13 @@
     {
      "name": "U.S. History I",
      "ace": "SOPH-0022",
-     "equiv": "U.S. History: Learn from the Past, Prepare for the Future (HIS 110) OR American History to 1865 (HIS 104)",
+     "equiv": "U.S. History: Learn from the Past, Prepare for the Future (HIS 110) OR American History to 1865",
      "credits": "4.5"
     },
     {
      "name": "U.S. History II",
      "ace": "SOPH-0025",
-     "equiv": "U.S. History: Learn from the Past, Prepare for the Future (HIS 110) OR American History after 1865 (HIS 105)",
+     "equiv": "U.S. History: Learn from the Past, Prepare for the Future (HIS 110) OR American History after 1865",
      "credits": "4.5"
     },
     {
@@ -52035,13 +51914,13 @@
     {
      "name": "Workplace Communication",
      "ace": "SOPH-0034",
-     "equiv": "Communication at Work (COM 100) OR Effective Communication Skills (COM 101)",
+     "equiv": "Communication at Work (COM 100) OR Effective Communication Skills",
      "credits": "4.5"
     },
     {
      "name": "Workplace Writing I",
      "ace": "SOPH-0050",
-     "equiv": "Discover the Writer in You (ENG116) OR English Composition I (ENG115)",
+     "equiv": "Discover the Writer in You (ENG116) OR English Composition I",
      "credits": "4.5"
     },
     {
@@ -58240,6 +58119,12 @@
      "credits": "3"
     },
     {
+     "name": "Medical Terminology",
+     "ace": "SOPH-0094",
+     "equiv": "HP114",
+     "credits": "3"
+    },
+    {
      "name": "Microbiology",
      "ace": "SOPH-0074",
      "equiv": "BIO102 only if also completed Microbiology Lab",
@@ -58468,12 +58353,6 @@
      "ace": "SOPH-0041",
      "credits": "1",
      "category": "Career Success"
-    },
-    {
-     "name": "Medical Terminology",
-     "ace": "SOPH-0094",
-     "credits": "3",
-     "category": "Science"
     },
     {
      "name": "The Essentials of Managing Conflict",

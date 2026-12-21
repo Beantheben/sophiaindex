@@ -1966,5 +1966,13 @@
   "old": "24",
   "new": 25,
   "source": "https://www.sophia.org/online-courses/social-science/social-psychology/"
+ },
+ {
+  "date": "2026-12-20",
+  "course": "Introduction to Philosophy",
+  "field": "transfer_partners",
+  "old": "4",
+  "new": 5,
+  "source": "https://www.sophia.org/online-courses/humanities/introduction-to-philosophy/"
  }
 ]
