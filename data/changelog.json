@@ -1981,5 +1981,477 @@
   "type": "partner_inactive",
   "note": "Sophia's Central Michigan University Online program page redirects to /disabled and says the program is no longer active. The stale transfer list and dead School page link were removed. Confirm with the registrar.",
   "source": "https://cmich.sophia.org/disabled"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Business Communication",
+  "field": "transfer_partners",
+  "old": "82",
+  "new": 81,
+  "source": "https://www.sophia.org/online-courses/business/business-communication/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Business Ethics",
+  "field": "transfer_partners",
+  "old": "71",
+  "new": 70,
+  "source": "https://www.sophia.org/online-courses/business/business-ethics/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Business Law",
+  "field": "transfer_partners",
+  "old": "82",
+  "new": 81,
+  "source": "https://www.sophia.org/online-courses/business/business-law/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Financial Accounting",
+  "field": "transfer_partners",
+  "old": "87",
+  "new": 86,
+  "source": "https://www.sophia.org/online-courses/business/financial-accounting/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Business",
+  "field": "transfer_partners",
+  "old": "89",
+  "new": 88,
+  "source": "https://www.sophia.org/online-courses/business/introduction-to-business/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Managerial Accounting",
+  "field": "transfer_partners",
+  "old": "72",
+  "new": 71,
+  "source": "https://www.sophia.org/online-courses/business/managerial-accounting/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Personal Finance",
+  "field": "transfer_partners",
+  "old": "74",
+  "new": 73,
+  "source": "https://www.sophia.org/online-courses/business/personal-finance/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Principles of Finance",
+  "field": "transfer_partners",
+  "old": "84",
+  "new": 83,
+  "source": "https://www.sophia.org/online-courses/business/principles-of-finance/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Principles of Management",
+  "field": "transfer_partners",
+  "old": "84",
+  "new": 83,
+  "source": "https://www.sophia.org/online-courses/business/principles-of-management/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Project Management",
+  "field": "transfer_partners",
+  "old": "83",
+  "new": 82,
+  "source": "https://www.sophia.org/online-courses/business/project-management/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Career Readiness",
+  "field": "transfer_partners",
+  "old": "65",
+  "new": 64,
+  "source": "https://www.sophia.org/online-courses/career-success/career-readiness/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "College Readiness",
+  "field": "transfer_partners",
+  "old": "65",
+  "new": 64,
+  "source": "https://www.sophia.org/online-courses/career-success/college-readiness/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Conflict Resolution",
+  "field": "transfer_partners",
+  "old": "80",
+  "new": 79,
+  "source": "https://www.sophia.org/online-courses/career-success/conflict-resolution/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Healthcare Career Exploration",
+  "field": "transfer_partners",
+  "old": "12",
+  "new": 13,
+  "source": "https://www.sophia.org/online-courses/career-success/healthcare-career-exploration/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Career Readiness",
+  "field": "transfer_partners",
+  "old": "50",
+  "new": 49,
+  "source": "https://www.sophia.org/online-courses/career-success/introduction-to-career-readiness/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "AI Literacy",
+  "field": "transfer_partners",
+  "old": "7",
+  "new": 8,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/ai-literacy/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Data Literacy",
+  "field": "transfer_partners",
+  "old": "9",
+  "new": 10,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/data-literacy/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to C++ Programming",
+  "field": "transfer_partners",
+  "old": "4",
+  "new": 9,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-c-programming/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Cybersecurity",
+  "field": "transfer_partners",
+  "old": "4",
+  "new": 9,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-cybersecurity/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Java Programming",
+  "field": "transfer_partners",
+  "old": "73",
+  "new": 72,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-java-programming/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Networking",
+  "field": "transfer_partners",
+  "old": "66",
+  "new": 65,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-networking/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Python Programming",
+  "field": "transfer_partners",
+  "old": "72",
+  "new": 71,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-python-programming/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Relational Databases",
+  "field": "transfer_partners",
+  "old": "78",
+  "new": 77,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Web Development",
+  "field": "transfer_partners",
+  "old": "77",
+  "new": 76,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-web-development/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "English Composition I",
+  "field": "transfer_partners",
+  "old": "103",
+  "new": 104,
+  "source": "https://www.sophia.org/online-courses/english-and-communication/english-composition-i/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Public Speaking",
+  "field": "transfer_partners",
+  "old": "104",
+  "new": 105,
+  "source": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Visual Communications",
+  "field": "transfer_partners",
+  "old": "85",
+  "new": 84,
+  "source": "https://www.sophia.org/online-courses/english-and-communication/visual-communications/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Workplace Communication",
+  "field": "transfer_partners",
+  "old": "85",
+  "new": 84,
+  "source": "https://www.sophia.org/online-courses/english-and-communication/workplace-communication/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Approaches to Studying Religions",
+  "field": "transfer_partners",
+  "old": "86",
+  "new": 85,
+  "source": "https://www.sophia.org/online-courses/humanities/approaches-to-studying-religions/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Art History I",
+  "field": "transfer_partners",
+  "old": "96",
+  "new": 95,
+  "source": "https://www.sophia.org/online-courses/humanities/art-history-i/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Art History II",
+  "field": "transfer_partners",
+  "old": "87",
+  "new": 86,
+  "source": "https://www.sophia.org/online-courses/humanities/art-history-ii/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Critical Thinking",
+  "field": "transfer_partners",
+  "old": "85",
+  "new": 84,
+  "source": "https://www.sophia.org/online-courses/humanities/critical-thinking/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Ethics",
+  "field": "transfer_partners",
+  "old": "94",
+  "new": 93,
+  "source": "https://www.sophia.org/online-courses/humanities/introduction-to-ethics/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Philosophy",
+  "field": "transfer_partners",
+  "old": "5",
+  "new": 10,
+  "source": "https://www.sophia.org/online-courses/humanities/introduction-to-philosophy/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "French I",
+  "field": "transfer_partners",
+  "old": "69",
+  "new": 68,
+  "source": "https://www.sophia.org/online-courses/language/french-i/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Spanish I",
+  "field": "transfer_partners",
+  "old": "85",
+  "new": 84,
+  "source": "https://www.sophia.org/online-courses/language/spanish-i/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Spanish II",
+  "field": "transfer_partners",
+  "old": "83",
+  "new": 82,
+  "source": "https://www.sophia.org/online-courses/language/spanish-ii/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "College Algebra",
+  "field": "transfer_partners",
+  "old": "104",
+  "new": 103,
+  "source": "https://www.sophia.org/online-courses/math/college-algebra/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Foundations of Statistics",
+  "field": "transfer_partners",
+  "old": "45",
+  "new": 44,
+  "source": "https://www.sophia.org/online-courses/math/foundations-of-statistics/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to College Mathematics",
+  "field": "transfer_partners",
+  "old": "76",
+  "new": 75,
+  "source": "https://www.sophia.org/online-courses/math/introduction-to-college-mathematics/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Precalculus",
+  "field": "transfer_partners",
+  "old": "82",
+  "new": 81,
+  "source": "https://www.sophia.org/online-courses/math/precalculus/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Anatomy and Physiology I",
+  "field": "transfer_partners",
+  "old": "83",
+  "new": 82,
+  "source": "https://www.sophia.org/online-courses/science/anatomy-and-physiology-i/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Health, Fitness, and Wellness",
+  "field": "transfer_partners",
+  "old": "56",
+  "new": 55,
+  "source": "https://www.sophia.org/online-courses/science/health-fitness-and-wellness/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Human Biology",
+  "field": "transfer_partners",
+  "old": "99",
+  "new": 98,
+  "source": "https://www.sophia.org/online-courses/science/human-biology/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Chemistry",
+  "field": "transfer_partners",
+  "old": "88",
+  "new": 87,
+  "source": "https://www.sophia.org/online-courses/science/introduction-to-chemistry/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Nutrition",
+  "field": "transfer_partners",
+  "old": "87",
+  "new": 86,
+  "source": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Sustainability",
+  "field": "transfer_partners",
+  "old": "4",
+  "new": 9,
+  "source": "https://www.sophia.org/online-courses/science/introduction-to-sustainability/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Medical Terminology",
+  "field": "transfer_partners",
+  "old": "43",
+  "new": 44,
+  "source": "https://www.sophia.org/online-courses/science/medical-terminology/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Microbiology",
+  "field": "transfer_partners",
+  "old": "81",
+  "new": 80,
+  "source": "https://www.sophia.org/online-courses/science/microbiology/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Environmental Science",
+  "field": "transfer_partners",
+  "old": "92",
+  "new": 91,
+  "source": "https://www.sophia.org/online-courses/science/environmental-science/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Psychology",
+  "field": "transfer_partners",
+  "old": "103",
+  "new": 102,
+  "source": "https://www.sophia.org/online-courses/social-science/introduction-to-psychology/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Macroeconomics",
+  "field": "transfer_partners",
+  "old": "98",
+  "new": 97,
+  "source": "https://www.sophia.org/online-courses/social-science/macroeconomics/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Microeconomics",
+  "field": "transfer_partners",
+  "old": "97",
+  "new": 96,
+  "source": "https://www.sophia.org/online-courses/social-science/microeconomics/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Social Psychology",
+  "field": "transfer_partners",
+  "old": "25",
+  "new": 26,
+  "source": "https://www.sophia.org/online-courses/social-science/social-psychology/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "U.S. Government",
+  "field": "transfer_partners",
+  "old": "81",
+  "new": 80,
+  "source": "https://www.sophia.org/online-courses/social-science/us-government/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Anatomy and Physiology I Lab",
+  "field": "transfer_partners",
+  "old": "67",
+  "new": 66,
+  "source": "https://www.sophia.org/online-courses/science/anatomy-and-physiology-i-lab/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Human Biology Lab",
+  "field": "transfer_partners",
+  "old": "63",
+  "new": 62,
+  "source": "https://www.sophia.org/online-courses/science/human-biology-lab/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Introduction to Chemistry Lab",
+  "field": "transfer_partners",
+  "old": "66",
+  "new": 65,
+  "source": "https://www.sophia.org/online-courses/science/introduction-to-chemistry-lab/"
+ },
+ {
+  "date": "2026-12-25",
+  "course": "Microbiology Lab",
+  "field": "transfer_partners",
+  "old": "66",
+  "new": 65,
+  "source": "https://www.sophia.org/online-courses/science/microbiology-lab/"
  }
 ]
