@@ -1,9 +1,9 @@
 {
- "collected": "2026-12-21",
+ "collected": "2026-12-25",
  "source": "https://www.sophia.org/find-your-school/",
  "note": "Partner schools are read from each school's public Sophia transfer page: a course under the equivalency table is listed as accepted, and a course under “Sophia Courses Without Transfer Equivalency” is listed as not currently transferring. Other transfer institutions have no per-course list on Sophia. This is not an evaluation by the school. Confirm with the registrar before enrolling.",
  "partner_count": 122,
- "other_count": 859,
+ "other_count": 860,
  "schools": [
   {
    "slug": "abilene-christian-university",
@@ -37502,6 +37502,11 @@
    "partner": false
   },
   {
+   "slug": "pacific-college",
+   "name": "Pacific College",
+   "partner": false
+  },
+  {
    "slug": "pacificcollege",
    "name": "Pacific College of Health & Science",
    "partner": true,
@@ -59433,6 +59438,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to C++ Programming",
+     "ace": "SOPH-0105",
+     "equiv": "Science/Technology",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Career Readiness",
      "ace": "SOPH-0061",
      "equiv": "Interdisciplinary/Elective",
@@ -59460,6 +59471,12 @@
      "name": "Introduction to Criminal Justice",
      "ace": "SOPH-0090",
      "equiv": "Social Science",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Cybersecurity",
+     "ace": "SOPH-0104",
+     "equiv": "Science/Technology",
      "credits": "3"
     },
     {
@@ -59499,6 +59516,12 @@
      "credits": "3"
     },
     {
+     "name": "Introduction to Philosophy",
+     "ace": "SOPH-0108",
+     "equiv": "Humanities",
+     "credits": "3"
+    },
+    {
      "name": "Introduction to Physics",
      "ace": "SOPH-0095",
      "equiv": "Physical/Biological Science",
@@ -59532,6 +59555,12 @@
      "name": "Introduction to Statistics",
      "ace": "SOPH-0005",
      "equiv": "Mathematics",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Sustainability",
+     "ace": "SOPH-0103",
+     "equiv": "Physical/Biological Science",
      "credits": "3"
     },
     {
@@ -59722,26 +59751,6 @@
     }
    ],
    "declined": [
-    {
-     "name": "Introduction to C++ Programming",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Cybersecurity",
-     "credits": "3",
-     "category": "Computer Science and IT"
-    },
-    {
-     "name": "Introduction to Philosophy",
-     "credits": "3",
-     "category": "Humanities"
-    },
-    {
-     "name": "Introduction to Sustainability",
-     "credits": "3",
-     "category": "Science"
-    },
     {
      "name": "Your AI-Era Job Search",
      "credits": "0",
