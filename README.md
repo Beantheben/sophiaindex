@@ -56,3 +56,5 @@ python3 scripts/generate_course_pages.py        # rewrite courses/ and sitemap.x
 ```
 
 School lists on the site are what each partner publishes. A course under “without transfer equivalency” is not shown as accepted. Schools that are not partners are searchable, and the page says Sophia does not publish a course list for them. Students still have to confirm with the registrar.
+
+The home page keeps search, filters, the active view, and table sort in the URL (`history.replaceState`). Existing `/?view=school&school=...` links still open the By school tab. The Planner tab stores a course list, and an optional target school, in the browser and can share it as `/?view=plan&courses=MATH1001,ENG1001&school=Abraham%20Lincoln%20University`. Opening a shared plan does not overwrite a plan already saved in that browser unless the visitor imports it. Planner totals use the CSV counts and community hour medians only; courses without hour reports are omitted from the hours sum. When a target school is set, the planner uses that school’s published Sophia transfer list and does not invent equivalencies.

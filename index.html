@@ -256,6 +256,62 @@ footer.site .sep{margin:0 8px;opacity:.5}
 .u-tag.rm{border-color:#7a4a4a;color:#c98b8b}
 .u-empty{color:var(--muted);font-size:13.5px;padding:16px 0;line-height:1.55}
 .u-foot{padding:12px 20px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* share + planner */
+.copybtn,.planbtn,.iconbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);font:600 13px var(--sans);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:40px}
+.copybtn:hover,.planbtn:hover,.iconbtn:hover{border-color:var(--teal-dim);color:var(--teal)}
+.copybtn.ok,.planbtn.ok{border-color:var(--teal);color:var(--teal)}
+.planbtn{padding:6px 10px;min-height:36px;font-size:12px;white-space:nowrap}
+.planbtn.on{border-color:var(--teal-dim);color:var(--teal)}
+.iconbtn{min-width:40px;padding:6px 10px}
+.iconbtn:disabled{opacity:.35;cursor:default}
+td.planact{white-space:nowrap}
+.planwrap{padding:18px 16px 20px}
+.planwrap h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+.planlead{margin:0 0 14px;color:#c9cbc9;font-size:14px;line-height:1.55}
+.planlead b{color:var(--text)}
+.planbanner{margin:0 0 14px;padding:12px 14px;border:1px solid var(--teal-dim);border-radius:10px;background:rgba(32,184,205,.08);font-size:13.5px;line-height:1.5}
+.planbanner p{margin:0 0 10px}
+.planbanner .planacts{display:flex;gap:8px;flex-wrap:wrap}
+.planstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:0 0 14px}
+.planstat{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.planstat .lbl{display:block;color:var(--muted);font:11.5px var(--sans)}
+.planstat .val{font:600 18px var(--mono);font-variant-numeric:tabular-nums}
+.planstat .sub{display:block;margin-top:3px;color:var(--muted);font:11.5px var(--sans);line-height:1.4}
+.plannote{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;color:#c9cbc9;font-size:13.5px;line-height:1.55}
+.plannote b{color:var(--text)}
+.planlist{list-style:none;margin:0;padding:0}
+.planitem{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--border)}
+.planitem:first-child{border-top:none}
+.planmain{flex:1;min-width:0}
+.planmain .cn{font:600 14px var(--sans)}
+.planmain .cc{font:11.5px var(--mono);color:var(--muted);margin-top:2px}
+.planmeta{font:12px var(--mono);color:var(--muted);margin-top:4px}
+.planbtns{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.planempty{color:var(--muted);font-size:13.5px;padding:8px 0 4px;line-height:1.55}
+.planpick{margin-top:8px}
+.planpick button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:10px 12px;border-radius:10px;margin:0 0 6px;cursor:pointer;min-height:44px}
+.planpick button:hover{border-color:var(--teal-dim)}
+.planpick .cc{display:block;font:11.5px var(--mono);color:var(--muted);margin-top:2px}
+.slist li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.slist .planbtn{flex:none}
+.schoolplanbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.schoolplanbar .school-note{margin:0}
+.planxfer{display:block;margin-top:5px;font-size:12.5px;line-height:1.45}
+.planxfer.ok{color:var(--teal)}
+.planxfer.miss,.planxfer.declined{color:var(--amber)}
+.planxfer.note{color:var(--muted)}
+.planschool{margin:0 0 14px}
+.planschool .lbl{display:block;font:600 13px var(--sans);margin:0 0 8px}
+.planschoolset{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.planschoolset b{font-weight:600}
+@media (max-width:760px){
+  .controls .copybtn{width:100%}
+  .planitem{flex-direction:column}
+  .planbtns{width:100%}
+  .planbtns .iconbtn,.planbtns .planbtn{flex:1}
+  nav.views{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -270,10 +326,11 @@ footer.site .sep{margin:0 8px;opacity:.5}
       <span class="spacer"></span>
      <a class="contactlink" href="mailto:sophiaindexinfo@gmail.com">Contact</a>
       <nav class="views" aria-label="Views">
-        <button id="tabTable" class="on">Courses</button>
-        <button id="tabTiers">Writing tiers</button>
-        <button id="tabSchool">My school</button>
-        <button id="tabAbout">About</button>
+        <button id="tabTable" class="on" type="button">Courses</button>
+        <button id="tabTiers" type="button">Writing tiers</button>
+        <button id="tabSchool" type="button">By school</button>
+        <button id="tabPlan" type="button">Planner</button>
+        <button id="tabAbout" type="button">About</button>
       </nav>
       <a class="ratecta" id="rateTop" href="#" target="_blank" rel="noopener">Report your hours</a>
     </div>
@@ -294,6 +351,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
       <select id="fCat" aria-label="Filter by category"><option value="">All categories</option></select>
       <select id="fCr" aria-label="Filter by credits"><option value="">Any credits</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
       <label class="toggle" id="tZero"><input type="checkbox" id="cbZero">No writing (0 touchstones)</label>
+      <button type="button" class="copybtn" id="copyView">Copy link</button>
       <span class="count" id="rowCount"></span>
     </div>
 
@@ -312,6 +370,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
           <th data-k="transfer_partners" class="num">Partners</th>
           <th data-k="_hrs" class="num" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
           <th class="hideM"></th>
+          <th></th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -332,6 +391,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
           <th data-k="transfer_partners" class="num">Partners</th>
           <th data-k="_hrs" class="num" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
           <th class="hideM"></th>
+          <th></th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -346,14 +406,48 @@ footer.site .sep{margin:0 8px;opacity:.5}
 
   <section id="viewSchool" hidden>
     <div class="card"><div class="prose schoolprose">
-      <h3>Does my school accept this?</h3>
+      <h3>By school</h3>
+      <p class="school-note">Pick a school to see every Sophia course its published transfer page lists as accepted. You can add those courses to your planner from this list.</p>
       <p id="schoolFresh" class="school-note">Sophia’s published transfer lists load when you open this view.</p>
       <div class="controls" style="margin-top:0">
         <input type="search" id="schoolQ" placeholder="Search for a college…" aria-label="Search for a college" autocomplete="off">
       </div>
       <div id="schoolPick"></div>
+      <div class="schoolplanbar" id="schoolPlanBar" hidden>
+        <button type="button" class="copybtn" id="jumpPlan">Open planner</button>
+        <span class="school-note" id="schoolPlanNote"></span>
+      </div>
       <div id="schoolResult"></div>
     </div></div>
+  </section>
+
+  <section id="viewPlan" hidden>
+    <div class="card">
+      <div class="planwrap">
+        <h3>Course planner</h3>
+        <p class="planlead">Build a personal Sophia plan in this browser. Totals come from this site’s course counts and community hour medians. Nothing is sent to a server. Confirm transfer with your registrar before you enroll.</p>
+        <div id="planBanner" class="planbanner" hidden></div>
+        <div class="planschool">
+          <span class="lbl">Target school <span style="font-weight:400;color:var(--muted)">(optional)</span></span>
+          <div class="planschoolset" id="planSchoolSet" hidden></div>
+          <div class="controls" style="margin-top:0">
+            <input type="search" id="planSchoolQ" placeholder="Search for a college…" aria-label="Search for a target school" autocomplete="off">
+          </div>
+          <div class="planpick" id="planSchoolPick"></div>
+          <p class="school-note" id="planSchoolNote">Choose a school to see what each planned course transfers as, and which planned courses are not on that school’s published accepted list. Confirm with the registrar.</p>
+        </div>
+        <div class="planstats" id="planStats"></div>
+        <div class="plannote" id="planNote"></div>
+        <div class="controls" style="margin-top:0">
+          <input type="search" id="planQ" placeholder="Add a course by name or code…" aria-label="Add a course to the planner" autocomplete="off">
+          <button type="button" class="copybtn" id="copyPlan">Copy plan link</button>
+          <button type="button" class="copybtn" id="clearPlan">Clear plan</button>
+        </div>
+        <div class="planpick" id="planPick"></div>
+        <ul class="planlist" id="planList"></ul>
+        <p class="planempty" id="planEmpty">No courses in this plan yet. Add them here, from the Courses list, or from a school’s accepted-course list.</p>
+      </div>
+    </div>
   </section>
 
   <section id="viewAbout" hidden>
@@ -366,6 +460,8 @@ footer.site .sep{margin:0 8px;opacity:.5}
       <p>You. Every hours figure is the <b>median</b> of community reports for that course, with <code>n</code> shown so you can judge it. Figures with fewer than 3 reports are shown faded. Report yours with the button above — it takes 30 seconds and is anonymous.</p>
       <h3>Does my school accept a course?</h3>
       <p>Each partner school has a public Sophia transfer page. That page lists courses with an equivalency, and a separate list of courses <b>without</b> a transfer equivalency. This site copies those lists. The partner number on a course is a different figure: it is the total Sophia prints on the course page, and it will not always match the school-by-school list. Schools that are not partners are in Sophia’s directory, but Sophia does not publish which courses they accept. Nothing here is an official evaluation. Confirm with your registrar before you enroll.</p>
+      <h3>Share a filtered view or a course plan</h3>
+      <p>The Courses view keeps search, category, credits, the no-writing filter, the active tab, and table sort in the page URL, so a copied link reopens the same list. The By school tab lists the courses a partner school’s Sophia page marks as accepted, and those courses can be added to the Planner. The Planner stores your selected courses, and an optional target school, in this browser and can encode them in a share link. Opening a shared plan does not replace a plan already saved here unless you choose to import it.</p>
       <h3>Accuracy</h3>
       <p>Counts describe the <b>current</b> version of each course as listed in Sophia's catalog. Sophia revises courses; if you enrolled a while ago your dashboard may differ. Assignment counts are structure, not effort — a course with 8 assignments can be slower than one with 20 if three of them are essays. That's what the hours column is for.</p>
       <p>Course counts are checked against Sophia's public catalog and stored with this site. Hours come from the community form and update on this page automatically. Last verified date is in the header. Spot an error? Report it through the same form.</p>
@@ -395,7 +491,10 @@ var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeCgZEcIdpkciqUYulAbGvjPtCQ
 var PREFILL = FORM + "?usp=pp_url&entry.850100469=";
 var LOWQ = 54; // bottom-quintile partner warning threshold
 
-var S = {courses:[],labs:[],ratings:{},sortK:"course_name",sortDir:1,labSortK:"course_name",labSortDir:1,cached:null,changelog:null};
+var S = {courses:[],labs:[],ratings:{},sortK:"course_name",sortDir:1,labSortK:"course_name",labSortDir:1,cached:null,changelog:null,plan:[],savedPlan:[],savedSchool:"",targetSchool:"",sharedPlan:null,urlReady:false,view:"table"};
+var PLAN_KEY = "sophiaindex.plan";
+var STD_SORT = {course_name:1,credits:1,units:1,challenges:1,touchstones:1,milestones:1,standalone_final:1,transfer_partners:1,_hrs:1};
+var LAB_SORT = {course_name:1,units:1,lessons:1,activities:1,touchstones:1,transfer_partners:1,_hrs:1};
 
 document.getElementById("rateTop").href = FORM;
 
@@ -468,8 +567,14 @@ function applyData(courses,labs,ratings){
   S.courses.concat(S.labs).forEach(function(r){var g=S.ratings[r.course_name]; if(g&&g.n>0) rep++;});
   document.getElementById("mReported").textContent = rep+"/"+total;
   document.getElementById("q").placeholder = "Search " + S.courses.length + " courses…";
-  buildCatFilter(); render(); renderTiers(); renderUpdates();
+  buildCatFilter();
+  applyFiltersFromUrl();
+  resolvePlansAfterData();
+  render(); renderTiers(); renderUpdates(); renderPlan();
   if(S.partners && !document.getElementById("viewSchool").hidden) renderSchool();
+  if(S.targetSchool) ensureSchool();
+  S.urlReady = true;
+  syncUrl();
 }
 function load(){
   Promise.all([
@@ -513,6 +618,31 @@ function partnersCell(v){
   var n=num(v);
   if(n<0) return '<span class="emptycell">unverified</span>';
   return n<=LOWQ ? '<span class="warn">'+n+' ⚠</span>' : String(n);
+}
+function allRows(){return S.courses.concat(S.labs);}
+function findByCode(code){
+  var c=String(code||"").trim().toUpperCase();
+  if(!c) return null;
+  return allRows().find(function(r){return String(r.course_code||"").toUpperCase()===c;}) || null;
+}
+function findBySlug(slug){
+  var s=String(slug||"").trim().toLowerCase();
+  if(!s) return null;
+  return allRows().find(function(r){return String(r.sophia_slug||"").toLowerCase()===s;}) || null;
+}
+function resolveCourseToken(tok){
+  var t=String(tok||"").trim();
+  if(!t) return null;
+  return findByCode(t) || findBySlug(t) || findById(t);
+}
+function planHas(code){
+  var c=String(code||"").toUpperCase();
+  return S.plan.some(function(x){return String(x).toUpperCase()===c;});
+}
+function planBtn(r){
+  if(!r || !r.course_code) return "";
+  var on=planHas(r.course_code);
+  return '<button type="button" class="planbtn'+(on?" on":"")+'" data-plan="'+esc(r.course_code)+'">'+(on?"In plan":"Add to plan")+'</button>';
 }
 
 /* ---------- table rendering ---------- */
@@ -568,6 +698,7 @@ function render(){
       '<td class="num" data-l="Partners">'+partnersCell(r.transfer_partners)+'</td>'+
       '<td class="num" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
       '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">rate</a></td>'+
+      '<td class="planact" data-l="Plan">'+planBtn(r)+'</td>'+
     '</tr>';
   }).join("");
   document.getElementById("rowCount").textContent=rows.length+" of "+S.courses.length+" courses";
@@ -587,6 +718,7 @@ function renderLabs(){
       '<td class="num" data-l="Partners">'+partnersCell(r.transfer_partners)+'</td>'+
       '<td class="num" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
       '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">rate</a></td>'+
+      '<td class="planact" data-l="Plan">'+planBtn(r)+'</td>'+
     '</tr>';
   }).join("");
   syncSortHeads(document.querySelectorAll("#tblLab thead th"),S.labSortK,S.labSortDir);
@@ -622,15 +754,27 @@ function openDetail(id){
   d.innerHTML='<div class="d-head"><h3>'+esc(r.course_name)+'</h3><div class="ids">'+esc(r.course_code)+' · '+esc(r.ace_id)+' · verified '+esc(r.last_verified)+'</div></div>'+
   '<div class="d-body"><div class="d-grid">'+rows.map(function(x){return '<span class="lbl">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span>';}).join("")+'</div>'+
   (isLab(r)?'<p class="d-note">Labs are separate 1-credit enrollments designed to pair with the lecture course.</p>':'')+
-  '<div class="d-actions">'+pageLinks+'<a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
+  '<div class="d-actions">'+planBtn(r)+pageLinks+'<a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
   d.showModal();
 }
 document.addEventListener("click",function(e){
+  var plan=e.target.closest && e.target.closest("[data-plan]");
+  if(plan){
+    e.preventDefault();
+    e.stopPropagation();
+    togglePlanCourse(plan.getAttribute("data-plan"));
+    return;
+  }
+  if(e.target.closest && e.target.closest("a,button,input,select,label")) return;
   var tr=e.target.closest("tr[data-id]");
   if(tr) openDetail(tr.dataset.id);
 });
 document.addEventListener("keydown",function(e){
-  if(e.key==="Enter"){var tr=e.target.closest&&e.target.closest("tr[data-id]"); if(tr) openDetail(tr.dataset.id);}
+  if(e.key==="Enter"){
+    if(e.target.closest && e.target.closest("a,button,input,select")) return;
+    var tr=e.target.closest&&e.target.closest("tr[data-id]");
+    if(tr) openDetail(tr.dataset.id);
+  }
 });
 document.getElementById("detail").addEventListener("click",function(e){
   if(e.target===this) this.close();
@@ -666,36 +810,51 @@ function renderTiers(){
 }
 
 /* ---------- view switching & controls ---------- */
-var tabs={tabTable:"viewTable",tabTiers:"viewTiers",tabSchool:"viewSchool",tabAbout:"viewAbout"};
+var tabs={tabTable:"viewTable",tabTiers:"viewTiers",tabSchool:"viewSchool",tabPlan:"viewPlan",tabAbout:"viewAbout"};
+var viewIds={table:"tabTable",tiers:"tabTiers",school:"tabSchool",plan:"tabPlan",about:"tabAbout"};
+function currentViewName(){
+  var id=Object.keys(tabs).find(function(t){return document.getElementById(t).classList.contains("on");});
+  if(id==="tabTiers") return "tiers";
+  if(id==="tabSchool") return "school";
+  if(id==="tabPlan") return "plan";
+  if(id==="tabAbout") return "about";
+  return "table";
+}
 function showView(id){
   Object.keys(tabs).forEach(function(t){
     document.getElementById(t).classList.toggle("on",t===id);
     document.getElementById(tabs[t]).hidden = (t!==id);
   });
+  S.view = currentViewName();
   if(id==="tabSchool") ensureSchool();
+  if(id==="tabPlan"){
+    if(S.targetSchool) ensureSchool();
+    renderPlan();
+  }
+  syncUrl();
 }
 Object.keys(tabs).forEach(function(id){
   document.getElementById(id).addEventListener("click",function(){ showView(id); });
 });
 document.getElementById("jumpSchool").addEventListener("click",function(){ showView("tabSchool"); });
 ["q","fCat","fCr"].forEach(function(id){
-  document.getElementById(id).addEventListener("input",render);
+  document.getElementById(id).addEventListener("input",function(){ render(); syncUrl(); });
 });
 document.getElementById("cbZero").addEventListener("change",function(){
-  document.getElementById("tZero").classList.toggle("on",this.checked); render();
+  document.getElementById("tZero").classList.toggle("on",this.checked); render(); syncUrl();
 });
 document.querySelectorAll("#tblStd thead th").forEach(function(th){
   th.addEventListener("click",function(){
     if(!th.dataset.k) return;
     if(S.sortK===th.dataset.k) S.sortDir*=-1; else {S.sortK=th.dataset.k;S.sortDir=1;}
-    render();
+    render(); syncUrl();
   });
 });
 document.querySelectorAll("#tblLab thead th").forEach(function(th){
   th.addEventListener("click",function(){
     if(!th.dataset.k) return;
     if(S.labSortK===th.dataset.k) S.labSortDir*=-1; else {S.labSortK=th.dataset.k;S.labSortDir=1;}
-    renderLabs();
+    renderLabs(); syncUrl();
   });
 });
 
@@ -833,9 +992,6 @@ function findCourseRecord(ace, name){
 function coursePageHref(row){
   return row && row.sophia_slug ? "/courses/"+encodeURIComponent(row.sophia_slug)+"/" : "";
 }
-function schoolShareUrl(name){
-  return "/?view=school&school="+encodeURIComponent(name);
-}
 function courseListHtml(items, declined){
   if(!items.length) return '<p class="school-note">None.</p>';
   return '<ul class="slist">'+items.map(function(item){
@@ -846,7 +1002,8 @@ function courseListHtml(items, declined){
     var extra = "";
     if(!declined && item.equiv) extra = '<span class="equiv">Transfers as '+esc(item.equiv)+'</span>';
     else if(declined) extra = '<span class="equiv">No published equivalency</span>';
-    return '<li>'+nameHtml+extra+'</li>';
+    var add = (!declined && row) ? planBtn(row) : "";
+    return '<li><span>'+nameHtml+extra+'</span>'+add+'</li>';
   }).join("")+'</ul>';
 }
 function renderSchoolDetail(school){
@@ -880,6 +1037,7 @@ function renderSchool(){
   var result = document.getElementById("schoolResult");
   if(!doc || !doc.schools){
     fresh.textContent = "Sophia’s school lists could not be loaded. Refresh to try again, and confirm transfer with your registrar.";
+    updateSchoolPlanBar(null);
     return;
   }
   fresh.textContent = "Collected "+(doc.collected||"on an unknown date")+" from Sophia’s public directory and each partner’s transfer page. "+
@@ -890,6 +1048,7 @@ function renderSchool(){
   pick.innerHTML = "";
   result.innerHTML = "";
   if(needle.length<2){
+    updateSchoolPlanBar(null);
     result.innerHTML = '<p class="school-note">Search by college name. A partner school opens the courses its Sophia transfer page lists as accepted.</p>';
     return;
   }
@@ -899,12 +1058,15 @@ function renderSchool(){
   var exact = hits.filter(function(s){ return (s.name||"").trim().toLowerCase()===needle; });
   var chosen = exact.length===1 ? exact[0] : (hits.length===1 ? hits[0] : null);
   if(chosen){
-    var current = new URLSearchParams(location.search).get("school") || "";
-    if(current !== chosen.name) history.replaceState(null, "", schoolShareUrl(chosen.name));
+    setTargetSchool(chosen.name, true);
     result.innerHTML = renderSchoolDetail(chosen);
+    updateSchoolPlanBar(chosen);
+    syncUrl();
     return;
   }
+  updateSchoolPlanBar(null);
   if(!hits.length){
+    updateSchoolPlanBar(null);
     result.innerHTML = '<p class="school-note">No school by that name is in Sophia’s public directory as of '+(doc.collected||"the collection date")+'. The directory is not every college in the country. Confirm with the registrar.</p>';
     return;
   }
@@ -926,16 +1088,16 @@ function ensureSchool(){
   }).then(function(doc){
     S.partners = doc;
     renderSchool();
+    if(!document.getElementById("viewPlan").hidden) renderPlan();
   }).catch(function(){
     document.getElementById("schoolFresh").textContent = "Sophia’s school lists could not be loaded. Refresh to try again, and confirm transfer with your registrar.";
+    var note=document.getElementById("planSchoolNote");
+    if(note) note.textContent = "Sophia’s school lists could not be loaded. Refresh to try again, and confirm transfer with your registrar.";
   });
 }
 document.getElementById("schoolQ").addEventListener("input", function(){
-  var value = this.value.trim();
-  if(!value && new URLSearchParams(location.search).get("view")==="school"){
-    history.replaceState(null, "", "/?view=school");
-  }
   renderSchool();
+  syncUrl();
 });
 document.getElementById("schoolPick").addEventListener("click", function(e){
   var b = e.target.closest && e.target.closest("button[data-school]");
@@ -943,19 +1105,567 @@ document.getElementById("schoolPick").addEventListener("click", function(e){
   document.getElementById("schoolQ").value = b.getAttribute("data-school");
   renderSchool();
 });
-function openSchoolFromLocation(){
+function parseCourseList(raw){
+  var seen={}, out=[], unknown=[];
+  String(raw||"").split(/[,\s]+/).forEach(function(tok){
+    tok=tok.trim();
+    if(!tok) return;
+    var row=resolveCourseToken(tok);
+    if(!row){ unknown.push(tok); return; }
+    var code=row.course_code;
+    if(seen[code]) return;
+    seen[code]=1;
+    out.push(code);
+  });
+  return {codes:out, unknown:unknown};
+}
+function readStoredPlan(){
+  try{
+    var raw=localStorage.getItem(PLAN_KEY);
+    if(!raw) return {courses:[], school:""};
+    var parsed=JSON.parse(raw);
+    if(Array.isArray(parsed)){
+      return {courses:parsed.map(function(x){return String(x||"").trim();}).filter(Boolean), school:""};
+    }
+    if(parsed && typeof parsed==="object"){
+      var courses=Array.isArray(parsed.courses)?parsed.courses:[];
+      return {
+        courses:courses.map(function(x){return String(x||"").trim();}).filter(Boolean),
+        school:String(parsed.school||"").trim()
+      };
+    }
+    return {courses:[], school:""};
+  }catch(e){ return {courses:[], school:""}; }
+}
+function resolvePlansAfterData(){
+  S.savedPlan = parseCourseList(S.savedPlan.join(",")).codes;
+  if(S.pendingCourses!=null){
+    var parsed=parseCourseList(S.pendingCourses);
+    S.plan=parsed.codes;
+    S.unknownPlan=parsed.unknown;
+    var sameCourses=samePlan(S.plan, S.savedPlan);
+    var sameSchool=String(S.pendingSchool||"")===String(S.savedSchool||"");
+    S.sharedPlan = (sameCourses && sameSchool) ? null : parsed;
+    if(S.pendingSchool!=null) S.targetSchool=S.pendingSchool;
+    S.pendingCourses=null;
+    S.pendingSchool=null;
+  } else {
+    S.plan=parseCourseList(S.plan.join(",")).codes;
+    S.unknownPlan=[];
+  }
+}
+function writeStoredPlan(codes, school){
+  try{
+    localStorage.setItem(PLAN_KEY, JSON.stringify({
+      courses: codes||[],
+      school: school||""
+    }));
+  }catch(e){}
+}
+function samePlan(a,b){
+  if((a||[]).length!==(b||[]).length) return false;
+  for(var i=0;i<a.length;i++) if(String(a[i]).toUpperCase()!==String(b[i]).toUpperCase()) return false;
+  return true;
+}
+function persistPlanIfOwned(){
+  if(S.sharedPlan) return;
+  S.savedPlan=S.plan.slice();
+  S.savedSchool=S.targetSchool||"";
+  writeStoredPlan(S.savedPlan, S.savedSchool);
+  S.unknownPlan=[];
+}
+function findSchoolByName(name){
+  var n=String(name||"").trim().toLowerCase();
+  if(!n || !S.partners || !S.partners.schools) return null;
+  return S.partners.schools.find(function(s){ return (s.name||"").trim().toLowerCase()===n; }) || null;
+}
+function setTargetSchool(name, fromSchoolView){
+  var next=String(name||"").trim();
+  if(S.targetSchool===next) return;
+  S.targetSchool=next;
+  if(!S.sharedPlan){
+    S.savedSchool=next;
+    writeStoredPlan(S.savedPlan, S.savedSchool);
+  }
+  if(fromSchoolView && next){
+    /* keep the planner school in step with the school just opened */
+  }
+}
+function schoolItemMatch(item, row){
+  if(!item || !row) return false;
+  if(item.ace && row.ace_id && item.ace===row.ace_id) return true;
+  return (item.name||"").trim().toLowerCase()===(row.course_name||"").trim().toLowerCase();
+}
+function transferStatus(row){
+  if(!S.targetSchool) return null;
+  if(!S.partners) return {cls:"note", text:"Loading this school’s published transfer list…"};
+  var school=findSchoolByName(S.targetSchool);
+  if(!school) return {cls:"note", text:"This school name is not in Sophia’s public directory as currently collected."};
+  if(!school.partner) return {cls:"note", text:"Sophia does not publish a course-by-course list for "+school.name+"."};
+  if(school.parsed===false) return {cls:"note", text:"Sophia lists "+school.name+" as a partner, but its transfer page did not include a course table this index could read."};
+  var acc=(school.accepts||[]).find(function(item){ return schoolItemMatch(item, row); });
+  if(acc){
+    return {cls:"ok", text: acc.equiv ? "Transfers as "+acc.equiv : "On "+school.name+"’s published accepted list"};
+  }
+  var dec=(school.declined||[]).find(function(item){ return schoolItemMatch(item, row); });
+  if(dec) return {cls:"declined", text:"Listed without transfer equivalency on Sophia’s page for "+school.name};
+  return {cls:"miss", text:"Not on "+school.name+"’s published accepted list"};
+}
+function updateSchoolPlanBar(school){
+  var bar=document.getElementById("schoolPlanBar");
+  var note=document.getElementById("schoolPlanNote");
+  if(!school){ bar.hidden=true; note.textContent=""; return; }
+  bar.hidden=false;
+  var n=S.plan.length;
+  note.textContent = n
+    ? n+" course"+(n===1?"":"s")+" in your planner. The planner can check this school’s published list."
+    : "Add accepted courses here, then open the planner to review the list against this school.";
+}
+function renderPlanSchool(){
+  var set=document.getElementById("planSchoolSet");
+  var pick=document.getElementById("planSchoolPick");
+  var note=document.getElementById("planSchoolNote");
+  var q=document.getElementById("planSchoolQ").value.trim();
+  if(S.targetSchool){
+    set.hidden=false;
+    set.innerHTML='<span>Checking <b>'+esc(S.targetSchool)+'</b></span><button type="button" class="copybtn" id="clearPlanSchool">Clear school</button>';
+  } else {
+    set.hidden=true;
+    set.innerHTML="";
+  }
+  if(!S.targetSchool){
+    note.textContent="Choose a school to see what each planned course transfers as, and which planned courses are not on that school’s published accepted list. Confirm with the registrar.";
+  } else if(!S.partners){
+    note.textContent="Loading Sophia’s published transfer list for "+S.targetSchool+"…";
+  } else {
+    var school=findSchoolByName(S.targetSchool);
+    var rows=planRows();
+    if(!school){
+      note.textContent=S.targetSchool+" is not in Sophia’s public directory as currently collected. Confirm with the registrar.";
+    } else if(!school.partner){
+      note.textContent="Sophia lists "+school.name+" as a transfer institution without a published course-by-course agreement. That does not mean the school rejects Sophia credit. Confirm with the registrar.";
+    } else if(school.parsed===false){
+      note.textContent="Sophia lists "+school.name+" as a partner, but its transfer page did not include a course table this index could read. Confirm with the registrar.";
+    } else {
+      var ok=0, miss=0;
+      rows.forEach(function(r){
+        var st=transferStatus(r);
+        if(st && st.cls==="ok") ok++;
+        else miss++;
+      });
+      note.textContent = rows.length
+        ? ok+" of "+rows.length+" planned course"+(rows.length===1?"":"s")+" appear on "+school.name+"’s published accepted list. "+
+          (miss? miss+" planned course"+(miss===1?" is":"s are")+" not on that accepted list. ":"")+
+          "Confirm with the registrar before you enroll."
+        : "Add courses to check them against "+school.name+"’s published accepted list.";
+    }
+  }
+  if(q.length<2 || !S.partners || !S.partners.schools){ pick.innerHTML=""; return; }
+  var needle=q.toLowerCase();
+  var hits=S.partners.schools.filter(function(s){ return (s.name||"").toLowerCase().indexOf(needle)>=0; }).slice(0,12);
+  if(!hits.length){
+    pick.innerHTML='<p class="planempty">No school by that name is in Sophia’s public directory.</p>';
+    return;
+  }
+  pick.innerHTML=hits.map(function(s){
+    var tag=s.partner?"":' <span class="cc">no published course list</span>';
+    return '<button type="button" data-plan-school="'+esc(s.name)+'">'+esc(s.name)+(s.state?' · '+esc(s.state):'')+tag+'</button>';
+  }).join("");
+}
+function hoursEstimate(row){
+  var g=ratingOf(row.course_name);
+  if(g && g.n>0 && !isNaN(g.h)) return g;
+  return null;
+}
+function planRows(){
+  return S.plan.map(function(code){ return findByCode(code); }).filter(Boolean);
+}
+function renderPlanStats(rows){
+  var credits=0, touchstones=0, challenges=0, milestones=0, lessons=0, activities=0;
+  var hours=0, hoursN=0, withTs=0, zeroTs=0, labs=0, std=0;
+  rows.forEach(function(r){
+    credits += num(r.credits)>0 ? num(r.credits) : 0;
+    touchstones += num(r.touchstones)>0 ? num(r.touchstones) : 0;
+    if(num(r.touchstones)===0) zeroTs++; else withTs++;
+    if(isLab(r)){
+      labs++;
+      lessons += num(r.lessons)>0 ? num(r.lessons) : 0;
+      activities += num(r.activities)>0 ? num(r.activities) : 0;
+    } else {
+      std++;
+      challenges += num(r.challenges)>0 ? num(r.challenges) : 0;
+      milestones += num(r.milestones)>0 ? num(r.milestones) : 0;
+    }
+    var g=hoursEstimate(r);
+    if(g){ hours += g.h; hoursN++; }
+  });
+  var hoursVal = hoursN ? (Math.round(hours*10)/10)+"h" : "—";
+  var hoursSub = rows.length
+    ? hoursN+" of "+rows.length+" selected course"+(rows.length===1?"":"s")+" have community hour estimates"
+    : "Add courses to total community hours";
+  var html =
+    '<div class="planstat"><span class="lbl">Courses</span><span class="val">'+rows.length+'</span><span class="sub">'+std+' standard · '+labs+' lab'+(labs===1?"":"s")+'</span></div>'+
+    '<div class="planstat"><span class="lbl">Credits</span><span class="val">'+credits+'</span><span class="sub">from this site’s course list</span></div>'+
+    '<div class="planstat"><span class="lbl">Touchstones</span><span class="val">'+touchstones+'</span><span class="sub">'+withTs+' with writing · '+zeroTs+' with 0</span></div>'+
+    '<div class="planstat"><span class="lbl">Challenges</span><span class="val">'+challenges+'</span><span class="sub">standard courses only</span></div>'+
+    '<div class="planstat"><span class="lbl">Milestones</span><span class="val">'+milestones+'</span><span class="sub">standard courses only</span></div>'+
+    '<div class="planstat"><span class="lbl">Estimated hours</span><span class="val">'+hoursVal+'</span><span class="sub">'+esc(hoursSub)+'</span></div>';
+  if(labs){
+    html += '<div class="planstat"><span class="lbl">Lab lessons</span><span class="val">'+lessons+'</span><span class="sub">labs have no challenges</span></div>'+
+      '<div class="planstat"><span class="lbl">Lab activities</span><span class="val">'+activities+'</span><span class="sub">labs have no milestones</span></div>';
+  }
+  document.getElementById("planStats").innerHTML=html;
+
+  var note = "<b>Sophia’s two-course limit.</b> Sophia’s membership pages say you can take as many courses as you want, up to two at a time. ";
+  if(!rows.length){
+    note += "A course with touchstones can sit waiting on grading; Sophia’s Academics &amp; Grading page says to expect up to 7 business days for a graded Touchstone. Pairing a touchstone course with a 0-touchstone course is one way to keep a second course moving.";
+  } else {
+    note += "This plan has <b>"+withTs+"</b> course"+(withTs===1?"":"s")+" with touchstones and <b>"+zeroTs+"</b> with 0 touchstones. ";
+    note += "Sophia’s Academics &amp; Grading page says each Touchstone may take up to 7 business days to be graded, and to take that into account if you plan a course with Touchstones. ";
+    if(withTs && zeroTs){
+      note += "You can pair a touchstone course with a 0-touchstone course so one can keep moving while the other waits on grading.";
+    } else if(withTs && !zeroTs){
+      note += "Every selected course has at least one touchstone, so both active slots may wait on grading at times. Adding a 0-touchstone course can give you a pair that does not both depend on written grading.";
+    } else {
+      note += "None of the selected courses have touchstones, so this plan does not include written assignments that wait on Sophia’s graders.";
+    }
+    if(labs){
+      note += " Sophia’s student guide notes that a lecture course taken with its lab occupies both of the two active slots.";
+    }
+  }
+  if(hoursN && hoursN<rows.length){
+    note += " Hours above add only the community medians that exist; courses without reports are left out of that total.";
+  }
+  document.getElementById("planNote").innerHTML=note;
+}
+function renderPlanBanner(){
+  var el=document.getElementById("planBanner");
+  if(!S.sharedPlan || S.sharedPlan.pending){ el.hidden=true; el.innerHTML=""; return; }
+  var localN=S.savedPlan.length;
+  var html="<p><b>Shared plan.</b> This link lists "+S.plan.length+" course"+(S.plan.length===1?"":"s")+". ";
+  if(localN && !samePlan(S.plan, S.savedPlan)){
+    html += "Your saved plan in this browser still has "+localN+" course"+(localN===1?"":"s")+" and has not been replaced.";
+  } else if(!localN){
+    html += "Nothing is saved in this browser yet. Import it if you want to keep it here.";
+  } else {
+    html += "It matches the plan already saved in this browser.";
+  }
+  html += " You can edit the list below; those edits stay on this shared view until you save them.";
+  html += "</p><div class=\"planacts\">";
+  html += '<button type="button" class="copybtn" id="importPlan">Save to my planner</button>';
+  if(localN && !samePlan(S.plan, S.savedPlan)){
+    html += '<button type="button" class="copybtn" id="keepPlan">Keep my saved plan</button>';
+  }
+  html += "</div>";
+  el.hidden=false;
+  el.innerHTML=html;
+}
+function renderPlanPick(){
+  var pick=document.getElementById("planPick");
+  var q=document.getElementById("planQ").value.trim().toLowerCase();
+  if(q.length<1){ pick.innerHTML=""; return; }
+  var hits=allRows().filter(function(r){
+    if(planHas(r.course_code)) return false;
+    return (r.course_name+" "+r.course_code+" "+(r.sophia_slug||"")).toLowerCase().indexOf(q)>=0;
+  }).slice(0,12);
+  if(!hits.length){
+    pick.innerHTML='<p class="planempty">No matching course that is not already in this plan.</p>';
+    return;
+  }
+  pick.innerHTML=hits.map(function(r){
+    return '<button type="button" data-plan="'+esc(r.course_code)+'">'+esc(r.course_name)+'<span class="cc">'+esc(r.course_code)+(isLab(r)?" · lab":" · "+esc(r.category))+" · "+esc(r.credits)+" cr · "+esc(r.touchstones)+" touchstone"+(num(r.touchstones)===1?"":"s")+'</span></button>';
+  }).join("");
+}
+function renderPlan(){
+  var rows=planRows();
+  renderPlanBanner();
+  renderPlanSchool();
+  renderPlanStats(rows);
+  renderPlanPick();
+  var list=document.getElementById("planList");
+  var empty=document.getElementById("planEmpty");
+  empty.hidden = rows.length>0 || !!document.getElementById("planQ").value.trim() || (S.unknownPlan&&S.unknownPlan.length);
+  var unknownHtml = (S.unknownPlan||[]).map(function(tok){
+    return '<li class="planitem"><div class="planmain"><div class="cn">Unrecognized course</div><div class="cc">'+esc(tok)+'</div><div class="planmeta">This code or slug is not in the current course list, so it is left out of the totals.</div></div></li>';
+  }).join("");
+  list.innerHTML=unknownHtml+rows.map(function(r,i){
+    var g=hoursEstimate(r);
+    var hrs = g ? g.h+"h median (n="+g.n+")" : "no community hours yet";
+    var bits = isLab(r)
+      ? r.credits+" cr · lab · "+r.lessons+" lessons · "+r.activities+" activities · "+r.touchstones+" touchstones · "+hrs
+      : r.credits+" cr · "+r.challenges+" challenges · "+r.touchstones+" touchstones · "+r.milestones+" milestones · "+hrs;
+    var xfer=transferStatus(r);
+    var xferHtml=xfer ? '<span class="planxfer '+esc(xfer.cls)+'">'+esc(xfer.text)+'</span>' : '';
+    return '<li class="planitem" data-code="'+esc(r.course_code)+'">'+
+      '<div class="planmain"><div class="cn">'+esc(r.course_name)+'</div><div class="cc">'+esc(r.course_code)+(isLab(r)?" · lab":" · "+esc(r.category))+'</div><div class="planmeta">'+esc(bits)+'</div>'+xferHtml+'</div>'+
+      '<div class="planbtns">'+
+        '<button type="button" class="iconbtn" data-move="up" data-code="'+esc(r.course_code)+'" aria-label="Move '+esc(r.course_name)+' up"'+(i===0?" disabled":"")+'>Up</button>'+
+        '<button type="button" class="iconbtn" data-move="down" data-code="'+esc(r.course_code)+'" aria-label="Move '+esc(r.course_name)+' down"'+(i===rows.length-1?" disabled":"")+'>Down</button>'+
+        '<button type="button" class="planbtn" data-plan="'+esc(r.course_code)+'">Remove</button>'+
+      '</div></li>';
+  }).join("");
+  var tab=document.getElementById("tabPlan");
+  tab.textContent = S.plan.length ? "Planner ("+S.plan.length+")" : "Planner";
+}
+function refreshPlanUi(){
+  render();
+  renderPlan();
+  var d=document.getElementById("detail");
+  if(d.open){
+    var openBtn=d.querySelector("[data-plan]");
+    if(openBtn){
+      var row=findByCode(openBtn.getAttribute("data-plan"));
+      if(row) openDetail(row.ace_id);
+    }
+  }
+  if(!document.getElementById("viewSchool").hidden && S.partners) renderSchool();
+  syncUrl();
+}
+function addPlanCourse(code){
+  var row=resolveCourseToken(code);
+  if(!row || planHas(row.course_code)) return;
+  S.plan.push(row.course_code);
+  persistPlanIfOwned();
+  refreshPlanUi();
+}
+function removePlanCourse(code){
+  var c=String(code||"").toUpperCase();
+  S.plan=S.plan.filter(function(x){return String(x).toUpperCase()!==c;});
+  persistPlanIfOwned();
+  refreshPlanUi();
+}
+function togglePlanCourse(code){
+  var row=resolveCourseToken(code);
+  if(!row) return;
+  if(planHas(row.course_code)) removePlanCourse(row.course_code);
+  else addPlanCourse(row.course_code);
+}
+function movePlanCourse(code, dir){
+  var i=S.plan.indexOf(code);
+  if(i<0) return;
+  var j=i+dir;
+  if(j<0 || j>=S.plan.length) return;
+  var tmp=S.plan[i]; S.plan[i]=S.plan[j]; S.plan[j]=tmp;
+  persistPlanIfOwned();
+  refreshPlanUi();
+}
+function importSharedPlan(){
+  S.sharedPlan=null;
+  S.savedPlan=S.plan.slice();
+  S.savedSchool=S.targetSchool||"";
+  writeStoredPlan(S.savedPlan, S.savedSchool);
+  refreshPlanUi();
+}
+function keepSavedPlan(){
+  S.sharedPlan=null;
+  S.plan=S.savedPlan.slice();
+  S.targetSchool=S.savedSchool||"";
+  refreshPlanUi();
+}
+function clearCurrentPlan(){
+  S.plan=[];
+  if(!S.sharedPlan){
+    S.savedPlan=[];
+    writeStoredPlan([], S.savedSchool);
+  }
+  refreshPlanUi();
+}
+function applyFiltersFromUrl(){
+  var p=new URLSearchParams(location.search);
+  var q=p.get("q");
+  if(q!=null) document.getElementById("q").value=q;
+  var cat=p.get("cat")||"";
+  var catSel=document.getElementById("fCat");
+  if(cat && Array.prototype.some.call(catSel.options, function(o){return o.value===cat || o.textContent===cat;})){
+    catSel.value=cat;
+  }
+  var cr=p.get("cr")||"";
+  if(["1","2","3","4"].indexOf(cr)>=0) document.getElementById("fCr").value=cr;
+  var zero=p.get("zero")==="1" || p.get("zero")==="true";
+  document.getElementById("cbZero").checked=zero;
+  document.getElementById("tZero").classList.toggle("on", zero);
+  var sort=p.get("sort")||"";
+  if(STD_SORT[sort]) S.sortK=sort;
+  var dir=(p.get("dir")||"").toLowerCase();
+  if(dir==="desc" || dir==="-1") S.sortDir=-1;
+  else if(dir==="asc" || dir==="1") S.sortDir=1;
+  var lsort=p.get("lsort")||"";
+  if(LAB_SORT[lsort]) S.labSortK=lsort;
+  var ldir=(p.get("ldir")||"").toLowerCase();
+  if(ldir==="desc" || ldir==="-1") S.labSortDir=-1;
+  else if(ldir==="asc" || ldir==="1") S.labSortDir=1;
+}
+function currentShareUrl(){
+  var url=new URL(location.href);
+  url.hash="";
+  return url.pathname.replace(/index\.html$/,"") + url.search;
+}
+function syncUrl(){
+  if(!S.urlReady && currentViewName()!=="school") return;
+  var p=new URLSearchParams();
+  var view=currentViewName();
+  var q=document.getElementById("q").value.trim();
+  var cat=document.getElementById("fCat").value;
+  var cr=document.getElementById("fCr").value;
+  var zero=document.getElementById("cbZero").checked;
+  if(view!=="table") p.set("view", view);
+  if(view==="table" || view==="tiers"){
+    if(q) p.set("q", q);
+    if(cat) p.set("cat", cat);
+    if(cr) p.set("cr", cr);
+    if(zero) p.set("zero", "1");
+    if(S.sortK && S.sortK!=="course_name") p.set("sort", S.sortK);
+    if(S.sortDir===-1) p.set("dir", "desc");
+    if(S.labSortK && S.labSortK!=="course_name") p.set("lsort", S.labSortK);
+    if(S.labSortDir===-1) p.set("ldir", "desc");
+  }
+  if(view==="school"){
+    var school=document.getElementById("schoolQ").value.trim();
+    var chosen=null;
+    if(S.partners && S.partners.schools && school){
+      var needle=school.toLowerCase();
+      var hits=S.partners.schools.filter(function(s){return (s.name||"").toLowerCase().indexOf(needle)>=0;});
+      var exact=hits.filter(function(s){return (s.name||"").trim().toLowerCase()===needle;});
+      chosen = exact.length===1 ? exact[0] : (hits.length===1 ? hits[0] : null);
+    }
+    if(chosen) p.set("school", chosen.name);
+    else if(school && new URLSearchParams(location.search).get("school")===school) p.set("school", school);
+  }
+  if(view==="plan"){
+    if(S.plan.length) p.set("courses", S.plan.join(","));
+    if(S.targetSchool) p.set("school", S.targetSchool);
+  }
+  var next=location.pathname + (p.toString() ? "?"+p.toString() : "");
+  var now=location.pathname + location.search;
+  if(next!==now) history.replaceState(null, "", next);
+}
+function copyText(text, btn){
+  function done(){
+    if(!btn) return;
+    var old=btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", old);
+    btn.textContent="Copied!";
+    btn.classList.add("ok");
+    setTimeout(function(){ btn.textContent=btn.getAttribute("data-label")||old; btn.classList.remove("ok"); }, 1400);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.left="-9999px";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }catch(e){}
+  document.body.removeChild(ta);
+}
+function openFromLocation(){
   var params = new URLSearchParams(location.search);
   var school = params.get("school") || "";
   var view = params.get("view") || "";
-  if(view==="school" || school || location.hash==="#school" || location.hash==="#schools"){
-    if(school) document.getElementById("schoolQ").value = school;
+  if(view==="plan" || (!view && params.get("courses"))){
+    if(school) S.targetSchool=school;
+    showView("tabPlan");
+    return;
+  }
+  if(!view && (school || location.hash==="#school" || location.hash==="#schools")) view="school";
+  if(view==="school" || location.hash==="#school" || location.hash==="#schools"){
+    if(school){
+      document.getElementById("schoolQ").value = school;
+      S.targetSchool=school;
+    }
     showView("tabSchool");
+    return;
+  }
+  if(viewIds[view]) showView(viewIds[view]);
+}
+function bootPlanFromLocation(){
+  var stored=readStoredPlan();
+  S.savedPlan=stored.courses;
+  S.savedSchool=stored.school||"";
+  S.targetSchool=S.savedSchool;
+  S.unknownPlan=[];
+  var params=new URLSearchParams(location.search);
+  var raw=params.get("courses")||"";
+  var view=params.get("view")||"";
+  var school=params.get("school")||"";
+  if(raw && (view==="plan" || !view)){
+    S.pendingCourses=raw;
+    S.pendingSchool=school;
+    S.plan=[];
+    S.sharedPlan={pending:true};
+    if(school) S.targetSchool=school;
+  } else {
+    S.pendingCourses=null;
+    S.pendingSchool=null;
+    S.plan=S.savedPlan.slice();
+    S.sharedPlan=null;
+    if(view==="plan" && school) S.targetSchool=school;
   }
 }
 
+document.getElementById("copyView").addEventListener("click", function(){
+  syncUrl();
+  copyText(location.origin + currentShareUrl(), this);
+});
+document.getElementById("copyPlan").addEventListener("click", function(){
+  syncUrl();
+  copyText(location.origin + currentShareUrl(), this);
+});
+document.getElementById("clearPlan").addEventListener("click", function(){
+  clearCurrentPlan();
+});
+document.getElementById("planQ").addEventListener("input", renderPlanPick);
+document.getElementById("planBanner").addEventListener("click", function(e){
+  var b=e.target.closest && e.target.closest("button");
+  if(!b) return;
+  if(b.id==="importPlan") importSharedPlan();
+  else if(b.id==="keepPlan") keepSavedPlan();
+});
+document.getElementById("planList").addEventListener("click", function(e){
+  var mv=e.target.closest && e.target.closest("[data-move]");
+  if(!mv) return;
+  movePlanCourse(mv.getAttribute("data-code"), mv.getAttribute("data-move")==="up" ? -1 : 1);
+});
+document.getElementById("jumpPlan").addEventListener("click", function(){
+  showView("tabPlan");
+});
+document.getElementById("planSchoolQ").addEventListener("input", function(){
+  ensureSchool();
+  renderPlanSchool();
+});
+document.getElementById("planSchoolPick").addEventListener("click", function(e){
+  var b=e.target.closest && e.target.closest("button[data-plan-school]");
+  if(!b) return;
+  setTargetSchool(b.getAttribute("data-plan-school"));
+  document.getElementById("planSchoolQ").value="";
+  renderPlan();
+  syncUrl();
+});
+document.getElementById("planSchoolSet").addEventListener("click", function(e){
+  var b=e.target.closest && e.target.closest("#clearPlanSchool");
+  if(!b) return;
+  setTargetSchool("");
+  renderPlan();
+  syncUrl();
+});
+window.addEventListener("popstate", function(){
+  applyFiltersFromUrl();
+  bootPlanFromLocation();
+  openFromLocation();
+  if(S.courses.length){ render(); renderPlan(); }
+});
+
 /* boot: wait for PapaParse (deferred), but never hang if the CDN fails */
 var booted=false;
-function boot(){ if(booted) return; booted=true; load(); loadUpdates(); openSchoolFromLocation(); }
+function boot(){
+  if(booted) return;
+  booted=true;
+  bootPlanFromLocation();
+  load();
+  loadUpdates();
+  openFromLocation();
+}
 if(window.Papa) boot();
 else {
   var sc=document.querySelector('script[src*="papaparse"]');
