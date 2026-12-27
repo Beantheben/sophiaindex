@@ -47,6 +47,15 @@ jobs:
       - name: Collect partner schools
         run: python scripts/collect_partners.py
 
+      # ACE dates and syllabus touchstone details are separate public reads.
+      # A failure leaves the previous JSON in place and does not block a
+      # course correction the verify step already prepared.
+      - name: Collect ACE validity dates
+        run: python scripts/collect_ace.py
+
+      - name: Collect touchstone syllabus details
+        run: python scripts/collect_touchstones.py
+
       - name: Regenerate course pages and sitemap
         run: python scripts/generate_course_pages.py
 
@@ -64,8 +73,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add -- data/courses.csv data/labs.csv data/changelog.json \
-                      data/snapshot.json data/partners.json sitemap.xml
+                      data/snapshot.json data/partners.json data/ace.json \
+                      data/touchstones.json sitemap.xml
           if [ -d courses ]; then git add -- courses; fi
+          if [ -d schools ]; then git add -- schools; fi
+          if [ -d no-touchstones ]; then git add -- no-touchstones; fi
           # The verifier snapshot is only worth committing when course facts moved.
           if [ "${{ steps.verify.outputs.outcome }}" = "changes" ]; then
             git add -- state/live_snapshot.json state/report_hash.txt

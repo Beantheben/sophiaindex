@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
+<title>Compare Sophia partner schools — Sophia Index</title>
+<meta name="description" content="Compare 2 or 3 partner schools side by side using the Sophia transfer lists collected on 2026-12-27. Confirm with the registrar.">
+<link rel="canonical" href="https://sophiaindex.org/schools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sophia Index">
+<meta property="og:title" content="Compare Sophia partner schools — Sophia Index">
+<meta property="og:description" content="Compare 2 or 3 partner schools side by side using the Sophia transfer lists collected on 2026-12-27. Confirm with the registrar.">
+<meta property="og:url" content="https://sophiaindex.org/schools/">
+<meta property="og:image" content="https://sophiaindex.org/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare Sophia partner schools — Sophia Index">
+<meta name="twitter:description" content="Compare 2 or 3 partner schools side by side using the Sophia transfer lists collected on 2026-12-27. Confirm with the registrar.">
+<meta name="twitter:image" content="https://sophiaindex.org/og-card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<style>
+:root{
+  --base:#191A1A; --panel:#202222; --panel2:#26292A; --border:#2D2F2F;
+  --text:#E8E8E6; --muted:#8D9191; --teal:#20B8CD; --teal-dim:#1A8D9D;
+  --amber:#D9A441; --radius:12px;
+  --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(25,26,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.hrow{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.wordmark{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
+.wordmark .dot{color:var(--teal)}
+.wordmark:hover{text-decoration:none}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font:600 13px var(--sans)}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--text);text-decoration:none}
+.crumb{margin:22px 0 0;font:12px var(--mono);color:var(--muted)}
+h1{margin:8px 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.15}
+.ids,.note,.disclaimer{color:var(--muted);font-size:13.5px;line-height:1.55}
+.note,.disclaimer{margin:0 0 14px}
+.banner{margin:0 0 14px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 18px;margin:0 0 22px}
+.card h2{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 22px;font:600 13.5px var(--sans)}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:10px 0;border-top:1px solid var(--border);font-size:14px}
+ul.plain li:first-child{border-top:none}
+.equiv,.meta{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.flag{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font:600 11.5px var(--sans)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+select,input[type=search]{background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;min-height:40px;max-width:100%}
+button{background:var(--panel2);border:1px solid var(--border);color:var(--text);font:600 13px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+table{width:100%;border-collapse:collapse;font:13.5px var(--sans)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--muted);font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.miss{color:var(--amber)}
+footer.site{padding:10px 0 36px;color:var(--muted);font-size:12.5px;text-align:center}
+footer.site a{margin:0 6px}
+@media (max-width:760px){
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--border);padding:10px 0}
+  td{border:none;padding:2px 0}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px}
+  .controls select,.controls input[type=search],.controls button{width:100%}
+  nav{width:100%;margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="hrow">
+      <a class="wordmark" href="/">sophia<span class="dot">·</span>index</a>
+      <nav aria-label="Site">
+        <a href="/">All courses</a>
+        <a href="/schools/">Schools</a>
+        <a href="/no-touchstones/">No touchstones</a>
+        <a href="/?view=school">By school</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+  <p class="crumb"><a href="/">Sophia Index</a> · Schools</p>
+  <h1>Partner schools</h1>
+  <p class="note">122 partner schools publish a course-by-course Sophia transfer list. Pick two or three to compare which courses each page lists as accepted, and what those courses transfer as. Confirm with the registrar.</p>
+  <section class="card">
+    <h2>Compare schools</h2>
+    <div class="controls">
+      <select id="s1" aria-label="First school"><option value="">School 1</option><option value="alu">Abraham Lincoln University</option>
+<option value="agora">Agora University</option>
+<option value="citizensschool">AHN - Citizens School of Nursing</option>
+<option value="westpennhospital">AHN - West Penn Hospital School of Nursing</option>
+<option value="alasu">Alabama State University</option>
+<option value="ace">American College of Education</option>
+<option value="aic">American International College</option>
+<option value="aamu1">American Military University</option>
+<option value="apus">American Public University</option>
+<option value="ashworth">Ashworth College</option>
+<option value="aspen">Aspen University</option>
+<option value="athens">Athens State University</option>
+<option value="amat">Austin Medical Assistant Training</option>
+<option value="baypathu">Bay Path University</option>
+<option value="bellevue">Bellevue University</option>
+<option value="berkeleycollege">Berkeley College</option>
+<option value="berkleeonline">Berklee Online</option>
+<option value="boston-children-s-hospital">Boston Children&#x27;s Hospital</option>
+<option value="caan">CAAN Academy of Nursing</option>
+<option value="ciat">California Institute of Applied Technology</option>
+<option value="campus">Campus, Inc</option>
+<option value="capella">Capella University</option>
+<option value="captechu">Capitol Technology University</option>
+<option value="ccbs">Carolina College of Biblical Studies</option>
+<option value="cnm">Central New Mexico Community College</option>
+<option value="centralpenn">Central Penn College</option>
+<option value="champlaincollegeonline">Champlain College Online</option>
+<option value="chancellorinstitute">Chancellor Institute</option>
+<option value="charteroak">Charter Oak State College</option>
+<option value="ciatbootcamp">CIAT Bootcamp</option>
+<option value="clu">Claremont Lincoln University</option>
+<option value="collegeofathens">College of Athens</option>
+<option value="ces">College of Emergency Services</option>
+<option value="csuglobal">Colorado State University - Global</option>
+<option value="columbiasouthern">Columbia Southern University</option>
+<option value="cmu">Crestmont Metropolitan University</option>
+<option value="crestpoint">Crestpoint University</option>
+<option value="davenport">Davenport University</option>
+<option value="dcn">Denver College of Nursing</option>
+<option value="dcnhouston">Denver College of Nursing - Houston Campus</option>
+<option value="devry">DeVry University</option>
+<option value="dunlap-stone">Dunlap-Stone University</option>
+<option value="excelsior">Excelsior University</option>
+<option value="fishercollege">Fisher College</option>
+<option value="franklin">Franklin University</option>
+<option value="genesisu">Genesis University</option>
+<option value="goodwin">Goodwin University</option>
+<option value="gcu">Grand Canyon University</option>
+<option value="hssu">Harris-Stowe State University</option>
+<option value="hvhs">Heritage Valley Health System School of Nursing</option>
+<option value="herzing">Herzing University</option>
+<option value="indianatech">Indiana Tech</option>
+<option value="itea">Institute of Taoist Education and Acupuncture</option>
+<option value="ichs">International College of Health Sciences</option>
+<option value="ivytech">Ivy Tech Community College</option>
+<option value="jmvu">Jose Maria Vargas University</option>
+<option value="laurus">Laurus College</option>
+<option value="liberty">Liberty University</option>
+<option value="martinluthercollege">Martin Luther College</option>
+<option value="mercycollegeofmidwifery">Mercy In Action College of Midwifery</option>
+<option value="monroe">Monroe University</option>
+<option value="nau">National American University</option>
+<option value="nu">National University</option>
+<option value="newlane">Newlane University</option>
+<option value="nexforduniversity">Nexford University</option>
+<option value="nicholscollege">Nichols College</option>
+<option value="northbridge">Northbridge University</option>
+<option value="norwich">Norwich University</option>
+<option value="pacificcollege">Pacific College of Health &amp; Science</option>
+<option value="patten">Patten University</option>
+<option value="peircecollege">Peirce College</option>
+<option value="pennfoster">Penn Foster College</option>
+<option value="philander">Philander Smith University</option>
+<option value="pointpark">Point Park University</option>
+<option value="postartsandscience">Post University Arts and Science</option>
+<option value="postbusiness">Post University Business</option>
+<option value="postnursingandhealthsciences">Post University Nursing/Health Sciences</option>
+<option value="postpublicserviceandeducation">Post University Public Service/Education</option>
+<option value="purdueglobal">Purdue University Global</option>
+<option value="rasmussenuniversity">Rasmussen University</option>
+<option value="riverside">Riverside College of Health Sciences</option>
+<option value="rmcad">Rocky Mountain College of Art + Design</option>
+<option value="rowanrcb">Rowan University - Rohrer College of Business</option>
+<option value="snhp-rowan">Rowan University – Rita &amp; Larry Salva School</option>
+<option value="sans">SANS Technology Institute</option>
+<option value="sessions">Sessions College</option>
+<option value="scccc">South Carolina Central Christian College</option>
+<option value="sfcn">South Florida College of Nursing</option>
+<option value="scuhs">Southern California University of Health Sciences</option>
+<option value="ses">Southern Evangelical Seminary</option>
+<option value="snhu">Southern New Hampshire University</option>
+<option value="susla">Southern University Shreveport Louisiana</option>
+<option value="strayer">Strayer University</option>
+<option value="brockport">SUNY - Brockport</option>
+<option value="sunyempire">SUNY Empire State University</option>
+<option value="theacademiasociety">The Academia Society</option>
+<option value="thechicagoschool">The Chicago School</option>
+<option value="tesu">Thomas Edison State University</option>
+<option value="tiffin">Tiffin University</option>
+<option value="torrens">Torrens University</option>
+<option value="trident">Trident University International</option>
+<option value="umassglobal">UMass Global</option>
+<option value="uat">University of Advancing Technology</option>
+<option value="uagc">University of Arizona Global Campus</option>
+<option value="uagrantham">University of Arkansas Grantham</option>
+<option value="umpi">University Of Maine At Presque Isle</option>
+<option value="umgc">University of Maryland Global Campus</option>
+<option value="phoenix">University of Phoenix</option>
+<option value="uscb">University of South Carolina Beaufort</option>
+<option value="ucumberlands">University of the Cumberlands</option>
+<option value="partneruopeople">University of the People</option>
+<option value="uiu">Upper Iowa University</option>
+<option value="waldenu">Walden University</option>
+<option value="waldorf">Waldorf University</option>
+<option value="westgatecu">Westgate Christian University</option>
+<option value="wgucollegeofbusiness">WGU College of Business</option>
+<option value="wgucollegeofhealthprofessions">WGU College of Health Professions</option>
+<option value="wgucollegeofinformationtechnology">WGU College of Information Technology</option>
+<option value="wguteacherscollege">WGU Teachers College</option>
+<option value="whitworth">Whitworth University</option>
+<option value="williamjames">William James College</option>
+<option value="wilmu">Wilmington University</option></select>
+      <select id="s2" aria-label="Second school"><option value="">School 2</option><option value="alu">Abraham Lincoln University</option>
+<option value="agora">Agora University</option>
+<option value="citizensschool">AHN - Citizens School of Nursing</option>
+<option value="westpennhospital">AHN - West Penn Hospital School of Nursing</option>
+<option value="alasu">Alabama State University</option>
+<option value="ace">American College of Education</option>
+<option value="aic">American International College</option>
+<option value="aamu1">American Military University</option>
+<option value="apus">American Public University</option>
+<option value="ashworth">Ashworth College</option>
+<option value="aspen">Aspen University</option>
+<option value="athens">Athens State University</option>
+<option value="amat">Austin Medical Assistant Training</option>
+<option value="baypathu">Bay Path University</option>
+<option value="bellevue">Bellevue University</option>
+<option value="berkeleycollege">Berkeley College</option>
+<option value="berkleeonline">Berklee Online</option>
+<option value="boston-children-s-hospital">Boston Children&#x27;s Hospital</option>
+<option value="caan">CAAN Academy of Nursing</option>
+<option value="ciat">California Institute of Applied Technology</option>
+<option value="campus">Campus, Inc</option>
+<option value="capella">Capella University</option>
+<option value="captechu">Capitol Technology University</option>
+<option value="ccbs">Carolina College of Biblical Studies</option>
+<option value="cnm">Central New Mexico Community College</option>
+<option value="centralpenn">Central Penn College</option>
+<option value="champlaincollegeonline">Champlain College Online</option>
+<option value="chancellorinstitute">Chancellor Institute</option>
+<option value="charteroak">Charter Oak State College</option>
+<option value="ciatbootcamp">CIAT Bootcamp</option>
+<option value="clu">Claremont Lincoln University</option>
+<option value="collegeofathens">College of Athens</option>
+<option value="ces">College of Emergency Services</option>
+<option value="csuglobal">Colorado State University - Global</option>
+<option value="columbiasouthern">Columbia Southern University</option>
+<option value="cmu">Crestmont Metropolitan University</option>
+<option value="crestpoint">Crestpoint University</option>
+<option value="davenport">Davenport University</option>
+<option value="dcn">Denver College of Nursing</option>
+<option value="dcnhouston">Denver College of Nursing - Houston Campus</option>
+<option value="devry">DeVry University</option>
+<option value="dunlap-stone">Dunlap-Stone University</option>
+<option value="excelsior">Excelsior University</option>
+<option value="fishercollege">Fisher College</option>
+<option value="franklin">Franklin University</option>
+<option value="genesisu">Genesis University</option>
+<option value="goodwin">Goodwin University</option>
+<option value="gcu">Grand Canyon University</option>
+<option value="hssu">Harris-Stowe State University</option>
+<option value="hvhs">Heritage Valley Health System School of Nursing</option>
+<option value="herzing">Herzing University</option>
+<option value="indianatech">Indiana Tech</option>
+<option value="itea">Institute of Taoist Education and Acupuncture</option>
+<option value="ichs">International College of Health Sciences</option>
+<option value="ivytech">Ivy Tech Community College</option>
+<option value="jmvu">Jose Maria Vargas University</option>
+<option value="laurus">Laurus College</option>
+<option value="liberty">Liberty University</option>
+<option value="martinluthercollege">Martin Luther College</option>
+<option value="mercycollegeofmidwifery">Mercy In Action College of Midwifery</option>
+<option value="monroe">Monroe University</option>
+<option value="nau">National American University</option>
+<option value="nu">National University</option>
+<option value="newlane">Newlane University</option>
+<option value="nexforduniversity">Nexford University</option>
+<option value="nicholscollege">Nichols College</option>
+<option value="northbridge">Northbridge University</option>
+<option value="norwich">Norwich University</option>
+<option value="pacificcollege">Pacific College of Health &amp; Science</option>
+<option value="patten">Patten University</option>
+<option value="peircecollege">Peirce College</option>
+<option value="pennfoster">Penn Foster College</option>
+<option value="philander">Philander Smith University</option>
+<option value="pointpark">Point Park University</option>
+<option value="postartsandscience">Post University Arts and Science</option>
+<option value="postbusiness">Post University Business</option>
+<option value="postnursingandhealthsciences">Post University Nursing/Health Sciences</option>
+<option value="postpublicserviceandeducation">Post University Public Service/Education</option>
+<option value="purdueglobal">Purdue University Global</option>
+<option value="rasmussenuniversity">Rasmussen University</option>
+<option value="riverside">Riverside College of Health Sciences</option>
+<option value="rmcad">Rocky Mountain College of Art + Design</option>
+<option value="rowanrcb">Rowan University - Rohrer College of Business</option>
+<option value="snhp-rowan">Rowan University – Rita &amp; Larry Salva School</option>
+<option value="sans">SANS Technology Institute</option>
+<option value="sessions">Sessions College</option>
+<option value="scccc">South Carolina Central Christian College</option>
+<option value="sfcn">South Florida College of Nursing</option>
+<option value="scuhs">Southern California University of Health Sciences</option>
+<option value="ses">Southern Evangelical Seminary</option>
+<option value="snhu">Southern New Hampshire University</option>
+<option value="susla">Southern University Shreveport Louisiana</option>
+<option value="strayer">Strayer University</option>
+<option value="brockport">SUNY - Brockport</option>
+<option value="sunyempire">SUNY Empire State University</option>
+<option value="theacademiasociety">The Academia Society</option>
+<option value="thechicagoschool">The Chicago School</option>
+<option value="tesu">Thomas Edison State University</option>
+<option value="tiffin">Tiffin University</option>
+<option value="torrens">Torrens University</option>
+<option value="trident">Trident University International</option>
+<option value="umassglobal">UMass Global</option>
+<option value="uat">University of Advancing Technology</option>
+<option value="uagc">University of Arizona Global Campus</option>
+<option value="uagrantham">University of Arkansas Grantham</option>
+<option value="umpi">University Of Maine At Presque Isle</option>
+<option value="umgc">University of Maryland Global Campus</option>
+<option value="phoenix">University of Phoenix</option>
+<option value="uscb">University of South Carolina Beaufort</option>
+<option value="ucumberlands">University of the Cumberlands</option>
+<option value="partneruopeople">University of the People</option>
+<option value="uiu">Upper Iowa University</option>
+<option value="waldenu">Walden University</option>
+<option value="waldorf">Waldorf University</option>
+<option value="westgatecu">Westgate Christian University</option>
+<option value="wgucollegeofbusiness">WGU College of Business</option>
+<option value="wgucollegeofhealthprofessions">WGU College of Health Professions</option>
+<option value="wgucollegeofinformationtechnology">WGU College of Information Technology</option>
+<option value="wguteacherscollege">WGU Teachers College</option>
+<option value="whitworth">Whitworth University</option>
+<option value="williamjames">William James College</option>
+<option value="wilmu">Wilmington University</option></select>
+      <select id="s3" aria-label="Third school (optional)"><option value="">School 3 (optional)</option><option value="alu">Abraham Lincoln University</option>
+<option value="agora">Agora University</option>
+<option value="citizensschool">AHN - Citizens School of Nursing</option>
+<option value="westpennhospital">AHN - West Penn Hospital School of Nursing</option>
+<option value="alasu">Alabama State University</option>
+<option value="ace">American College of Education</option>
+<option value="aic">American International College</option>
+<option value="aamu1">American Military University</option>
+<option value="apus">American Public University</option>
+<option value="ashworth">Ashworth College</option>
+<option value="aspen">Aspen University</option>
+<option value="athens">Athens State University</option>
+<option value="amat">Austin Medical Assistant Training</option>
+<option value="baypathu">Bay Path University</option>
+<option value="bellevue">Bellevue University</option>
+<option value="berkeleycollege">Berkeley College</option>
+<option value="berkleeonline">Berklee Online</option>
+<option value="boston-children-s-hospital">Boston Children&#x27;s Hospital</option>
+<option value="caan">CAAN Academy of Nursing</option>
+<option value="ciat">California Institute of Applied Technology</option>
+<option value="campus">Campus, Inc</option>
+<option value="capella">Capella University</option>
+<option value="captechu">Capitol Technology University</option>
+<option value="ccbs">Carolina College of Biblical Studies</option>
+<option value="cnm">Central New Mexico Community College</option>
+<option value="centralpenn">Central Penn College</option>
+<option value="champlaincollegeonline">Champlain College Online</option>
+<option value="chancellorinstitute">Chancellor Institute</option>
+<option value="charteroak">Charter Oak State College</option>
+<option value="ciatbootcamp">CIAT Bootcamp</option>
+<option value="clu">Claremont Lincoln University</option>
+<option value="collegeofathens">College of Athens</option>
+<option value="ces">College of Emergency Services</option>
+<option value="csuglobal">Colorado State University - Global</option>
+<option value="columbiasouthern">Columbia Southern University</option>
+<option value="cmu">Crestmont Metropolitan University</option>
+<option value="crestpoint">Crestpoint University</option>
+<option value="davenport">Davenport University</option>
+<option value="dcn">Denver College of Nursing</option>
+<option value="dcnhouston">Denver College of Nursing - Houston Campus</option>
+<option value="devry">DeVry University</option>
+<option value="dunlap-stone">Dunlap-Stone University</option>
+<option value="excelsior">Excelsior University</option>
+<option value="fishercollege">Fisher College</option>
+<option value="franklin">Franklin University</option>
+<option value="genesisu">Genesis University</option>
+<option value="goodwin">Goodwin University</option>
+<option value="gcu">Grand Canyon University</option>
+<option value="hssu">Harris-Stowe State University</option>
+<option value="hvhs">Heritage Valley Health System School of Nursing</option>
+<option value="herzing">Herzing University</option>
+<option value="indianatech">Indiana Tech</option>
+<option value="itea">Institute of Taoist Education and Acupuncture</option>
+<option value="ichs">International College of Health Sciences</option>
+<option value="ivytech">Ivy Tech Community College</option>
+<option value="jmvu">Jose Maria Vargas University</option>
+<option value="laurus">Laurus College</option>
+<option value="liberty">Liberty University</option>
+<option value="martinluthercollege">Martin Luther College</option>
+<option value="mercycollegeofmidwifery">Mercy In Action College of Midwifery</option>
+<option value="monroe">Monroe University</option>
+<option value="nau">National American University</option>
+<option value="nu">National University</option>
+<option value="newlane">Newlane University</option>
+<option value="nexforduniversity">Nexford University</option>
+<option value="nicholscollege">Nichols College</option>
+<option value="northbridge">Northbridge University</option>
+<option value="norwich">Norwich University</option>
+<option value="pacificcollege">Pacific College of Health &amp; Science</option>
+<option value="patten">Patten University</option>
+<option value="peircecollege">Peirce College</option>
+<option value="pennfoster">Penn Foster College</option>
+<option value="philander">Philander Smith University</option>
+<option value="pointpark">Point Park University</option>
+<option value="postartsandscience">Post University Arts and Science</option>
+<option value="postbusiness">Post University Business</option>
+<option value="postnursingandhealthsciences">Post University Nursing/Health Sciences</option>
+<option value="postpublicserviceandeducation">Post University Public Service/Education</option>
+<option value="purdueglobal">Purdue University Global</option>
+<option value="rasmussenuniversity">Rasmussen University</option>
+<option value="riverside">Riverside College of Health Sciences</option>
+<option value="rmcad">Rocky Mountain College of Art + Design</option>
+<option value="rowanrcb">Rowan University - Rohrer College of Business</option>
+<option value="snhp-rowan">Rowan University – Rita &amp; Larry Salva School</option>
+<option value="sans">SANS Technology Institute</option>
+<option value="sessions">Sessions College</option>
+<option value="scccc">South Carolina Central Christian College</option>
+<option value="sfcn">South Florida College of Nursing</option>
+<option value="scuhs">Southern California University of Health Sciences</option>
+<option value="ses">Southern Evangelical Seminary</option>
+<option value="snhu">Southern New Hampshire University</option>
+<option value="susla">Southern University Shreveport Louisiana</option>
+<option value="strayer">Strayer University</option>
+<option value="brockport">SUNY - Brockport</option>
+<option value="sunyempire">SUNY Empire State University</option>
+<option value="theacademiasociety">The Academia Society</option>
+<option value="thechicagoschool">The Chicago School</option>
+<option value="tesu">Thomas Edison State University</option>
+<option value="tiffin">Tiffin University</option>
+<option value="torrens">Torrens University</option>
+<option value="trident">Trident University International</option>
+<option value="umassglobal">UMass Global</option>
+<option value="uat">University of Advancing Technology</option>
+<option value="uagc">University of Arizona Global Campus</option>
+<option value="uagrantham">University of Arkansas Grantham</option>
+<option value="umpi">University Of Maine At Presque Isle</option>
+<option value="umgc">University of Maryland Global Campus</option>
+<option value="phoenix">University of Phoenix</option>
+<option value="uscb">University of South Carolina Beaufort</option>
+<option value="ucumberlands">University of the Cumberlands</option>
+<option value="partneruopeople">University of the People</option>
+<option value="uiu">Upper Iowa University</option>
+<option value="waldenu">Walden University</option>
+<option value="waldorf">Waldorf University</option>
+<option value="westgatecu">Westgate Christian University</option>
+<option value="wgucollegeofbusiness">WGU College of Business</option>
+<option value="wgucollegeofhealthprofessions">WGU College of Health Professions</option>
+<option value="wgucollegeofinformationtechnology">WGU College of Information Technology</option>
+<option value="wguteacherscollege">WGU Teachers College</option>
+<option value="whitworth">Whitworth University</option>
+<option value="williamjames">William James College</option>
+<option value="wilmu">Wilmington University</option></select>
+      <button type="button" id="compareBtn">Compare</button>
+    </div>
+    <div id="compareOut"><p class="note">Choose at least two schools.</p></div>
+  </section>
+  <section class="card">
+    <h2>All partner schools</h2>
+    <input type="search" id="school-q" placeholder="Search partner schools…" aria-label="Search partner schools">
+    <ul class="plain" id="school-list">
+      <li data-name="abraham lincoln university"><a href="/schools/alu/">Abraham Lincoln University</a><span class="meta">California · 74 accepted courses</span></li>
+<li data-name="agora university"><a href="/schools/agora/">Agora University</a><span class="meta">Virginia · 47 accepted courses</span></li>
+<li data-name="ahn - citizens school of nursing"><a href="/schools/citizensschool/">AHN - Citizens School of Nursing</a><span class="meta">Pennsylvania · 7 accepted courses</span></li>
+<li data-name="ahn - west penn hospital school of nursing"><a href="/schools/westpennhospital/">AHN - West Penn Hospital School of Nursing</a><span class="meta">Pennsylvania · 7 accepted courses</span></li>
+<li data-name="alabama state university"><a href="/schools/alasu/">Alabama State University</a><span class="meta">Alabama · 17 accepted courses</span></li>
+<li data-name="american college of education"><a href="/schools/ace/">American College of Education</a><span class="meta">Indiana · 80 accepted courses</span></li>
+<li data-name="american international college"><a href="/schools/aic/">American International College</a><span class="meta">Massachusetts · 76 accepted courses</span></li>
+<li data-name="american military university"><a href="/schools/aamu1/">American Military University</a><span class="meta">West Virginia · 80 accepted courses</span></li>
+<li data-name="american public university"><a href="/schools/apus/">American Public University</a><span class="meta">West Virginia · 80 accepted courses</span></li>
+<li data-name="ashworth college"><a href="/schools/ashworth/">Ashworth College</a><span class="meta">Georgia · 68 accepted courses</span></li>
+<li data-name="aspen university"><a href="/schools/aspen/">Aspen University</a><span class="meta">Colorado · 66 accepted courses</span></li>
+<li data-name="athens state university"><a href="/schools/athens/">Athens State University</a><span class="meta">Alabama · 28 accepted courses</span></li>
+<li data-name="austin medical assistant training"><a href="/schools/amat/">Austin Medical Assistant Training</a><span class="meta">New York · 6 accepted courses</span></li>
+<li data-name="bay path university"><a href="/schools/baypathu/">Bay Path University</a><span class="meta">Massachusetts · 48 accepted courses</span></li>
+<li data-name="bellevue university"><a href="/schools/bellevue/">Bellevue University</a><span class="meta">Nebraska · 86 accepted courses</span></li>
+<li data-name="berkeley college"><a href="/schools/berkeleycollege/">Berkeley College</a><span class="meta">Delaware · 37 accepted courses</span></li>
+<li data-name="berklee online"><a href="/schools/berkleeonline/">Berklee Online</a><span class="meta">Massachusetts · 72 accepted courses</span></li>
+<li data-name="boston children&#x27;s hospital"><a href="/schools/boston-children-s-hospital/">Boston Children&#x27;s Hospital</a><span class="meta">Massachusetts · 90 accepted courses</span></li>
+<li data-name="caan academy of nursing"><a href="/schools/caan/">CAAN Academy of Nursing</a><span class="meta">Illinois · 12 accepted courses</span></li>
+<li data-name="california institute of applied technology"><a href="/schools/ciat/">California Institute of Applied Technology</a><span class="meta">California · 43 accepted courses</span></li>
+<li data-name="campus, inc"><a href="/schools/campus/">Campus, Inc</a><span class="meta">California · 29 accepted courses</span></li>
+<li data-name="capella university"><a href="/schools/capella/">Capella University</a><span class="meta">Minnesota · 90 accepted courses</span></li>
+<li data-name="capitol technology university"><a href="/schools/captechu/">Capitol Technology University</a><span class="meta">Maryland · 63 accepted courses</span></li>
+<li data-name="carolina college of biblical studies"><a href="/schools/ccbs/">Carolina College of Biblical Studies</a><span class="meta">North Carolina · 22 accepted courses</span></li>
+<li data-name="central new mexico community college"><a href="/schools/cnm/">Central New Mexico Community College</a><span class="meta">New Mexico · 33 accepted courses</span></li>
+<li data-name="central penn college"><a href="/schools/centralpenn/">Central Penn College</a><span class="meta">Pennsylvania · 24 accepted courses</span></li>
+<li data-name="champlain college online"><a href="/schools/champlaincollegeonline/">Champlain College Online</a><span class="meta">Vermont · 64 accepted courses</span></li>
+<li data-name="chancellor institute"><a href="/schools/chancellorinstitute/">Chancellor Institute</a><span class="meta">Florida · 13 accepted courses</span></li>
+<li data-name="charter oak state college"><a href="/schools/charteroak/">Charter Oak State College</a><span class="meta">Connecticut · 14 accepted courses</span></li>
+<li data-name="ciat bootcamp"><a href="/schools/ciatbootcamp/">CIAT Bootcamp</a><span class="meta">California · 3 accepted courses</span></li>
+<li data-name="claremont lincoln university"><a href="/schools/clu/">Claremont Lincoln University</a><span class="meta">California · 89 accepted courses</span></li>
+<li data-name="college of athens"><a href="/schools/collegeofathens/">College of Athens</a><span class="meta">Georgia · 58 accepted courses</span></li>
+<li data-name="college of emergency services"><a href="/schools/ces/">College of Emergency Services</a><span class="meta">Oregon · 5 accepted courses</span></li>
+<li data-name="colorado state university - global"><a href="/schools/csuglobal/">Colorado State University - Global</a><span class="meta">Colorado · 75 accepted courses</span></li>
+<li data-name="columbia southern university"><a href="/schools/columbiasouthern/">Columbia Southern University</a><span class="meta">Alabama · 51 accepted courses</span></li>
+<li data-name="crestmont metropolitan university"><a href="/schools/cmu/">Crestmont Metropolitan University</a><span class="meta">California · 47 accepted courses</span></li>
+<li data-name="crestpoint university"><a href="/schools/crestpoint/">Crestpoint University</a><span class="meta">Arizona · 71 accepted courses</span></li>
+<li data-name="davenport university"><a href="/schools/davenport/">Davenport University</a><span class="meta">Michigan · 51 accepted courses</span></li>
+<li data-name="denver college of nursing"><a href="/schools/dcn/">Denver College of Nursing</a><span class="meta">Colorado · 27 accepted courses</span></li>
+<li data-name="denver college of nursing - houston campus"><a href="/schools/dcnhouston/">Denver College of Nursing - Houston Campus</a><span class="meta">Texas · 27 accepted courses</span></li>
+<li data-name="devry university"><a href="/schools/devry/">DeVry University</a><span class="meta">Illinois · 77 accepted courses</span></li>
+<li data-name="dunlap-stone university"><a href="/schools/dunlap-stone/">Dunlap-Stone University</a><span class="meta">Arizona · 68 accepted courses</span></li>
+<li data-name="excelsior university"><a href="/schools/excelsior/">Excelsior University</a><span class="meta">New York · 80 accepted courses</span></li>
+<li data-name="fisher college"><a href="/schools/fishercollege/">Fisher College</a><span class="meta">Massachusetts · 45 accepted courses</span></li>
+<li data-name="franklin university"><a href="/schools/franklin/">Franklin University</a><span class="meta">Ohio · 79 accepted courses</span></li>
+<li data-name="genesis university"><a href="/schools/genesisu/">Genesis University</a><span class="meta">Florida · 79 accepted courses</span></li>
+<li data-name="goodwin university"><a href="/schools/goodwin/">Goodwin University</a><span class="meta">Connecticut · 47 accepted courses</span></li>
+<li data-name="grand canyon university"><a href="/schools/gcu/">Grand Canyon University</a><span class="meta">Arizona · 84 accepted courses</span></li>
+<li data-name="harris-stowe state university"><a href="/schools/hssu/">Harris-Stowe State University</a><span class="meta">Missouri · 24 accepted courses</span></li>
+<li data-name="heritage valley health system school of nursing"><a href="/schools/hvhs/">Heritage Valley Health System School of Nursing</a><span class="meta">Pennsylvania · 11 accepted courses</span></li>
+<li data-name="herzing university"><a href="/schools/herzing/">Herzing University</a><span class="meta">Wisconsin · 72 accepted courses</span></li>
+<li data-name="indiana tech"><a href="/schools/indianatech/">Indiana Tech</a><span class="meta">Indiana · 55 accepted courses</span></li>
+<li data-name="institute of taoist education and acupuncture"><a href="/schools/itea/">Institute of Taoist Education and Acupuncture</a><span class="meta">Colorado · 12 accepted courses</span></li>
+<li data-name="international college of health sciences"><a href="/schools/ichs/">International College of Health Sciences</a><span class="meta">Florida · 24 accepted courses</span></li>
+<li data-name="ivy tech community college"><a href="/schools/ivytech/">Ivy Tech Community College</a><span class="meta">Indiana · 2 accepted courses</span></li>
+<li data-name="jose maria vargas university"><a href="/schools/jmvu/">Jose Maria Vargas University</a><span class="meta">Florida · 7 accepted courses</span></li>
+<li data-name="laurus college"><a href="/schools/laurus/">Laurus College</a><span class="meta">California · 57 accepted courses</span></li>
+<li data-name="liberty university"><a href="/schools/liberty/">Liberty University</a><span class="meta">Virginia · 80 accepted courses</span></li>
+<li data-name="martin luther college"><a href="/schools/martinluthercollege/">Martin Luther College</a><span class="meta">Minnesota · 13 accepted courses</span></li>
+<li data-name="mercy in action college of midwifery"><a href="/schools/mercycollegeofmidwifery/">Mercy In Action College of Midwifery</a><span class="meta">Idaho · 5 accepted courses</span></li>
+<li data-name="monroe university"><a href="/schools/monroe/">Monroe University</a><span class="meta">New York · 14 accepted courses</span></li>
+<li data-name="national american university"><a href="/schools/nau/">National American University</a><span class="meta">South Dakota · 79 accepted courses</span></li>
+<li data-name="national university"><a href="/schools/nu/">National University</a><span class="meta">California · 44 accepted courses</span></li>
+<li data-name="newlane university"><a href="/schools/newlane/">Newlane University</a><span class="meta">Utah · 71 accepted courses</span></li>
+<li data-name="nexford university"><a href="/schools/nexforduniversity/">Nexford University</a><span class="meta">District of Columbia · 47 accepted courses</span></li>
+<li data-name="nichols college"><a href="/schools/nicholscollege/">Nichols College</a><span class="meta">Massachusetts · 75 accepted courses</span></li>
+<li data-name="northbridge university"><a href="/schools/northbridge/">Northbridge University</a><span class="meta">Florida · 0 accepted courses</span></li>
+<li data-name="norwich university"><a href="/schools/norwich/">Norwich University</a><span class="meta">Vermont · 73 accepted courses</span></li>
+<li data-name="pacific college of health &amp; science"><a href="/schools/pacificcollege/">Pacific College of Health &amp; Science</a><span class="meta">New York · 35 accepted courses</span></li>
+<li data-name="patten university"><a href="/schools/patten/">Patten University</a><span class="meta">California · 18 accepted courses</span></li>
+<li data-name="peirce college"><a href="/schools/peircecollege/">Peirce College</a><span class="meta">Pennsylvania · 51 accepted courses</span></li>
+<li data-name="penn foster college"><a href="/schools/pennfoster/">Penn Foster College</a><span class="meta">Arizona · 67 accepted courses</span></li>
+<li data-name="philander smith university"><a href="/schools/philander/">Philander Smith University</a><span class="meta">Arkansas · 28 accepted courses</span></li>
+<li data-name="point park university"><a href="/schools/pointpark/">Point Park University</a><span class="meta">Pennsylvania · 76 accepted courses</span></li>
+<li data-name="post university arts and science"><a href="/schools/postartsandscience/">Post University Arts and Science</a><span class="meta">Connecticut · 78 accepted courses</span></li>
+<li data-name="post university business"><a href="/schools/postbusiness/">Post University Business</a><span class="meta">Connecticut · 78 accepted courses</span></li>
+<li data-name="post university nursing/health sciences"><a href="/schools/postnursingandhealthsciences/">Post University Nursing/Health Sciences</a><span class="meta">Connecticut · 48 accepted courses</span></li>
+<li data-name="post university public service/education"><a href="/schools/postpublicserviceandeducation/">Post University Public Service/Education</a><span class="meta">Connecticut · 78 accepted courses</span></li>
+<li data-name="purdue university global"><a href="/schools/purdueglobal/">Purdue University Global</a><span class="meta">Indiana · 90 accepted courses</span></li>
+<li data-name="rasmussen university"><a href="/schools/rasmussenuniversity/">Rasmussen University</a><span class="meta">Minnesota · 71 accepted courses</span></li>
+<li data-name="riverside college of health sciences"><a href="/schools/riverside/">Riverside College of Health Sciences</a><span class="meta">Virginia · 44 accepted courses</span></li>
+<li data-name="rocky mountain college of art + design"><a href="/schools/rmcad/">Rocky Mountain College of Art + Design</a><span class="meta">Colorado · 76 accepted courses</span></li>
+<li data-name="rowan university - rohrer college of business"><a href="/schools/rowanrcb/">Rowan University - Rohrer College of Business</a><span class="meta">New Jersey · 9 accepted courses</span></li>
+<li data-name="rowan university – rita &amp; larry salva school"><a href="/schools/snhp-rowan/">Rowan University – Rita &amp; Larry Salva School</a><span class="meta">Virginia · 3 accepted courses</span></li>
+<li data-name="sans technology institute"><a href="/schools/sans/">SANS Technology Institute</a><span class="meta">Maryland · 84 accepted courses</span></li>
+<li data-name="sessions college"><a href="/schools/sessions/">Sessions College</a><span class="meta">Arizona · 18 accepted courses</span></li>
+<li data-name="south carolina central christian college"><a href="/schools/scccc/">South Carolina Central Christian College</a><span class="meta">South Carolina · 19 accepted courses</span></li>
+<li data-name="south florida college of nursing"><a href="/schools/sfcn/">South Florida College of Nursing</a><span class="meta">Florida · 11 accepted courses</span></li>
+<li data-name="southern california university of health sciences"><a href="/schools/scuhs/">Southern California University of Health Sciences</a><span class="meta">California · 37 accepted courses</span></li>
+<li data-name="southern evangelical seminary"><a href="/schools/ses/">Southern Evangelical Seminary</a><span class="meta">North Carolina · 54 accepted courses</span></li>
+<li data-name="southern new hampshire university"><a href="/schools/snhu/">Southern New Hampshire University</a><span class="meta">New Hampshire · 85 accepted courses</span></li>
+<li data-name="southern university shreveport louisiana"><a href="/schools/susla/">Southern University Shreveport Louisiana</a><span class="meta">Louisiana · 16 accepted courses</span></li>
+<li data-name="strayer university"><a href="/schools/strayer/">Strayer University</a><span class="meta">District of Columbia · 80 accepted courses</span></li>
+<li data-name="suny - brockport"><a href="/schools/brockport/">SUNY - Brockport</a><span class="meta">New York · 90 accepted courses</span></li>
+<li data-name="suny empire state university"><a href="/schools/sunyempire/">SUNY Empire State University</a><span class="meta">New York · 62 accepted courses</span></li>
+<li data-name="the academia society"><a href="/schools/theacademiasociety/">The Academia Society</a><span class="meta">Florida · 90 accepted courses</span></li>
+<li data-name="the chicago school"><a href="/schools/thechicagoschool/">The Chicago School</a><span class="meta">Illinois · 26 accepted courses</span></li>
+<li data-name="thomas edison state university"><a href="/schools/tesu/">Thomas Edison State University</a><span class="meta">New Jersey · 36 accepted courses</span></li>
+<li data-name="tiffin university"><a href="/schools/tiffin/">Tiffin University</a><span class="meta">Ohio · 73 accepted courses</span></li>
+<li data-name="torrens university"><a href="/schools/torrens/">Torrens University</a><span class="meta">International · 24 accepted courses</span></li>
+<li data-name="trident university international"><a href="/schools/trident/">Trident University International</a><span class="meta">California · 79 accepted courses</span></li>
+<li data-name="umass global"><a href="/schools/umassglobal/">UMass Global</a><span class="meta">California · 79 accepted courses</span></li>
+<li data-name="university of advancing technology"><a href="/schools/uat/">University of Advancing Technology</a><span class="meta">Arizona · 62 accepted courses</span></li>
+<li data-name="university of arizona global campus"><a href="/schools/uagc/">University of Arizona Global Campus</a><span class="meta">Arizona · 88 accepted courses</span></li>
+<li data-name="university of arkansas grantham"><a href="/schools/uagrantham/">University of Arkansas Grantham</a><span class="meta">Arkansas · 75 accepted courses</span></li>
+<li data-name="university of maine at presque isle"><a href="/schools/umpi/">University Of Maine At Presque Isle</a><span class="meta">Maine · 72 accepted courses</span></li>
+<li data-name="university of maryland global campus"><a href="/schools/umgc/">University of Maryland Global Campus</a><span class="meta">Maryland · 82 accepted courses</span></li>
+<li data-name="university of phoenix"><a href="/schools/phoenix/">University of Phoenix</a><span class="meta">Arizona · 90 accepted courses</span></li>
+<li data-name="university of south carolina beaufort"><a href="/schools/uscb/">University of South Carolina Beaufort</a><span class="meta">South Carolina · 7 accepted courses</span></li>
+<li data-name="university of the cumberlands"><a href="/schools/ucumberlands/">University of the Cumberlands</a><span class="meta">Kentucky · 81 accepted courses</span></li>
+<li data-name="university of the people"><a href="/schools/partneruopeople/">University of the People</a><span class="meta">California · 56 accepted courses</span></li>
+<li data-name="upper iowa university"><a href="/schools/uiu/">Upper Iowa University</a><span class="meta">Iowa · 71 accepted courses</span></li>
+<li data-name="walden university"><a href="/schools/waldenu/">Walden University</a><span class="meta">Minnesota · 47 accepted courses</span></li>
+<li data-name="waldorf university"><a href="/schools/waldorf/">Waldorf University</a><span class="meta">Iowa · 64 accepted courses</span></li>
+<li data-name="westgate christian university"><a href="/schools/westgatecu/">Westgate Christian University</a><span class="meta">Illinois · 73 accepted courses</span></li>
+<li data-name="wgu college of business"><a href="/schools/wgucollegeofbusiness/">WGU College of Business</a><span class="meta">Utah · 32 accepted courses</span></li>
+<li data-name="wgu college of health professions"><a href="/schools/wgucollegeofhealthprofessions/">WGU College of Health Professions</a><span class="meta">Utah · 27 accepted courses</span></li>
+<li data-name="wgu college of information technology"><a href="/schools/wgucollegeofinformationtechnology/">WGU College of Information Technology</a><span class="meta">Utah · 36 accepted courses</span></li>
+<li data-name="wgu teachers college"><a href="/schools/wguteacherscollege/">WGU Teachers College</a><span class="meta">Utah · 23 accepted courses</span></li>
+<li data-name="whitworth university"><a href="/schools/whitworth/">Whitworth University</a><span class="meta">Washington · 3 accepted courses</span></li>
+<li data-name="william james college"><a href="/schools/williamjames/">William James College</a><span class="meta">Massachusetts · 56 accepted courses</span></li>
+<li data-name="wilmington university"><a href="/schools/wilmu/">Wilmington University</a><span class="meta">Delaware · 82 accepted courses</span></li>
+    </ul>
+  </section>
+<script>
+(function(){
+"use strict";
+var q=document.getElementById("school-q");
+var items=[].slice.call(document.querySelectorAll("#school-list li[data-name]"));
+q.addEventListener("input", function(){
+  var needle=q.value.trim().toLowerCase();
+  items.forEach(function(li){ li.hidden = needle && li.getAttribute("data-name").indexOf(needle)<0; });
+});
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function chosen(){
+  return ["s1","s2","s3"].map(function(id){return document.getElementById(id).value;}).filter(Boolean);
+}
+document.getElementById("compareBtn").addEventListener("click", function(){
+  var slugs=chosen();
+  var out=document.getElementById("compareOut");
+  if(slugs.length<2){ out.innerHTML='<p class="note">Choose at least two schools.</p>'; return; }
+  if(new Set(slugs).size!==slugs.length){ out.innerHTML='<p class="note">Choose different schools.</p>'; return; }
+  fetch("/data/partners.json").then(function(r){return r.json();}).then(function(doc){
+    var schools=slugs.map(function(slug){
+      return (doc.schools||[]).find(function(s){return s.slug===slug;});
+    }).filter(Boolean);
+    var names={};
+    schools.forEach(function(s){
+      (s.accepts||[]).forEach(function(item){ names[item.name]=1; });
+    });
+    var courseNames=Object.keys(names).sort(function(a,b){return a.localeCompare(b);});
+    var html='<p class="note">Showing courses that at least one selected school lists as accepted. A blank cell means that school’s page does not list the course as accepted.</p>';
+    html+='<table><thead><tr><th>Course</th>'+schools.map(function(s){return '<th>'+esc(s.name)+'</th>';}).join("")+'</tr></thead><tbody>';
+    courseNames.forEach(function(name){
+      html+='<tr><td data-l="Course">'+esc(name)+'</td>';
+      schools.forEach(function(s){
+        var hit=(s.accepts||[]).find(function(item){return item.name===name;});
+        html+='<td data-l="'+esc(s.name)+'">'+(hit?esc(hit.equiv||"Accepted"):'<span class="miss">Not listed as accepted</span>')+'</td>';
+      });
+      html+='</tr>';
+    });
+    html+='</tbody></table>';
+    out.innerHTML=html;
+  }).catch(function(){
+    out.innerHTML='<p class="note">The school lists could not be loaded. Refresh to try again.</p>';
+  });
+});
+})();
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <a href="/terms.html">Terms of Use</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <div>sophiaindex.org · free, no signup, no ads · not affiliated with Sophia Learning</div>
+  </div>
+</footer>
+<script data-goatcounter="https://sophiaidx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

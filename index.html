@@ -397,7 +397,7 @@ td.planact{white-space:nowrap}
       </table>
       </div>
     </div>
-    <p style="font-size:12.5px;color:var(--muted);margin:-8px 2px 24px">Partner count = the number Sophia prints on the course page. It is not a guarantee your school accepts it. <button type="button" class="linkish" id="jumpSchool">Does my school accept this?</button> <span class="warn">Amber</span> marks the bottom fifth (≤54 partners).</p>
+    <p style="font-size:12.5px;color:var(--muted);margin:-8px 2px 24px">Partner count = the number Sophia prints on the course page. It is not a guarantee your school accepts it. <button type="button" class="linkish" id="jumpSchool">Does my school accept this?</button> · <a href="/no-touchstones/">Courses with no touchstones</a> · <a href="/schools/">Compare schools</a> <span class="warn">Amber</span> marks the bottom fifth (≤54 partners).</p>
   </section>
 
   <section id="viewTiers" hidden>
@@ -415,6 +415,8 @@ td.planact{white-space:nowrap}
       <div id="schoolPick"></div>
       <div class="schoolplanbar" id="schoolPlanBar" hidden>
         <button type="button" class="copybtn" id="jumpPlan">Open planner</button>
+        <a class="copybtn" id="schoolPageLink" href="/schools/">School page</a>
+        <a class="copybtn" href="/schools/">Compare schools</a>
         <span class="school-note" id="schoolPlanNote"></span>
       </div>
       <div id="schoolResult"></div>
@@ -460,6 +462,7 @@ td.planact{white-space:nowrap}
       <p>You. Every hours figure is the <b>median</b> of community reports for that course, with <code>n</code> shown so you can judge it. Figures with fewer than 3 reports are shown faded. Report yours with the button above — it takes 30 seconds and is anonymous.</p>
       <h3>Does my school accept a course?</h3>
       <p>Each partner school has a public Sophia transfer page. That page lists courses with an equivalency, and a separate list of courses <b>without</b> a transfer equivalency. This site copies those lists. The partner number on a course is a different figure: it is the total Sophia prints on the course page, and it will not always match the school-by-school list. Schools that are not partners are in Sophia’s directory, but Sophia does not publish which courses they accept. Nothing here is an official evaluation. Confirm with your registrar before you enroll.</p>
+      <p>Each partner school also has a static page under <a href="/schools/">/schools/</a>, where you can compare two or three schools side by side. Courses with 0 touchstones are listed on <a href="/no-touchstones/">/no-touchstones/</a>.</p>
       <h3>Share a filtered view or a course plan</h3>
       <p>The Courses view keeps search, category, credits, the no-writing filter, the active tab, and table sort in the page URL, so a copied link reopens the same list. The By school tab lists the courses a partner school’s Sophia page marks as accepted, and those courses can be added to the Planner. The Planner stores your selected courses, and an optional target school, in this browser and can encode them in a share link. Opening a shared plan does not replace a plan already saved here unless you choose to import it.</p>
       <h3>Accuracy</h3>
@@ -491,7 +494,7 @@ var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeCgZEcIdpkciqUYulAbGvjPtCQ
 var PREFILL = FORM + "?usp=pp_url&entry.850100469=";
 var LOWQ = 54; // bottom-quintile partner warning threshold
 
-var S = {courses:[],labs:[],ratings:{},sortK:"course_name",sortDir:1,labSortK:"course_name",labSortDir:1,cached:null,changelog:null,plan:[],savedPlan:[],savedSchool:"",targetSchool:"",sharedPlan:null,urlReady:false,view:"table"};
+var S = {courses:[],labs:[],ratings:{},sortK:"course_name",sortDir:1,labSortK:"course_name",labSortDir:1,cached:null,changelog:null,plan:[],savedPlan:[],savedSchool:"",targetSchool:"",sharedPlan:null,urlReady:false,view:"table",ace:null,touchstones:null};
 var PLAN_KEY = "sophiaindex.plan";
 var STD_SORT = {course_name:1,credits:1,units:1,challenges:1,touchstones:1,milestones:1,standalone_final:1,transfer_partners:1,_hrs:1};
 var LAB_SORT = {course_name:1,units:1,lessons:1,activities:1,touchstones:1,transfer_partners:1,_hrs:1};
@@ -735,6 +738,43 @@ function findById(id){
   return S.courses.find(function(r){return r.ace_id===id;}) || S.labs.find(function(r){return r.ace_id===id;});
 }
 function isLab(r){return r.lessons!==undefined && r.lessons!=="";}
+function pairFor(row){
+  if(!row || !row.course_name) return null;
+  var name=row.course_name.trim();
+  if(isLab(row) && / Lab$/.test(name)){
+    var lecture=name.replace(/ Lab$/,"");
+    return S.courses.find(function(r){return r.course_name===lecture;}) || null;
+  }
+  return S.labs.find(function(r){return r.course_name===name+" Lab";}) || null;
+}
+function pairRequired(equiv, courseName, pairName){
+  var text=String(equiv||"");
+  var low=text.toLowerCase();
+  if(!low) return false;
+  if(/\bno lab\b/.test(low) && low.indexOf("with lab")<0 && text.indexOf("+")<0) return false;
+  var pair=(pairName||"").toLowerCase();
+  var mentionsPair=!!pair && low.indexOf(pair)>=0;
+  var mentionsLab=low.indexOf("lab")>=0;
+  var mentionsLecture=low.indexOf("lecture")>=0;
+  var plus=text.indexOf("+")>=0;
+  var pairing=/both|paired|taken with|combined with|must pass both|are completed|have been completed|only if also completed|required to satisfy/.test(low);
+  if(low.indexOf("lecture + lab")>=0 || low.indexOf("lecture and lab")>=0) return true;
+  if(mentionsPair && (mentionsLab || plus || /\band\b/.test(low))) return true;
+  if(mentionsLab && pairing && (mentionsLecture || mentionsPair || plus)) return true;
+  if(plus && mentionsLab) return true;
+  if(/\bwith labs?\b/.test(low) && (mentionsPair || /physiology|microbiology|biology|chemistry/.test(low))) return true;
+  return false;
+}
+function touchstoneDetailHtml(row){
+  var entry=S.touchstones && S.touchstones.courses ? S.touchstones.courses[row.sophia_slug] : null;
+  if(!entry || !entry.items || !entry.items.length) return "";
+  return '<div class="d-note"><b>Touchstones from the syllabus</b><ul style="margin:8px 0 0;padding-left:18px">'+
+    entry.items.map(function(item){
+      var length=(item.length_notes&&item.length_notes.length) ? " · "+esc(item.length_notes.join("; ")) : "";
+      var label=item.kind==="touchstone_task"?"Touchstone Task ":"Touchstone ";
+      return "<li><b>"+esc(label+(item.id||"")+": "+(item.title||""))+"</b>"+length+(item.description?" — "+esc(item.description):"")+"</li>";
+    }).join("")+"</ul></div>";
+}
 function openDetail(id){
   var r=findById(id); if(!r) return;
   var g=ratingOf(r.course_name);
@@ -746,14 +786,21 @@ function openDetail(id){
   }
   rows.push(["Community hours", g&&g.n>0 ? g.h+"h median (n="+g.n+")" : "no reports yet"]);
   if(g&&g.n>0&&!isNaN(g.d)) rows.push(["Community difficulty", g.d+" / 5  (1 = easiest, 5 = hardest)"]);
+  var ace = S.ace && S.ace.courses ? S.ace.courses[r.ace_id] : null;
+  if(ace && ace.start && ace.end) rows.push(["ACE validity", ace.start+" to "+ace.end]);
+  var pair = pairFor(r);
+  if(pair) rows.push([isLab(r)?"Lecture course":"Lab course", pair.course_name]);
   var page = r.sophia_slug ? '/courses/'+encodeURIComponent(r.sophia_slug)+'/' : '';
   var pageLinks = page
     ? '<a class="page" href="'+page+'">Course page</a><a class="page" href="'+page+'#schools">Schools</a>'
     : '';
+  if(pair && pair.sophia_slug) pageLinks += '<a class="page" href="/courses/'+encodeURIComponent(pair.sophia_slug)+'/">'+(isLab(r)?"Lecture page":"Lab page")+'</a>';
+  var tsHtml = touchstoneDetailHtml(r);
   var d=document.getElementById("detail");
   d.innerHTML='<div class="d-head"><h3>'+esc(r.course_name)+'</h3><div class="ids">'+esc(r.course_code)+' · '+esc(r.ace_id)+' · verified '+esc(r.last_verified)+'</div></div>'+
   '<div class="d-body"><div class="d-grid">'+rows.map(function(x){return '<span class="lbl">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span>';}).join("")+'</div>'+
   (isLab(r)?'<p class="d-note">Labs are separate 1-credit enrollments designed to pair with the lecture course.</p>':'')+
+  tsHtml+
   '<div class="d-actions">'+planBtn(r)+pageLinks+'<a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
   d.showModal();
 }
@@ -1002,12 +1049,18 @@ function courseListHtml(items, declined){
     var extra = "";
     if(!declined && item.equiv) extra = '<span class="equiv">Transfers as '+esc(item.equiv)+'</span>';
     else if(declined) extra = '<span class="equiv">No published equivalency</span>';
+    if(!declined && row && pairRequired(item.equiv, row.course_name, (pairFor(row)||{}).course_name)){
+      extra += '<span class="equiv">Equivalency text indicates lecture and lab together</span>';
+    }
     var add = (!declined && row) ? planBtn(row) : "";
     return '<li><span>'+nameHtml+extra+'</span>'+add+'</li>';
   }).join("")+'</ul>';
 }
 function renderSchoolDetail(school){
   var html = '<h4>'+esc(school.name)+(school.state ? ' <span class="u-what">'+esc(school.state)+'</span>' : '')+'</h4>';
+  if(school.partner && school.slug){
+    html += '<p><a href="/schools/'+esc(school.slug)+'/">Static page for this school</a></p>';
+  }
   if(school.url){
     html += '<p><a href="'+esc(school.url)+'" target="_blank" rel="noopener nofollow">Sophia’s page for this school</a></p>';
   }
@@ -1216,6 +1269,15 @@ function updateSchoolPlanBar(school){
   var note=document.getElementById("schoolPlanNote");
   if(!school){ bar.hidden=true; note.textContent=""; return; }
   bar.hidden=false;
+  var pageLink=document.getElementById("schoolPageLink");
+  if(pageLink){
+    if(school.partner && school.slug){
+      pageLink.hidden=false;
+      pageLink.href="/schools/"+encodeURIComponent(school.slug)+"/";
+    } else {
+      pageLink.hidden=true;
+    }
+  }
   var n=S.plan.length;
   note.textContent = n
     ? n+" course"+(n===1?"":"s")+" in your planner. The planner can check this school’s published list."
@@ -1664,7 +1726,12 @@ function boot(){
   bootPlanFromLocation();
   load();
   loadUpdates();
+  loadAceAndTouchstones();
   openFromLocation();
+}
+function loadAceAndTouchstones(){
+  fetch("data/ace.json").then(function(r){return r.ok?r.json():null;}).then(function(doc){ S.ace=doc; }).catch(function(){ S.ace=null; });
+  fetch("data/touchstones.json").then(function(r){return r.ok?r.json():null;}).then(function(doc){ S.touchstones=doc; }).catch(function(){ S.touchstones=null; });
 }
 if(window.Papa) boot();
 else {
