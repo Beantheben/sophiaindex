@@ -1,0 +1,2484 @@
+{
+ "collected": "2026-12-27",
+ "source": "Sophia public course pages and syllabus PDFs",
+ "courses_read": 90,
+ "with_touchstones": 68,
+ "parsed_ok": 68,
+ "with_length_notes": 13,
+ "courses": {
+  "business-communication": {
+   "course_code": "BUSI1025",
+   "course_name": "Business Communication",
+   "sophia_slug": "business-communication",
+   "ace_id": "SOPH-0059",
+   "touchstones_expected": 4,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/287/syllabus_pdf/427dc67e7425619e4de0bf0e5ef53e2d.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Managing Organizational Con\ufb02ict",
+     "points": 25,
+     "description": "Students will use the best practices for managing and moderating con\ufb02ict in the workplace that they've learned in Unit 2 to address a given scenario. Students will analyze the situation and recommend solutions. To complete the assignment, students will download the response template and answer questions in 5-7 sentences each",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.1",
+     "title": "Sending Good News and Bad News",
+     "points": 25,
+     "description": "Students will practice writing a message of 250-400 words with both good news and bad news to members of their team",
+     "length_notes": [
+      "250-400 words"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.2",
+     "title": "Your Resume",
+     "points": 50,
+     "description": "Students will create a resume that describes their experience so far, as well as their career goals and interests. Besides summarizing their background, this document will also serve as the \ufb01rst impression of their communication skills",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Oral Presentation",
+     "points": 50,
+     "description": "Students will give a \ufb01ve-minute oral presentation with the purpose of teaching their colleagues some strategy or technique for better communication",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 4,
+   "touchstone_tasks": 0
+  },
+  "business-data-analytics": {
+   "course_code": "BUSI2090",
+   "course_name": "Business Data Analytics",
+   "sophia_slug": "business-data-analytics",
+   "ace_id": "SOPH-0091",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/295/syllabus_pdf/b885384fd1fca0a56e76b2f0065cde6a.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Carl\u2019s Cookies",
+     "points": 100,
+     "description": "Students will analyze sales, marketing, \ufb01nancial trends, customer behavior, and inventory management for a boutique bakery. Using Excel-based analysis and visualizations, students will assess product performance, evaluate marketing e\ufb00ectiveness, forecast \ufb01nancial trends, examine customer spending habits, and determine the impact of discounts on satisfaction. The \ufb01nal deliverable is a PowerPoint presentation with speaker notes, providing actionable insights and strategic recommendations to help Carl optimize operations, increase pro\ufb01tability, and improve decision- making",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "6",
+     "title": "TechGear Inc.",
+     "points": 100,
+     "description": "Students will analyze historical sales data for TechGear Inc. using various analytical techniques. Using Python, students will apply linear regression, forecasting, machine learning, Monte Carlo simulations, and linear programming to derive actionable insights that can help optimize marketing strategies and production planning. The \ufb01nal deliverable is a PowerPoint presentation with Python code snippets, visualizations, and speaker notes explaining the \ufb01ndings, enabling TechGear Inc. to make data-driven decisions for improving sales and pro\ufb01tability",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "business-ethics": {
+   "course_code": "BUSI1020",
+   "course_name": "Business Ethics",
+   "sophia_slug": "business-ethics",
+   "ace_id": "SOPH-0076",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Critique a Code of Ethics",
+     "points": 100,
+     "description": "In this Touchstone, you will select a code of ethics from a list, review it carefully, and respond to some questions about the substance and intent of the code",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Write a Personal Code of Ethics",
+     "points": 100,
+     "description": "In this Touchstone, you will compose a personal code of ethics that will help de\ufb01ne your professional goals and ethics",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "business-law": {
+   "course_code": "BUSI1050",
+   "course_name": "Business Law",
+   "sophia_slug": "business-law",
+   "ace_id": "SOPH-0032",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/360/syllabus_pdf/6b61edd10d803b8636c326958612952e.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Did Jim and Laura Buy a Car?",
+     "points": 150,
+     "description": "In three to \ufb01ve (3-5) pages, students will advise on a given scenario and the material covered in the lessons. In the paper, students will de\ufb01ne the elements of a legal contract using examples from the scenario where applicable, decide whether or not there was a contract, identify the facts from the scenario which support their decision on whether or not a contract exists, and use at least two quality academic resources in this assignment",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "financial-accounting": {
+   "course_code": "BUSI1010",
+   "course_name": "Financial Accounting",
+   "sophia_slug": "financial-accounting",
+   "ace_id": "SOPH-0010",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "healthcare-management": {
+   "course_code": "BUSI2070",
+   "course_name": "Healthcare Management",
+   "sophia_slug": "healthcare-management",
+   "ace_id": "SOPH-0092",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/308/syllabus_pdf/6cc3d879efa36fa08dd905c7cadaa89d.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Historical Milestones and Modern Implications in U.S. Healthcare",
+     "points": 80,
+     "description": "Students will analyze key historical milestones in U.S. healthcare and evaluate their ongoing impact on current healthcare delivery practices and policies",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Cost-Reduction and Revenue Enhancement Plan in Healthcare Organizations",
+     "points": 80,
+     "description": "Students will develop a clear plan to cut costs and increase revenue at Hope Health Hospital, which is currently experiencing \ufb01nancial issues",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Strategic Improvement Planning in Healthcare Organizations",
+     "points": 120,
+     "description": "Students will assess the operational and strategic challenges at Love Health Clinic and develop a Strategic Improvement Plan to enhance services, leadership, and community perception, focusing on the needs of the aging population",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "human-resource-management": {
+   "course_code": "BUSI1080",
+   "course_name": "Human Resource Management",
+   "sophia_slug": "human-resource-management",
+   "ace_id": "SOPH-0089",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/294/syllabus_pdf/894b07fa5579ca85384628f65e21e136.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Tech Titan Case Study",
+     "points": 150,
+     "description": "Students will analyze a real-world scenario and write a 4-6 page (1500-2000 word) research paper, not including title and reference pages, addressing the theories of human resource management and how they should be combined and utilized in a way that applies to the provided scenario. In the Touchstone, they must integrate HR theories and concepts they learned throughout the course into their analysis and recommendations, ensuring their solutions are practical, feasible, and aligned with the company's strategic goals",
+     "length_notes": [
+      "4-6 page",
+      "1500-2000 word"
+     ]
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-business": {
+   "course_code": "BUSI1001",
+   "course_name": "Introduction to Business",
+   "sophia_slug": "introduction-to-business",
+   "ace_id": "SOPH-0014",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/338/syllabus_pdf/2ce4286152aaae63b728b0650524b0f8.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Case Study Review: \u201cPaws,\u201d a Mobile Pet Grooming Business",
+     "points": 100,
+     "description": "Students will apply the concepts of business learned throughout the course, including economics, entrepreneurship, ethics, management, \ufb01nancial considerations, and marketing to a case study on Emma\u2019s mobile pet grooming business. Students will answer questions related to problems or opportunities that Emma is currently facing",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "managerial-accounting": {
+   "course_code": "BUSI1011",
+   "course_name": "Managerial Accounting",
+   "sophia_slug": "managerial-accounting",
+   "ace_id": "SOPH-0079",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "operations-management": {
+   "course_code": "BUSI2030",
+   "course_name": "Operations Management",
+   "sophia_slug": "operations-management",
+   "ace_id": "SOPH-0086",
+   "touchstones_expected": 4,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Design a New Product",
+     "points": 60,
+     "description": "Students will demonstrate understanding of product design and development by coming up with a new idea for a product and completing a FAD template showing consideration of aspects like di\ufb00erentiation, points of parity, and blue ocean markets",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Make Inventory Recommendations",
+     "points": 80,
+     "description": "Students will demonstrate an understanding of inventory practices and their e\ufb00ect on the supply chain by making recommendations to a business in three speci\ufb01c areas where there is ine\ufb03ciency. They must perform calculations to determine speci\ufb01c order amounts and schedules. They also consider how the changes may a\ufb00ect suppliers or distributors and ripple up or down the supply chain",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Redesign a Job",
+     "points": 60,
+     "description": "Students will demonstrate an understanding of job design by rewriting a job description to better indicate the factors of job satisfaction and engagement and draw more applicants. They will write an explanation that describes the changes they made to the job description and how they align with concepts in job design",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Write a Quality Improvement Plan (QIP)",
+     "points": 100,
+     "description": "Students will complete a set of operations recommendations for a manufacturing company. Students will recommend ways to better coordinate with the supply chain in both procurement and distribution, suggest manufacturing and/or quality improvement methods to improve e\ufb03ciencies, and suggest ways to improve employee engagement. Students will also make a recommendation regarding facilities location based on a cost- volume-pro\ufb01t (CVP) analysis for three sites the company is considering, and their recommendation will also include quality of life factors on the three potential sites based on independent research",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 4,
+   "touchstone_tasks": 0
+  },
+  "organizational-behavior": {
+   "course_code": "BUSI2015",
+   "course_name": "Organizational Behavior",
+   "sophia_slug": "organizational-behavior",
+   "ace_id": "SOPH-0083",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Quenchbliss Case Study: Write a SWOT Analysis",
+     "points": 100,
+     "description": "Students will write an analysis of strengths, weaknesses, opportunities, and threats for the organization described in the assignment and predict their impact on the organization. This analysis will help prepare students for Touchstones 2 and 4 because the same organization will be the context for those assignments",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Quenchbliss Case Study: Present Recommendations",
+     "points": 100,
+     "description": "Students will develop a slide deck that recommends a motivational improvement plan for the organization, mapping to theories covered in the class and why their method is the best \ufb01t for organizational needs",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Quenchbliss Case Study: Final Report",
+     "points": 150,
+     "description": "Students will write a \ufb01nal report synthesizing information learned throughout the course to make recommendations to the Quenchbliss company as they move forward with global expansion",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "personal-finance": {
+   "course_code": "BUSI1060",
+   "course_name": "Personal Finance",
+   "sophia_slug": "personal-finance",
+   "ace_id": "SOPH-0044",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/296/syllabus_pdf/63d63d19a96f9589777f07393a56de4f.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Your Financial Plan",
+     "points": 125,
+     "description": "In this Touchstone, students analyze their budget created in Touchstone Task 1 to identify areas for improvement and calculate key \ufb01nancial ratios to assess their \ufb01nancial health. They set short- and long-term savings goals, explore investment strategies based on risk tolerance, and plan for retirement using standard \ufb01nancial rules. Students also re\ufb02ect on estate planning and respond to real-life \ufb01nancial scenarios to build adaptability and long-term \ufb01nancial resilience",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone_task",
+     "id": "1",
+     "title": "Personal Monthly Budget",
+     "points": null,
+     "description": "In this Touchstone Task, students will evaluate their current \ufb01nancial situation by documenting their income, expenses, assets, and liabilities to create a personal \ufb01nancial snapshot. They will then develop a monthly budget by itemizing \ufb01xed and variable expenses, as well as savings and investments. The task encourages re\ufb02ection on spending habits and helps students identify areas for improvement and guides them in building a strong foundation for personal \ufb01nancial planning",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 1
+  },
+  "principles-of-finance": {
+   "course_code": "BUSI1015",
+   "course_name": "Principles of Finance",
+   "sophia_slug": "principles-of-finance",
+   "ace_id": "SOPH-0033",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "principles-of-leadership": {
+   "course_code": "BUSI2040",
+   "course_name": "Principles of Leadership",
+   "sophia_slug": "principles-of-leadership",
+   "ace_id": "SOPH-0096",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/350/syllabus_pdf/f348a9430c58bb4f7bcaa99fcfdd5f87.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Analyze a Great Leader",
+     "points": 100,
+     "description": "Students analyze a great leader from history using Great Leader/Trait Theory and a more contemporary model of leadership to consider how the concept of leadership has evolved over time",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Write a Leadership Development Plan",
+     "points": 100,
+     "description": "Students re\ufb02ect to identify their own strengths and weaknesses as a leader, and identify threats and opportunities related to their own goals. They write SMART goals to identify next steps to grow and improve as a leader. The touchstone is embedded in re\ufb02ection on vision, values, and self-motivation",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Lead an Organization Through a Crisis",
+     "points": 150,
+     "description": "Students respond to a scenario describing an organization during a leadership crisis. They apply concepts from the class to describe and analyze the situation and make recommendations for leadership to respond to the crisis",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "principles-of-management": {
+   "course_code": "BUSI1013",
+   "course_name": "Principles of Management",
+   "sophia_slug": "principles-of-management",
+   "ace_id": "SOPH-0054",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/284/syllabus_pdf/c3dbc7d85d1d4b4dc638b9262bc6092b.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Organization Analysis & Strategic Recommendations",
+     "points": 150,
+     "description": "Students will select an organization they are familiar with or have worked for (currently or in the past). The student is tasked with analyzing the organization both internally and externally using some of the tools and frameworks they have learned in this course. The student is also tasked with recommending changes to the organization\u2019s strategy and structure, in addition to considering associated ethical implications. This assignment requires the student to apply SWOT analysis, PESTEL analysis, Porter\u2019s Five Forces of Industry Analysis, Porter\u2019s Generic Strategies, and organization design concepts related to strategy-structure \ufb01t. Students will prepare a slide deck containing their analysis and recommendations that could be presented to the organization\u2019s Board",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "principles-of-marketing": {
+   "course_code": "BUSI2020",
+   "course_name": "Principles of Marketing",
+   "sophia_slug": "principles-of-marketing",
+   "ace_id": "SOPH-0085",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Create a Marketing Proposal",
+     "points": 150,
+     "description": "Students will prepare a detailed proposal that synthesizes and applies principles of marketing to help the owner of a \ufb01ctional company achieve their goals. The proposal will be 6-8 pages and must include the following content areas: campaign objective, target audience, content strategy, digital marketing, and budget approach",
+     "length_notes": [
+      "6-8 pages"
+     ]
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "project-management": {
+   "course_code": "BUSI1023",
+   "course_name": "Project Management",
+   "sophia_slug": "project-management",
+   "ace_id": "SOPH-0013",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/342/syllabus_pdf/7203cc8a07b6a67c646978dcf4015f44.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Case Study Project - Monthly Adoption Event at Dough Paws: Planning",
+     "points": 100,
+     "description": "In this Touchstone, students will apply project planning skills to a case study by reviewing the project charter, scope management plan, and WBS, then answering questions that show how these documents de\ufb01ne the project\u2019s scope, structure, and deliverables",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Case Study Project - Monthly Adoption Event at Dough Paws: Risk, Communication, and Change Control",
+     "points": 100,
+     "description": "In this Touchstone, students will focus on project execution by reviewing the risk register, communication plan, and change control log, then answering questions that demonstrate how risks are managed, communications are coordinated, and project changes are evaluated and approved",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "career-readiness": {
+   "course_code": "CRED1010",
+   "course_name": "Career Readiness",
+   "sophia_slug": "career-readiness",
+   "ace_id": "SOPH-0066",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/300/syllabus_pdf/a5555a6114ac538531c49f0f3c1ff260.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2.1",
+     "title": "Building a Resume",
+     "points": 25,
+     "description": "Students will use the tools, templates, and examples to create their own professional resume that highlights their skills and experience for potential employers",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2.2",
+     "title": "Practicing for an Interview",
+     "points": 25,
+     "description": "Students will record themselves answering four practice interview questions",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Creating a Skill Development Plan",
+     "points": 75,
+     "description": "Students will re\ufb02ect on their strengths, opportunities for improvement, and ways in which they have demonstrated employability skills, identify self- re\ufb02ection as a valuable process for learning and development, draft elements of a career plan which include strategies for developing employability skills for advancing in college, work, and life, and discuss how employability skills connect to their overall goals",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "college-readiness": {
+   "course_code": "HUMA1005",
+   "course_name": "College Readiness",
+   "sophia_slug": "college-readiness",
+   "ace_id": "SOPH-0031",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/343/syllabus_pdf/955c017e06cdb720cff16ed05aa3b1da.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Success Narrative",
+     "points": 125,
+     "description": "Students will write a success narrative consisting where they create a brief biographical statement describing their academic and professional history, as well as any relevant personal characteristics they'd like to share, identify three professional and/or academic long-term goals for their future, and based on the professional or academic goals they created, identify at least two short-term steps for each of these goals, and set target dates for each of these short-term steps",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "conflict-resolution": {
+   "course_code": "HUMA1041",
+   "course_name": "Conflict Resolution",
+   "sophia_slug": "conflict-resolution",
+   "ace_id": "SOPH-0007",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "developing-effective-teams": {
+   "course_code": "BUS1200",
+   "course_name": "Developing Effective Teams",
+   "sophia_slug": "developing-effective-teams",
+   "ace_id": "SOPH-0021",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "healthcare-career-exploration": {
+   "course_code": "HLTH1003",
+   "course_name": "Healthcare Career Exploration",
+   "sophia_slug": "healthcare-career-exploration",
+   "ace_id": "SOPH-0100",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/374/syllabus_pdf/cc95dc819e4edffda3a581ecc9c367c4.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "My Healthcare Career Roadmap",
+     "points": 50,
+     "description": "Students will explore various career pathways in healthcare and relate them to their own personal goals, interests, and strengths. They will use what they have learned about healthcare roles and skills and create a personalized career roadmap",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "it-career-exploration": {
+   "course_code": "CS1003",
+   "course_name": "IT Career Exploration",
+   "sophia_slug": "it-career-exploration",
+   "ace_id": "SOPH-0041",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/344/syllabus_pdf/b31bce7db21c4c54b9bf64d680e4f109.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "IT Career Map",
+     "points": 100,
+     "description": "In this Touchstone, students will create a personalized roadmap for their future in information technology. They will research di\ufb00erent IT career paths, re\ufb02ect on their own strengths and interests, and apply what they have learned in the course to build a plan that \ufb01ts their goals. As part of this project, students will create a LinkedIn pro\ufb01le to establish a professional presence online. The completed roadmap will demonstrate their ability to explore IT career options, assess career \ufb01t, apply readiness skills, and plan next steps in their IT journey",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-career-readiness": {
+   "course_code": "CRED1001",
+   "course_name": "Introduction to Career Readiness",
+   "sophia_slug": "introduction-to-career-readiness",
+   "ace_id": "SOPH-0061",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/301/syllabus_pdf/6b6522b8bbb72470c1919ba38d661e47.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1.1",
+     "title": "Building a Resume",
+     "points": 25,
+     "description": "Students will use the tools, templates, and examples to create their own professional resume that highlights their skills and experience for potential employers",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "1.2",
+     "title": "Practicing for an Interview",
+     "points": 25,
+     "description": "Students will record themselves answering three practice interview questions",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "the-essentials-of-managing-conflict": {
+   "course_code": "HUMA1040",
+   "course_name": "The Essentials of Managing Conflict",
+   "sophia_slug": "the-essentials-of-managing-conflict",
+   "ace_id": "SOPH-0026",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "workplace-writing-i": {
+   "course_code": "ENG1010",
+   "course_name": "Workplace Writing I",
+   "sophia_slug": "workplace-writing-i",
+   "ace_id": "SOPH-0050",
+   "touchstones_expected": 5,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/211/syllabus_pdf/6958caf93dc99bbf1b37837552578ea9.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Personal Essay",
+     "points": 40,
+     "description": "Students will describe a time in their academic or professional career when they used employability skills and write a 3-4 page narrative paper (with an introduction, at least three body paragraphs, and a conclusion) that describes this event",
+     "length_notes": [
+      "3-4 page"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "2.1",
+     "title": "Extended De\ufb01nition Essay",
+     "points": 40,
+     "description": "Students will write a 3-5 page informative essay using the techniques and elements of informative writing that they have learned in this unit",
+     "length_notes": [
+      "3-5 page"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "2.2",
+     "title": "Informative Comparison/Contrast Draft",
+     "points": 80,
+     "description": "Students will create an informative report in which they identify an innovation that they would like to implement and compare and contrast possible methods of implementation",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Informative Comparison/Contrast Revision",
+     "points": 120,
+     "description": "Students will revise their Touchstone 2 submission using the revision strategies they learned in Unit 3. Students will review the in- text comments and summary feedback they received on their Touchstone 2 draft to deepen and extend their analysis of their topic",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Persuasive Recommendation Report",
+     "points": 100,
+     "description": "Students will choose one of the methods from Touchstone 3 and write a persuasive composition in which they aim to persuade their audience that this is the best course of action to take in order to implement their innovation.\"",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 5,
+   "touchstone_tasks": 0
+  },
+  "workplace-writing-ii": {
+   "course_code": "ENG1020",
+   "course_name": "Workplace Writing II",
+   "sophia_slug": "workplace-writing-ii",
+   "ace_id": "SOPH-0049",
+   "touchstones_expected": 6,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/209/syllabus_pdf/b2a7d8a8933412575b6a5d5ebb77b77c.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1.1",
+     "title": "Write a Rhetorical Analysis",
+     "points": 50,
+     "description": "Students will write a two-page rhetorical analysis on the e\ufb00ectiveness of an article",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "1.2",
+     "title": "Outline a Persuasive Proposal",
+     "points": 50,
+     "description": "Students will choose an argumentative topic to research that will be used throughout the entire course and create a research question, a working thesis, and a detailed outline. The topic should be current, appropriate for an academic context and should have a focus suitable for a 6-8 page essay",
+     "length_notes": [
+      "6-8 page"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "2.1",
+     "title": "Evaluate a Source",
+     "points": 50,
+     "description": "Students will select one of the sources they found through their preliminary research about their research topic and evaluate the source on two levels: credibility and usefulness",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2.2",
+     "title": "Create an Annotated Bibliography",
+     "points": 50,
+     "description": "Using the research question, working thesis, and outline from Touchstone 1.2, students will create an annotated bibliography that provides a synopsis of their sources and an explanation of how they will use them",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Draft a Persuasive Proposal",
+     "points": 100,
+     "description": "Using the outline and annotated bibliography from Touchstones 1.2 and Touchstone 2.2, students will draft a 6-8 page argumentative research essay on their chosen persuasive topic",
+     "length_notes": [
+      "6-8 page"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Revise a Persuasive Proposal",
+     "points": 150,
+     "description": "Students will review the in-text comments and summary feedback they received on their Touchstone 3 draft to enhance their writing. Students will then submit a revision of their Touchstone 3 draft that re\ufb02ects the evaluator's feedback",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 6,
+   "touchstone_tasks": 0
+  },
+  "ai-literacy": {
+   "course_code": "CS0080",
+   "course_name": "AI Literacy",
+   "sophia_slug": "ai-literacy",
+   "ace_id": "SOPH-0102",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/379/syllabus_pdf/3ad91af3757b12122f575257414064db.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "AI Problem-Solving Journal",
+     "points": 75,
+     "description": "In this Touchstone, students will use generative AI to work through a real problem from their own life, school, work, or community. They will practice prompting, evaluating AI output, deciding how to use it responsibly, and re\ufb02ecting on the process, drawing together AI literacy skills from across the course",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "computer-applications": {
+   "course_code": "CS0050",
+   "course_name": "Computer Applications",
+   "sophia_slug": "computer-applications",
+   "ace_id": "SOPH-0093",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/345/syllabus_pdf/46392b48756d79a5ade9ce112d138ee3.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Format a Document",
+     "points": 50,
+     "description": "Students will demonstrate their ability to format a professional document using word processing tools. This includes applying text, paragraph, and document- level formatting, as well as exporting techniques",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Create a Presentation",
+     "points": 50,
+     "description": "Students will demonstrate their ability to create and format a professional presentation using PowerPoint and Excel tools. This includes organizing data in a spreadsheet, applying slide design and layouts, formatting text and visual elements, incorporating charts, using speaker notes and transitions, and preparing to share their presentation",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "data-literacy": {
+   "course_code": "CS0070",
+   "course_name": "Data Literacy",
+   "sophia_slug": "data-literacy",
+   "ace_id": "SOPH-0099",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/375/syllabus_pdf/44861ee123d62655a0b02fa304d67748.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Data Brief",
+     "points": 40,
+     "description": "Students will analyze a structured dataset and create a short Data Brief for a nontechnical audience. Students will apply foundational data literacy skills, including evaluating a dataset, cleaning and preparing data, calculating descriptive metrics, creating a chart, and communicating \ufb01ndings responsibly, to produce a concise report that explains key insights, limitations, and ethical considerations related to the data",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "digital-literacy": {
+   "course_code": "CS0060",
+   "course_name": "Digital Literacy",
+   "sophia_slug": "digital-literacy",
+   "ace_id": "SOPH-0097",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/365/syllabus_pdf/35ae5a8ae48f6241289fc91a5096ecea.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Digital Literacy Portfolio",
+     "points": 75,
+     "description": "Students will create a portfolio that demonstrates their ability to apply digital literacy skills in practical scenarios. This includes organizing digital content, evaluating online information, creating accessible materials, using AI responsibly, and protecting personal data. The portfolio emphasizes decision making and real world application of course concepts",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-c-programming": {
+   "course_code": "CS1102",
+   "course_name": "Introduction to C++ Programming",
+   "sophia_slug": "introduction-to-c-programming",
+   "ace_id": "SOPH-0105",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/373/syllabus_pdf/32f2b106d4314374e5bf6ad2a1e2798e.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Interactive Utility Program",
+     "points": 100,
+     "description": "Students will develop a console-based payroll program for a small organization using functions, parameters, return values, loops, and conditional logic. Students will apply required pay rules, add an original pay rule, test normal and edge cases, document a program run, and re\ufb02ect on their design decisions",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Object-Oriented Record Management System",
+     "points": 100,
+     "description": "Students will design a C++ tool- lending application using a Tool class, private data, constructors, public member functions, vectors, and a menu-driven interface. Students will apply encapsulation to enforce lending rules, manage tool records, calculate late fees, verify program behavior, and explain design decisions",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Persistent Tool Management Capstone",
+     "points": 100,
+     "description": "Students will integrate classes, vectors, functions, \ufb01le input and output, validation, and menu-driven program design in a persistent tool-lending application. Students will repair or reject invalid legacy records, normalize saved data, preserve changes between program runs, verify persistence, and re\ufb02ect on the organization of the completed system",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-cybersecurity": {
+   "course_code": "CS1020",
+   "course_name": "Introduction to Cybersecurity",
+   "sophia_slug": "introduction-to-cybersecurity",
+   "ace_id": "SOPH-0104",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/394/syllabus_pdf/2f66b462f21599136ea6719fdf26d035.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Threats, Vulnerabilities, and Risk Analysis",
+     "points": 150,
+     "description": "Students will analyze an organizational scenario to identify important assets, threats, vulnerabilities, and impacts. They will assess risks related to con\ufb01dentiality, integrity, and availability and justify which risks should receive priority based on scenario evidence",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Incident Response and Control Recommendations",
+     "points": 150,
+     "description": "Students will analyze a cybersecurity incident by classifying what happened, identifying indicators of compromise, connecting evidence to logs and monitoring sources, and selecting immediate containment actions. They will recommend administrative, technical, and physical controls, explain the tradeo\ufb00s of their decisions, and connect the incident to the Unit 2 risk register",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Security Planning and Best Practices",
+     "points": 150,
+     "description": "Students will create a security plan for a growing organization. They will prioritize risks, assign treatment strategies, de\ufb01ne policy and governance responsibilities, identify legal and contractual obligations, recommend controls, and develop a continuity and recovery plan connected to the organization\u2019s earlier risk register and incident history",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-information-technology": {
+   "course_code": "CS1001",
+   "course_name": "Introduction to Information Technology",
+   "sophia_slug": "introduction-to-information-technology",
+   "ace_id": "SOPH-0023",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/327/syllabus_pdf/e2f99fdbba06a5aebe19e1a43673edc0.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Brightwell Studio IT Analysis",
+     "points": 125,
+     "description": "In this project, students will analyze the technology needs of a small business, Brightwell Studio. They will evaluate the company\u2019s current IT system \u2014including hardware, software, networking, and security\u2014and propose practical solutions to improve e\ufb03ciency, communication, and data protection. This Touchstone allows students to apply core IT concepts to a real-world scenario and demonstrate their understanding of how information systems support business goals",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-java-programming": {
+   "course_code": "CS1101",
+   "course_name": "Introduction to Java Programming",
+   "sophia_slug": "introduction-to-java-programming",
+   "ace_id": "SOPH-0062",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/231/syllabus_pdf/f8789831cad6f8796990dabcd19d5da0.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Final Project",
+     "points": 105,
+     "description": "Students will learn how to e\ufb00ectively plan, design, develop, and test an original program of their choosing. The program choice and complexity will be determined by the student. The goal is to start with an idea for a program and then step through most phases of the development lifecycle to turn the idea into an actual program. This includes planning the algorithm using pseudocode, coding the program using everything learned from Units 1-3, and \ufb01nally, testing and debugging the program to make sure it ful\ufb01lls the intended purpose. Students will \ufb01ll out a journal template which has \ufb01ve sections that correspond to the \ufb01ve steps they will complete for their \ufb01nal project",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-networking": {
+   "course_code": "CS1015",
+   "course_name": "Introduction to Networking",
+   "sophia_slug": "introduction-to-networking",
+   "ace_id": "SOPH-0068",
+   "touchstones_expected": 5,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/352/syllabus_pdf/dcae2dcbac7470ab77c5ff595e5ce6b9.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "GreenLeaf\u2019s Network Documentation Portfolio",
+     "points": 155,
+     "description": "In this project, students will serve as a Junior Network Engineer for GreenLeaf Organic Foods, a growing regional business. They will compile a professional Network Documentation Portfolio that analyzes the company\u2019s existing network infrastructure and evaluates vendor proposals for a planned Seattle expansion. This Touchstone allows students to apply core networking concepts\u2014such as topology design, IP addressing, VLANs, wireless con\ufb01guration, and security implementation\u2014to a real-world scenario while demonstrating their ability to document and communicate technical information e\ufb00ectively",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone_task",
+     "id": "1",
+     "title": "Document and analyze GreenLeaf\u2019s existing network topology, IP addressing, and core network services to demonstrate understanding of network fundamentals",
+     "points": null,
+     "description": "",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone_task",
+     "id": "2",
+     "title": "Evaluate and document Layer 2 infrastructure by analyzing switch con\ufb01gurations, VLAN implementation, and physical network connections",
+     "points": null,
+     "description": "",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone_task",
+     "id": "3",
+     "title": "Assess GreenLeaf\u2019s wireless network and monitoring systems by documenting performance metrics, wireless con\ufb01gurations, and logging practices",
+     "points": null,
+     "description": "",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone_task",
+     "id": "4",
+     "title": "Analyze network security through documentation of \ufb01rewall, VPN, and authentication con\ufb01gurations, identifying strengths and risks",
+     "points": null,
+     "description": "",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 4
+  },
+  "introduction-to-python-programming": {
+   "course_code": "CS1100",
+   "course_name": "Introduction to Python Programming",
+   "sophia_slug": "introduction-to-python-programming",
+   "ace_id": "SOPH-0058",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/224/syllabus_pdf/1a76d071d1551a21edae939390ac2652.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Python Journal Project",
+     "points": 100,
+     "description": "Students will learn how to e\ufb00ectively plan, design, develop, and test an original program of their choosing. This program is their choice and it can be as complex as they wish. This includes planning out the algorithm using pseudocode, coding their program using everything they learned from Units 1-3, and \ufb01nally testing and debugging their program to make sure it ful\ufb01lls their intended purpose. Students will \ufb01ll out a journal template which has \ufb01ve sections that correspond to the \ufb01ve steps they will complete for their \ufb01nal project",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-relational-databases": {
+   "course_code": "CS1011",
+   "course_name": "Introduction to Relational Databases",
+   "sophia_slug": "introduction-to-relational-databases",
+   "ace_id": "SOPH-0047",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "introduction-to-web-development": {
+   "course_code": "CS1005",
+   "course_name": "Introduction to Web Development",
+   "sophia_slug": "introduction-to-web-development",
+   "ace_id": "SOPH-0043",
+   "touchstones_expected": 4,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/366/syllabus_pdf/aaf950db8230f0c3224a3f861a2adafe.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Visual Design and Responsive Layout",
+     "points": 100,
+     "description": "Students design the visual appearance of their client website using CSS. They apply color, typography, layout, and spacing to create a consistent visual identity that supports client goals and improves user experience. Students implement responsive design techniques including \ufb02exible layouts and media queries. The \ufb01nal deliverable is an updated website with an external CSS \ufb01le",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Interactivity and Data",
+     "points": 100,
+     "description": "Students enhance their client website using JavaScript. They create at least one interactive feature, implement form validation, and store user data using localStorage or sessionStorage. Code is organized using functions, arrays, or objects. The \ufb01nal deliverable is an updated interactive website",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Client Website Final Project and Evaluation",
+     "points": 100,
+     "description": "Students integrate structure, design, and interactivity into a complete website and evaluate their work. The \ufb01nal deliverable is a 6\u201310 slide presentation submitted as a PDF including a live preview link, screenshots, explanations, and self evaluation",
+     "length_notes": [
+      "6\u201310 slide"
+     ]
+    },
+    {
+     "kind": "touchstone_task",
+     "id": "2",
+     "title": "Client Website Structure Build",
+     "points": null,
+     "description": "Students will design and build the semantic HTML structure for a multi-page website based on a selected client scenario. Using HTML only, students will create four interconnected web pages that include semantic page organization, navigation, multimedia elements, and a functional form with built in validation. Throughout the task, students will apply web development best practices for structure, accessibility, and content organization while ensuring the website meets the needs of the intended audience and purpose. This task prepares students to create a strong semantic foundation that can later be enhanced with CSS styling in Touchstone 3 and JavaScript functionality in Touchstone 4",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 1
+  },
+  "english-composition-i": {
+   "course_code": "ENG1001",
+   "course_name": "English Composition I",
+   "sophia_slug": "english-composition-i",
+   "ace_id": "SOPH-0015",
+   "touchstones_expected": 5,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Narrative Essay",
+     "points": 50,
+     "description": "Students will write a 500-800 words narrative essay telling a short, interesting personal story",
+     "length_notes": [
+      "500-800 words"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "2.1",
+     "title": "Comparison/Contrast Essay",
+     "points": 50,
+     "description": "Students will write a 3-4 page (approximately 700- 1000 words) comparison/contrast essay in the informative mode",
+     "length_notes": [
+      "3-4 page",
+      "approximately 700- 1000 words"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "2.2",
+     "title": "Informative Essay Draft",
+     "points": 40,
+     "description": "Students will draft a 3-5 page (approximately 800- 1300 words) informative essay. As a part of their completed draft, students will also complete the color coding activity",
+     "length_notes": [
+      "3-5 page",
+      "approximately 800- 1300 words"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Informative Essay Revision",
+     "points": 60,
+     "description": "Students will review the in-text comments and summary feedback they received on their Touchstone 2.2 draft to deepen and extend their analysis of their topic. Students will submit a revision of their Touchstone 2.2 draft that re\ufb02ects the feedback",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Argumentative Essay",
+     "points": 100,
+     "description": "Students will write a 4-6 page (approximately 1000-1500 word) argumentative essay using the classical model supported by evidence and research",
+     "length_notes": [
+      "4-6 page",
+      "approximately 1000-1500 word"
+     ]
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 5,
+   "touchstone_tasks": 0
+  },
+  "english-composition-ii": {
+   "course_code": "ENG1002",
+   "course_name": "English Composition II",
+   "sophia_slug": "english-composition-ii",
+   "ace_id": "SOPH-0030",
+   "touchstones_expected": 7,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/319/syllabus_pdf/6abd3255e0cd9cfeab7b42cfc6314ce6.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1.1",
+     "title": "Find a Credible Source",
+     "points": 35,
+     "description": "Students will use the critical thinking skills they learned in this unit by \ufb01nding a credible source. Students will practice those skills by determining why the source they chose should be considered credible evidence and then re\ufb02ecting on their process. The goal of this touchstone is to help students get comfortable with locating and evaluating research",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "1.2",
+     "title": "Summarize and Respond to Research",
+     "points": 35,
+     "description": "Students will practice their critical reading skills by summarizing and responding to the source they found in Touchstone 1.1. Students will deepen their ability to engage with scholarly or credible information, build their analytical thinking, and prepare for future academic writing (including their \ufb01nal paper for this course)",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2.1",
+     "title": "Write an Outline and Thesis Statement",
+     "points": 50,
+     "description": "Students will apply what they have learned about planning the structure of an argumentative essay by developing a clear thesis and organizing their ideas into a structured outline",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2.2",
+     "title": "Create an Annotated Bibliography",
+     "points": 50,
+     "description": "Students will learn how to select credible academic sources and plan how to use them in support of an argument. By completing this touchstone, students will be better prepared to write a well-supported, ethical, and persuasive essay in Touchstone 3",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.1",
+     "title": "Analyze Academic Research",
+     "points": 50,
+     "description": "In this assignment, students will have a chance to practice the key skills of analysis and synthesis, including the strategic use of evidence",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.2",
+     "title": "Draft Your Essay",
+     "points": 100,
+     "description": "Using your outline and annotated bibliography from Touchstones 2.1 and 2.2, students will draft a 6-8 page argumentative research essay on their chosen topic. Students will use persuasive writing strategies and incorporate credible evidence to support their thesis",
+     "length_notes": [
+      "6-8 page"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Final Revision of Your Essay",
+     "points": 150,
+     "description": "Students will apply revision, editing, and proofreading strategies to improve their draft argumentative essay using feedback",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 7,
+   "touchstone_tasks": 0
+  },
+  "foundations-of-english-composition": {
+   "course_code": "ENG0050",
+   "course_name": "Foundations of English Composition",
+   "sophia_slug": "foundations-of-english-composition",
+   "ace_id": "SOPH-0019",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/275/syllabus_pdf/5981bc42aa50c55c191fbe9cf1a9fd0b.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Write in Di\ufb00erent Modes",
+     "points": 50,
+     "description": "Students will write one paragraph in the informative mode and one paragraph in the descriptive mode",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Write in Di\ufb00erent Modes",
+     "points": 50,
+     "description": "Students will create an outline for their argumentative essay including their thesis statement, three main ideas, and supporting points for each main idea. They will receive feedback on the outline they can apply when writing the essay",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Argumentative Essay",
+     "points": 80,
+     "description": "Students will write an argumentative essay on a topic of their choice. The topic must be debatable and the student must take a clear stand on one side of the issue. The topic must also be on a small enough scale that it is appropriately narrow for a 750-1,500 word (3-5 page) essay. Research from at least two outside sources is required to provide evidence and support for the argument. The students must include a reference page, which lists the speci\ufb01c sources they used and properly cite the sources within their essay",
+     "length_notes": [
+      "750-1,500 word",
+      "3-5 page"
+     ]
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "public-speaking": {
+   "course_code": "COMM1002",
+   "course_name": "Public Speaking",
+   "sophia_slug": "public-speaking",
+   "ace_id": "SOPH-0024",
+   "touchstones_expected": 5,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Introduction Speech",
+     "points": 25,
+     "description": "Students will organize a speech introducing themselves and sharing meaningful details about who they are",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Special Occasion Speech",
+     "points": 50,
+     "description": "Students will select a topic of their choice to present for a special occasion speech and record this presentation. Students should consider their audience, purpose, and thesis",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Informative Speech",
+     "points": 75,
+     "description": "Students will select a topic of their choice to present for an informative speech and record this presentation. Students will \ufb01nd three credible sources that are relevant to their speech. Students will then identify \ufb01ve pieces of evidence that support their thesis",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Persuasive Speech Outline",
+     "points": 100,
+     "description": "Students will select a topic of their choice to present for a persuasive speech and create a speech outline that includes an introduction, body (main ideas), conclusion, and transitions. Students will also need to incorporate visual aids in the outline of this presentation",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Persuasive Speech",
+     "points": 150,
+     "description": "Students will utilize the speech outline created in Touchstone 4 to plan and deliver a persuasive speech, including creating notes that can be used during the presentation. Students will then record this presentation. In their speech, students should incorporate at least one visual aid",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 5,
+   "touchstone_tasks": 0
+  },
+  "visual-communications": {
+   "course_code": "COMM1005",
+   "course_name": "Visual Communications",
+   "sophia_slug": "visual-communications",
+   "ace_id": "SOPH-0009",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/291/syllabus_pdf/2bcf41edecb1bc179a1294f47fc89a78.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Comparative Visual Communication Analysis: Building Brand Identity through Design",
+     "points": 200,
+     "description": "Students will conduct a comparative analysis of visual branding elements for two well-known brands. Acting as a UX/UI researcher, students examine design components like color, typography, and layout, along with messaging strategies used by the selected brands. Through this analysis, they will provide insights into how these brands communicate visually with their audience, with a focus on guiding the branding strategy for a new company",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "workplace-communication": {
+   "course_code": "COMM1010",
+   "course_name": "Workplace Communication",
+   "sophia_slug": "workplace-communication",
+   "ace_id": "SOPH-0034",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/363/syllabus_pdf/d80f04dc1be61a084e04c12e5d7a40fc.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Deliver an Informative Speech",
+     "points": 100,
+     "description": "Students will deliver a 3-5 minute informative speech as a manager to their team on the overall status of a company going into the new year. Based on the given information, the student will need to emphasize speci\ufb01c key notes in their speech to their team",
+     "length_notes": [
+      "3-5 minute"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Writing E\ufb00ective Messages",
+     "points": 100,
+     "description": "Students will compose professional email responses to a provided workplace scenario. Students have the opportunity to use AI to revise these responses, and they will re\ufb02ect on and identify key elements of e\ufb00ective communication seen in their responses and any AI-assisted edits",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Handling Group Dynamics",
+     "points": 100,
+     "description": "Students will review a scripted workplace meeting using small group communication concepts. Students will identify member roles, con\ufb02ict management strategies, and apply parts of the problem-solving process to improve team e\ufb00ectiveness and move the group forward in the group life cycle",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "ancient-greek-philosophers": {
+   "course_code": "PHIL1001",
+   "course_name": "Ancient Greek Philosophers",
+   "sophia_slug": "ancient-greek-philosophers",
+   "ace_id": "SOPH-0027",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1.1",
+     "title": "Philosophical Thinking",
+     "points": 50,
+     "description": "Students will write a 1-2 page (300-600 words) essay in which they will de\ufb01ne philosophy and identify the fundamental questions of philosophy with their respective branches",
+     "length_notes": [
+      "1-2 page",
+      "300-600 words"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "1.2",
+     "title": "Philosophical Re\ufb02ection",
+     "points": 50,
+     "description": "Students will write a 1-2 page (300-600 words) re\ufb02ection essay applying what they've learned in the course and re\ufb02ecting on the meaning and bene\ufb01ts of thinking philosophically in their own life",
+     "length_notes": [
+      "1-2 page",
+      "300-600 words"
+     ]
+    },
+    {
+     "kind": "touchstone_task",
+     "id": "1",
+     "title": "De\ufb01ning Philosophy",
+     "points": null,
+     "description": "Students will engage with the course material to thoughtfully answer re\ufb02ection questions. The e\ufb00ort put into this Touchstone Task will be bene\ufb01cial when writing Touchstone 1.1 and Touchstone 1.2 later in the course",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 1
+  },
+  "approaches-to-studying-religions": {
+   "course_code": "REL1001",
+   "course_name": "Approaches to Studying Religions",
+   "sophia_slug": "approaches-to-studying-religions",
+   "ace_id": "SOPH-0008",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/269/syllabus_pdf/be1b2d2b8473f3820335eef8c118a421.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Re\ufb02ecting on Major Approaches to Studying Religions",
+     "points": 75,
+     "description": "In a 400-600 word short essay, students will explain the di\ufb03culties involved in de\ufb01ning religion. Then students will select one method for studying religion that they believe to be most thought-provoking, and explain its strengths and weaknesses",
+     "length_notes": [
+      "400-600 word"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Comparing and Contrasting the Common Elements of Religions",
+     "points": 75,
+     "description": "In a 400-600 word short essay, students will compare and contrast one \u201ceastern\u201d religion and one \u201cwestern\u201d religion discussed so far in this course. Using speci\ufb01c examples from the lessons in Unit 1 and Unit 2 to support their conclusions, students will analyze some of the ways in which these religions are both similar and di\ufb00erent",
+     "length_notes": [
+      "400-600 word"
+     ]
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Evaluating the Impact of Religion on Individuals, Society, and the World",
+     "points": 75,
+     "description": "In a 400-600 word short essay, students will evaluate some of the ways in which religions both unite and divide, using speci\ufb01c examples from the lessons in Units 1, 2, and 3 to support their conclusions, by responding to this question: How do religions both unite and divide humanity?",
+     "length_notes": [
+      "400-600 word"
+     ]
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "art-history-i": {
+   "course_code": "ARTHIST1001",
+   "course_name": "Art History I",
+   "sophia_slug": "art-history-i",
+   "ace_id": "SOPH-0006",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Art and Architecture: Uniting Culture, Innovation, and Religious Ideals",
+     "points": 200,
+     "description": "Students will explore the crossroads of culture, innovation, and religious expression through art and architecture. Drawing from the course material, students will complete two distinct yet interconnected parts in a 4-5 page (1,000-1,200 words) paper: \uf6dc. Innovations in Art and Architecture: Examine innovations in art or architecture by analyzing how they built upon past innovations to create something entirely new. \uf63a. Art, Architecture, and Religious Expression: Delve into the connection between art and architecture and the values of di\ufb00erent religions. Students will select speci\ufb01c works and discuss how they embody the ideals and values of their respective cultures",
+     "length_notes": [
+      "4-5 page",
+      "1,000-1,200 words"
+     ]
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "art-history-ii": {
+   "course_code": "HUMA1012",
+   "course_name": "Art History II",
+   "sophia_slug": "art-history-ii",
+   "ace_id": "SOPH-0029",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/289/syllabus_pdf/65e53b85a6f63e6e17f38692cdca063d.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Virtual Art Collection",
+     "points": 200,
+     "description": "",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "critical-thinking": {
+   "course_code": "PHIL1005",
+   "course_name": "Critical Thinking",
+   "sophia_slug": "critical-thinking",
+   "ace_id": "SOPH-0065",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/304/syllabus_pdf/2f6d8ec75f264abcf395d416b21a5bb0.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Critique an Argument",
+     "points": 100,
+     "description": "Students read and respond to an argument written in natural language. They will identify strengths and weaknesses in the argument and make a \ufb01nal determination of the argument as a whole",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Contrasting Normative Arguments in Standard Form",
+     "points": 120,
+     "description": "Students will make two contrasting normative arguments about what one ought to do. Both arguments will be about the same topic; thus, at least one of the arguments will contradict their personal opinion. Students will compose the arguments in standard form, as a series of statements that end with their conclusion",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-ethics": {
+   "course_code": "PHIL1002",
+   "course_name": "Introduction to Ethics",
+   "sophia_slug": "introduction-to-ethics",
+   "ace_id": "SOPH-0020",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/314/syllabus_pdf/ee85ce764766dde040e355e1150fed1e.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Applying Ethical Thinking",
+     "points": 100,
+     "description": "Students will practice reading and interpreting classic philosophical texts in order to explain, compare, and apply ethical ideas",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Solving a Moral Dilema",
+     "points": 100,
+     "description": "Students will explore a foundational philosophical thought experiment through di\ufb00erent ethical lenses. By comparing how each theory would assess the same moral dilemma, students will develop their ability to reason through complex ethical issues from multiple perspectives",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Making Ethical Decisions",
+     "points": 100,
+     "description": "Students will apply ethical decision-making frameworks to analyze a realistic dilemma in a professional context involving business, medical, computer, or legal ethics. Students will evaluate possible actions, consider ethical frameworks and theories that are relevant, and determine which decision aligns best with professional and individual moral responsibility",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-philosophy": {
+   "course_code": "PHIL1003",
+   "course_name": "Introduction to Philosophy",
+   "sophia_slug": "introduction-to-philosophy",
+   "ace_id": "SOPH-0108",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/384/syllabus_pdf/b8d64b39c41269aecab6e227c4dfcc67.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Explore a Recurring Philosophical Question",
+     "points": 100,
+     "description": "Students identify a recurring philosophical question or problem from Units 1 and 2 and describe philosophers who have grappled with that question or problem",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Defend a Philosophical Position",
+     "points": 100,
+     "description": "Students construct and defend a philosophical argument using concepts and theories from Unit 3. They develop an arguable thesis and support their position with reasons and evidence",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Approach a Real-World Problem",
+     "points": 100,
+     "description": "Students apply the ideas from Unit 4 to a real- world decision that people and institutions face. They look at the way uncertainty about how other minds work impacts moral standing and consider how responsibility works when people act under constraint",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "french-i": {
+   "course_code": "FREN1001",
+   "course_name": "French I",
+   "sophia_slug": "french-i",
+   "ace_id": "SOPH-0077",
+   "touchstones_expected": 5,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/372/syllabus_pdf/ed79820e6bd78ddb9dfa00d74a123956.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1.1",
+     "title": "Composition: Bonjour, je m\u2019appelle... / Hello, My Name Is...",
+     "points": 50,
+     "description": "Students will write a short composition in French in which they will use the vocabulary and skills they learned in Unit 1 to make an introduction and share some basic information about themselves and about a friend",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "1.2",
+     "title": "Oral: Bonjour, je m\u2019appelle... / Hello, My Name Is...",
+     "points": 50,
+     "description": "Students will create a video submission of themselves speaking in French, using the feedback that they received for the written Touchstone 1.1. The topic is the same, but it will be delivered orally for this assignment",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Composition: Ma famille / My Family",
+     "points": 100,
+     "description": "Students will write a composition in French where they will describe their home and the members of their family using grammatical structures and vocabulary studied in both Unit 2 and Unit 1",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.1",
+     "title": "Oral: Mes passe-temps et mes pr\u00e9f\u00e9rences / My Pastimes and Preferences",
+     "points": 100,
+     "description": "Students will create a video submission of themselves speaking in French. This time, students will use the vocabulary and skills they learned in Unit 3 to talk about the hobbies and activities they like to do, their favorite season, and any future plans they have",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.2",
+     "title": "Composition: Mes passe-temps et mes pr\u00e9f\u00e9rences / My Pastimes and Preferences",
+     "points": 100,
+     "description": "Students will write a composition in French, using the feedback that they received for the oral Touchstone 3.1. The topic is the same, but it will be delivered in writing for this assignment",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 5,
+   "touchstone_tasks": 0
+  },
+  "spanish-i": {
+   "course_code": "SPAN1001",
+   "course_name": "Spanish I",
+   "sophia_slug": "spanish-i",
+   "ace_id": "SOPH-0057",
+   "touchstones_expected": 5,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/298/syllabus_pdf/4861e29cf1fb73b5e242b2b35bb965e1.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1.1",
+     "title": "Composition: Hola, mi nombre es... / Hello, My Name Is...",
+     "points": 50,
+     "description": "Students will write a short composition in Spanish in which they will use the vocabulary and skills they learned in Unit 1 to make an introduction and share some basic information about themselves and about a friend",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "1.2",
+     "title": "Oral: Hola, mi nombre es... / Hello, My Name Is...",
+     "points": 50,
+     "description": "Students will create an audio/video submission of themselves speaking in Spanish, using the feedback that they received for the written Touchstone 1.1. The topic is the same, but will be delivered orally for this assignment",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Composition: Mi familia / My Family",
+     "points": 100,
+     "description": "Students will write a composition in Spanish where they will describe their home and the members of their family using grammatical structures and vocabulary studied in both Unit 2 and Unit 1",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.1",
+     "title": "Oral: Mis pasatiempos / My Pastimes",
+     "points": 100,
+     "description": "Students will create an audio/video submission of themselves speaking in Spanish. This time, students will use the vocabulary and skills they learned in Unit 3 to talk about the hobbies and activities they like to do, their favorite holidays, and any current actions they are performing and future plans they have",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.2",
+     "title": "Composition: Mis pasatiempos / My Pastimes",
+     "points": 100,
+     "description": "Students will write a composition in Spanish, using the feedback that they received for the oral Touchstone 3.1. The topic is the same, but will be delivered in writing for this assignment",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 5,
+   "touchstone_tasks": 0
+  },
+  "spanish-ii": {
+   "course_code": "SPAN1002",
+   "course_name": "Spanish II",
+   "sophia_slug": "spanish-ii",
+   "ace_id": "SOPH-0064",
+   "touchstones_expected": 5,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/315/syllabus_pdf/f4db759f9b76b5e0382f8ad0587b810d.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1.1",
+     "title": "Composition: My Community / Mi comunidad",
+     "points": 50,
+     "description": "Students will write a short composition in Spanish discussing their daily lives in their communities. After receiving feedback on this written submission, students will create a video submission in which they incorporate the feedback in a spoken version",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "1.2",
+     "title": "Oral: My Community / Mi comunidad",
+     "points": 50,
+     "description": "Students will create a video submission of themselves speaking in Spanish to share about their daily lives in their communities. Students will incorporate the feedback from their written Touchstone 1.1 as they create their audio/video on this same topic",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "La exploraci\u00f3n cultural / Cultural Exploration",
+     "points": 100,
+     "description": "Students will choose any cultural aspect pertaining to a Spanish-speaking country and create an audiovisual presentation in Spanish to inform about that cultural point",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.1",
+     "title": "Comprensi\u00f3n de lectura / Reading Comprehension",
+     "points": 100,
+     "description": "Students will answer reading comprehension questions in Spanish pertaining to a short story they will read in the course. Students will also write a brief summary of the story in Spanish to demonstrate their understanding",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.2",
+     "title": "El resumen del art\u00edculo / Article Summary",
+     "points": 100,
+     "description": "Students will read and summarize a news article of their choice in Spanish. Students will also create questions about the news article that would be logical for the type of event being covered",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 5,
+   "touchstone_tasks": 0
+  },
+  "calculus-i": {
+   "course_code": "MATH1040",
+   "course_name": "Calculus I",
+   "sophia_slug": "calculus-i",
+   "ace_id": "SOPH-0060",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "college-algebra": {
+   "course_code": "MATH1001",
+   "course_name": "College Algebra",
+   "sophia_slug": "college-algebra",
+   "ace_id": "SOPH-0001",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "foundations-of-statistics": {
+   "course_code": "STAT0050",
+   "course_name": "Foundations of Statistics",
+   "sophia_slug": "foundations-of-statistics",
+   "ace_id": "SOPH-0017",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "introduction-to-college-mathematics": {
+   "course_code": "MATH1020",
+   "course_name": "Introduction to College Mathematics",
+   "sophia_slug": "introduction-to-college-mathematics",
+   "ace_id": "SOPH-0055",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "introduction-to-statistics": {
+   "course_code": "STAT1001",
+   "course_name": "Introduction to Statistics",
+   "sophia_slug": "introduction-to-statistics",
+   "ace_id": "SOPH-0005",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "precalculus": {
+   "course_code": "MATH1035",
+   "course_name": "Precalculus",
+   "sophia_slug": "precalculus",
+   "ace_id": "SOPH-0069",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "anatomy-and-physiology-i": {
+   "course_code": "SCIE1050",
+   "course_name": "Anatomy and Physiology I",
+   "sophia_slug": "anatomy-and-physiology-i",
+   "ace_id": "SOPH-0073",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "anatomy-and-physiology-ii": {
+   "course_code": "SCIE1055",
+   "course_name": "Anatomy and Physiology II",
+   "sophia_slug": "anatomy-and-physiology-ii",
+   "ace_id": "SOPH-0081",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "health-fitness-and-wellness": {
+   "course_code": "HLTH1011",
+   "course_name": "Health, Fitness, and Wellness",
+   "sophia_slug": "health-fitness-and-wellness",
+   "ace_id": "SOPH-0080",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/256/syllabus_pdf/6773a1d89b78c003184c7a1d6da17705.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "SMART Physical Wellness Goal and Fitness Plan",
+     "points": 180,
+     "description": "Students will create a SMART goal for themselves in the domain of physical wellness based on improving a health-related or skill-related component of \ufb01tness. They will also apply the FITT principle to the three main types of physical activity to create a 7-day personalized \ufb01tness plan and detail how to maintain and assess their progress",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "human-biology": {
+   "course_code": "SCIE1020",
+   "course_name": "Human Biology",
+   "sophia_slug": "human-biology",
+   "ace_id": "SOPH-0002",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "introduction-to-chemistry": {
+   "course_code": "CHEM1001",
+   "course_name": "Introduction to Chemistry",
+   "sophia_slug": "introduction-to-chemistry",
+   "ace_id": "SOPH-0056",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "introduction-to-nutrition": {
+   "course_code": "HLTH1010",
+   "course_name": "Introduction to Nutrition",
+   "sophia_slug": "introduction-to-nutrition",
+   "ace_id": "SOPH-0063",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "introduction-to-physics": {
+   "course_code": "SCIE1060",
+   "course_name": "Introduction to Physics",
+   "sophia_slug": "introduction-to-physics",
+   "ace_id": "SOPH-0095",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "introduction-to-sustainability": {
+   "course_code": "SCIE1090",
+   "course_name": "Introduction to Sustainability",
+   "sophia_slug": "introduction-to-sustainability",
+   "ace_id": "SOPH-0103",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/387/syllabus_pdf/f34cf2eb9372b60a8d5124c55021b855.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Sustainability Analysis and Action Plan",
+     "points": 200,
+     "description": "Students will choose a sustainability issue, analyze its environmental and social impacts using course concepts and credible evidence, compare realistic solutions, and build an action plan with measures that show whether it is working",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "medical-terminology": {
+   "course_code": "HLTH1005",
+   "course_name": "Medical Terminology",
+   "sophia_slug": "medical-terminology",
+   "ace_id": "SOPH-0094",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/326/syllabus_pdf/babd3c8c498bc7c99e06c0cd02d2c5cc.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "6",
+     "title": "Medical Case Report & Terminology Analysis",
+     "points": 550,
+     "description": "Students will demonstrate their ability to apply medical language in a real-world clinical context. By analyzing a patient case study, they\u2019ll practice translating everyday language into precise medical terminology, applying terms across multiple body systems, and documenting clinical information clearly and professionally",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone_task",
+     "id": "2",
+     "title": "Medical Terminology Inventory List",
+     "points": null,
+     "description": "Students will create a personalized Medical Terminology Inventory List by identifying, de\ufb01ning, and organizing key terms from your course. This organized list will serve as a valuable reference for completing the \ufb01nal Touchstone assignment",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 1
+  },
+  "microbiology": {
+   "course_code": "SCIE1045",
+   "course_name": "Microbiology",
+   "sophia_slug": "microbiology",
+   "ace_id": "SOPH-0074",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "public-and-community-health": {
+   "course_code": "HLTH1030",
+   "course_name": "Public and Community Health",
+   "sophia_slug": "public-and-community-health",
+   "ace_id": "SOPH-0087",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/276/syllabus_pdf/9715c4d6336a59a7f1bec1cf0aa748cc.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Population Health Assessment",
+     "points": 100,
+     "description": "Students will analyze health disparities, vulnerabilities, and social determinants of health within a diverse population, and develop practical recommendations for public health interventions, focusing on prevention strategies and culturally responsive care",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Population-Based Public Health Intervention",
+     "points": 250,
+     "description": "Students will develop a community-based public health intervention for a \ufb01ctional county. Students select a population and create a strategic plan using the Community Preventive Services Task Force (CPSTF) recommendations and the PRECEDE-PROCEED model",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "environmental-science": {
+   "course_code": "SCIE1005",
+   "course_name": "Environmental Science",
+   "sophia_slug": "environmental-science",
+   "ace_id": "SOPH-0016",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/341/syllabus_pdf/28fa2c4567b78f16fc7a02da90ee3404.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Communicating Environmental Change and Sustainable Solutions",
+     "points": 200,
+     "description": "In this Touchstone, you will analyze the local trends in a chosen environmental parameter (greenhouse gas emissions, water pollution, or air pollution) over the last 15 years and use the lens of knowledge you gained from this course to build a slide deck for a presentation",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "criminology": {
+   "course_code": "SOSC1050",
+   "course_name": "Criminology",
+   "sophia_slug": "criminology",
+   "ace_id": "SOPH-0084",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/277/syllabus_pdf/8016b467097b252e20da71ee11f5cd13.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Case Analysis: Nature vs. Nurture",
+     "points": 75,
+     "description": "Students will be given a scenario and describe how the overall biological and psychological views on criminology would explain children's involvement in their parents\u2019 criminal activity. Students will then use at least one theory in the biological or psychological theory group to support their answer to the question of whether the children\u2019s involvement in crime is a result of inherited genes or their environment and identify one counterargument to their nature or nurture position",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Criminological Insights: Analyzing Crime and Theory",
+     "points": 125,
+     "description": "Students will choose a crime discussed in the course and then provide the following: an introduction that describes their chosen crime and its impact on society, an analysis of a criminological theory and its relationship to the crime, and a conclusion with a prediction about the future",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-criminal-justice": {
+   "course_code": "CRIM1001",
+   "course_name": "Introduction to Criminal Justice",
+   "sophia_slug": "introduction-to-criminal-justice",
+   "ace_id": "SOPH-0090",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/299/syllabus_pdf/cf2eeb1ff44fcc94d626b19209c7bb14.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Procedural Justice",
+     "points": 75,
+     "description": "Students will answer questions about the four pillars of justice. Students will describe the theoretical framework of procedural justice and evaluate its practical application in policing, courts, and corrections",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Analyzing Components of the Criminal Justice System",
+     "points": 125,
+     "description": "Students will select a speci\ufb01c concept (from topics such as law enforcement, courts, corrections, juvenile justice, or victimology) and provide an overview of its role in the system. Students will re\ufb02ect on the current challenges and future directions of this concept in criminal justice",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-education": {
+   "course_code": "EDUC1005",
+   "course_name": "Introduction to Education",
+   "sophia_slug": "introduction-to-education",
+   "ace_id": "SOPH-0098",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/356/syllabus_pdf/96f3cb11deaa2a4d133437f6526751d4.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Writing Your Educational Philosophy",
+     "points": 100,
+     "description": "Students will synthesize and draw from various educational theories and frameworks to write a 2\u20133-page essay on their personal philosophy of education",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Inside the Classroom: Teaching Observation",
+     "points": 100,
+     "description": "Students will watch a classroom video and identify key instructional components such as gradual release, SEL, di\ufb00erentiation, classroom management, and purposeful technology use. They will then analyze and explain how these elements support e\ufb00ective teaching and student learning in a 5th\u2011grade ELA lesson on identifying themes",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-psychology": {
+   "course_code": "PSYC1010",
+   "course_name": "Introduction to Psychology",
+   "sophia_slug": "introduction-to-psychology",
+   "ace_id": "SOPH-0048",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/272/syllabus_pdf/0d546fa22a229e55a0a8919f5db3891e.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "3.1",
+     "title": "Personality Development",
+     "points": 40,
+     "description": "Using what they learned about the adolescent brain and social development, students will answer four questions in 5-7 sentences each that are related to a coworker's family situation",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3.2",
+     "title": "Workplace Styles",
+     "points": 40,
+     "description": "Using what they have learned about personality traits and emotions, students will answer four questions in 5-7 sentences each that are related to a di\ufb03cult workplace situation",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Mindset",
+     "points": 40,
+     "description": "Using what they have learned about the plasticity of the nervous system and motivation and mindset, students will answer four questions in 5-7 sentences each that are related to workplace strategies",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-sociology": {
+   "course_code": "SOCI1010",
+   "course_name": "Introduction to Sociology",
+   "sophia_slug": "introduction-to-sociology",
+   "ace_id": "SOPH-0051",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/274/syllabus_pdf/5fd5341e247af8aaf8d241ba988749bf.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Developing a Research Plan",
+     "points": 50,
+     "description": "Students will formulate a question about diversity in a community group that they have access to. Then they will use the steps of the scienti\ufb01c method to prepare a research plan, including a bibliography for a literature review",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Presenting a Research Plan",
+     "points": 100,
+     "description": "Based o\ufb00 the Touchstone 1, the students will now conduct their literature review, formulate their hypothesis and research plan, and develop a set of notecards that summarize their work",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "lifespan-development": {
+   "course_code": "HLTH1020",
+   "course_name": "Lifespan Development",
+   "sophia_slug": "lifespan-development",
+   "ace_id": "SOPH-0078",
+   "touchstones_expected": 1,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/361/syllabus_pdf/a101cc63be34ba1b055aa459c8687715.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Technology & Development",
+     "points": 200,
+     "description": "Students will analyze how a speci\ufb01c technology in\ufb02uences development during one stage of the lifespan by applying a developmental theory and supporting their position with research. Students will select a developmental period and technology, take a clear position on its impact, and construct an evidence-based paper using course concepts and scholarly sources",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 1,
+   "touchstone_tasks": 0
+  },
+  "macroeconomics": {
+   "course_code": "ECON1001",
+   "course_name": "Macroeconomics",
+   "sophia_slug": "macroeconomics",
+   "ace_id": "SOPH-0012",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "microeconomics": {
+   "course_code": "ECON1002",
+   "course_name": "Microeconomics",
+   "sophia_slug": "microeconomics",
+   "ace_id": "SOPH-0011",
+   "touchstones_expected": 0,
+   "syllabus_url": "",
+   "items": [],
+   "status": "no_touchstones"
+  },
+  "social-psychology": {
+   "course_code": "PSYC2025",
+   "course_name": "Social Psychology",
+   "sophia_slug": "social-psychology",
+   "ace_id": "SOPH-0101",
+   "touchstones_expected": 3,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/368/syllabus_pdf/5b43be4e92cd15d75d80d8b31c61ddd5.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Vetting Social Psychology Claims",
+     "points": 100,
+     "description": "Students will evaluate two public-facing claims about human behavior by comparing each claim with a paired research report. They will assess research design, evidence strength, uncertainty, generalizability, transparency, and replication signals, then revise each claim so it accurately re\ufb02ects what the evidence can and cannot support",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Ethical Responsibility in Applied Social Psychology",
+     "points": 100,
+     "description": "Students will analyze a realistic social psychology research scenario by identifying ethical issues, a\ufb00ected stakeholders, safeguards, and trade-o\ufb00s. They will apply ethical principles to propose realistic revisions that strengthen autonomy, fairness, transparency, and harm reduction",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Designing a Social Psychology Intervention",
+     "points": 200,
+     "description": "Students will act as applied social psychology consultants by designing a realistic intervention for a real-world social problem. They will connect research \ufb01ndings, psychological mechanisms, ethical safeguards, and evaluation planning to justify an evidence-informed and responsible intervention",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 3,
+   "touchstone_tasks": 0
+  },
+  "us-government": {
+   "course_code": "HIST1020",
+   "course_name": "U.S. Government",
+   "sophia_slug": "us-government",
+   "ace_id": "SOPH-0071",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/367/syllabus_pdf/7d8d9e30d1c728461a1fabd0869ffe58.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "1",
+     "title": "Government in My Community",
+     "points": 100,
+     "description": "Students will write about an issue that is important to them, to their community, or to Americans in general. To do this, they will investigate the ways the government has or has not addressed their selected issue. As part of their research, students will choose at least \ufb01ve articles from newspapers, magazines, or other online sources that highlight the government's response to the issue. Students will then identify and analyze the government's response and provide a personal re\ufb02ection on the impact. In doing so, students will deepen engagement with course content, by applying what they've learned in Units 1 and 2 about the U.S. federal system and the division of powers among and between the di\ufb00erent layers of government",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Create an Interest Group",
+     "points": 100,
+     "description": "Students will create a hypothetical interest group around a cause or issue that is of interest to them. Students will establish goals and strategize to meet those goals. By doing so, students will apply what they\u2019ve learned about how the U.S. political system functions and about interest group formation, strategies, and incentives. Recall that interest groups are formal associations of individuals or organizations that act to advance a shared interest and often attempt to in\ufb02uence government decision-making and public policy",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "us-history-i": {
+   "course_code": "HIST1001",
+   "course_name": "U.S. History I",
+   "sophia_slug": "us-history-i",
+   "ace_id": "SOPH-0022",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/353/syllabus_pdf/a5363eefee75728424920a2d26c1acdf.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Analyzing Primary Sources in Early American History",
+     "points": 100,
+     "description": "Students will act as historians by analyzing a primary source from early American history. Students will practice identifying the creator, audience, purpose, and context of a primary source and evaluating what this source reveals about life in early America",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Analyzing Primary Sources in the New Nation",
+     "points": 100,
+     "description": "Students will extend their historical analysis skills by examining a primary source from a later period of U.S. history. Students will again identify the creator, audience, purpose, and historical context of the primary source and evaluate how the source helps historians interpret a rapidly developing United States",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "us-history-ii": {
+   "course_code": "HIST1002",
+   "course_name": "U.S. History II",
+   "sophia_slug": "us-history-ii",
+   "ace_id": "SOPH-0025",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/357/syllabus_pdf/0017b148f4126c90294ecd22a87a56ce.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Thinking Like a Historian",
+     "points": 100,
+     "description": "Students will apply skills of historical thinking by tracing how one topic in U.S. history changed across a de\ufb01ned period of time. Students will explain what changed, what stayed the same, and how broader historical forces shaped that evolution",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Historical Thinking with Primary Sources",
+     "points": 100,
+     "description": "Students will apply the Five Cs of historical thinking (change over time, context, causality, contingency, and complexity) to a primary source from recent U.S. history. Students will explain what this source reveals about its time, using it as a window into a larger historical narrative",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "anatomy-and-physiology-i-lab": {
+   "course_code": "SCIE1051",
+   "course_name": "Anatomy and Physiology I Lab",
+   "sophia_slug": "anatomy-and-physiology-i-lab",
+   "ace_id": "SOPH-0072",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/354/syllabus_pdf/ac16aa0a3cbef338100f41547932cbe2.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Lab Report - Homeostatic Control: How does the human body keep itself in balance?",
+     "points": 250,
+     "description": "Complete a Lab Report based on the Homeostatic Control: How does the human body keep itself in balance? lab simulation in Unit 2, describing the hypothesis, steps, and conclusions you drew from the lab experience",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Lab Report - Smooth Muscle: Learn how your gut contracts!",
+     "points": 250,
+     "description": "Complete a Lab Report based on the Smooth Muscle: Learn how your gut contracts! lab simulation in Unit 2, describing the hypothesis, steps, and conclusions you drew from the lab experience",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "anatomy-and-physiology-ii-lab": {
+   "course_code": "SCIE1056",
+   "course_name": "Anatomy and Physiology II Lab",
+   "sophia_slug": "anatomy-and-physiology-ii-lab",
+   "ace_id": "SOPH-0082",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/258/syllabus_pdf/52a70dd0bcbd4e990e195ae4adb74c25.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Cardiovascular Function During Exercise: Learn how your body reacts to exercise",
+     "points": 350,
+     "description": "Students will complete a Lab Report based on the Cardiovascular Function lab. In the lab, students formulate and test a hypothesis about how exercise a\ufb00ects various cardiac parameters. They will describe the steps of the investigation, key conclusions, and implications drawn from their lab experience",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Renal Physiology: Find the mode of action of a diuretic drug",
+     "points": 350,
+     "description": "Students will complete a Lab Report based on the Renal Physiology lab. In the lab, students formulate and test a hypothesis about the mechanism of a new diuretic drug candidate. They will describe the steps of the investigation, key conclusions, and implications drawn from their lab experience",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "human-biology-lab": {
+   "course_code": "SCIE1021",
+   "course_name": "Human Biology Lab",
+   "sophia_slug": "human-biology-lab",
+   "ace_id": "SOPH-0067",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/316/syllabus_pdf/435ead2731492002a6fa4bd709be79ad.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Lab Report - Sensory transduction: Learn why you feel pain when you get hit by a rock",
+     "points": 350,
+     "description": "Complete a Lab Report based on the Sensory transduction: Learn why you feel pain when you get hit by a rock lab simulation in Unit 4, describing the hypothesis, steps, and conclusions you drew from the lab experience",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Lab Report - Hematology: Introduction to Blood",
+     "points": 350,
+     "description": "Complete a Lab Report based on the Hematology: Introduction to Blood lab simulation in Unit 5, describing the hypothesis, steps, and conclusions you drew from the lab experience",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "introduction-to-chemistry-lab": {
+   "course_code": "SCIE1031",
+   "course_name": "Introduction to Chemistry Lab",
+   "sophia_slug": "introduction-to-chemistry-lab",
+   "ace_id": "SOPH-0070",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/317/syllabus_pdf/f5d434c9da3c6e6c1d5de145a752d720.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "2",
+     "title": "Ionic and Covalent Bonds",
+     "points": 350,
+     "description": "Complete a Lab Report based on the Ionic and Covalent Bonds lab simulation in Unit 2, describing the hypothesis, steps, and conclusions you drew from the lab experience",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "5",
+     "title": "Titration: Neutralize an acid lake contamination",
+     "points": 350,
+     "description": "Complete a Lab Report based on the Titration: Neutralize an Acid Lake Contamination lab simulation in Unit 5, describing the hypothesis, steps, and conclusions you drew from the lab experience",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  },
+  "microbiology-lab": {
+   "course_code": "SCIE1046",
+   "course_name": "Microbiology Lab",
+   "sophia_slug": "microbiology-lab",
+   "ace_id": "SOPH-0075",
+   "touchstones_expected": 2,
+   "syllabus_url": "https://cdn2.sophia.org/spcc_courses/252/syllabus_pdf/870e9323bbee6b16fbe6b886baaaf1b9.pdf",
+   "items": [
+    {
+     "kind": "touchstone",
+     "id": "3",
+     "title": "Lab Report - Bacterial Isolation",
+     "points": 250,
+     "description": "Complete a Lab Report based on the Bacterial Isolation simulation in Unit 3, describing the hypothesis, steps, and conclusions you drew from the lab experience",
+     "length_notes": []
+    },
+    {
+     "kind": "touchstone",
+     "id": "4",
+     "title": "Lab Report - Identi\ufb01cation of Unknown Bacteria: Help save baby Kuppelfangs from an epidemic!",
+     "points": 250,
+     "description": "Complete a Lab Report based on the Identi\ufb01cation of Unknown Bacteria: Help save baby Kuppelfangs from an epidemic! simulation in Unit 4, describing the hypothesis, steps, and conclusions you drew from the lab experience",
+     "length_notes": []
+    }
+   ],
+   "status": "ok",
+   "graded_touchstones": 2,
+   "touchstone_tasks": 0
+  }
+ }
+}

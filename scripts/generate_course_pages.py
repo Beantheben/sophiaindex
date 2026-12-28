@@ -24,6 +24,9 @@ import re
 import shutil
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_pages
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://sophiaindex.org"
 COURSES_DIR = "courses"
@@ -57,6 +60,8 @@ STATIC_URLS = [
     f"{SITE}/",
     f"{SITE}/privacy.html",
     f"{SITE}/terms.html",
+    f"{SITE}/schools/",
+    f"{SITE}/no-touchstones/",
 ]
 
 
@@ -137,6 +142,7 @@ def schools_for(row, partners):
             "name": school.get("name") or "",
             "state": school.get("state") or "",
             "url": school.get("url") or "",
+            "slug": school.get("slug") or "",
             "equiv": (item or {}).get("equiv") or "",
         }
         (accepts if kind == "accepts" else declined).append(entry)
@@ -259,7 +265,76 @@ def stat(label, value, extra_class=""):
     )
 
 
-def render_page(row, kind, partners):
+def load_json(path):
+    if not path or not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def ace_block(row, ace_doc, verified):
+    ace = ((ace_doc or {}).get("courses") or {}).get((row.get("ace_id") or "").strip())
+    if not ace or not ace.get("start") or not ace.get("end"):
+        return ""
+    end = ace["end"]
+    soon = ""
+    try:
+        end_date = datetime.date.fromisoformat(end)
+        today = datetime.date.fromisoformat(verified) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", verified or "") else datetime.date.today()
+        if 0 <= (end_date - today).days <= 365:
+            soon = ' <span class="flag">ACE end date is within 12 months</span>'
+    except ValueError:
+        soon = ""
+    return (
+        f'<p class="note">ACE credit recommendation validity: '
+        f'<b>{esc(ace["start"])} to {esc(ace["end"])}</b>, from the ACE National Guide.{soon}</p>'
+    )
+
+
+def touchstone_block(row, ts_doc):
+    slug = row.get("sophia_slug") or ""
+    entry = ((ts_doc or {}).get("courses") or {}).get(slug)
+    if not entry:
+        return ""
+    items = entry.get("items") or []
+    if entry.get("status") == "no_touchstones" or not items:
+        return ""
+    lis = []
+    for item in items:
+        length = ""
+        notes = item.get("length_notes") or []
+        if notes:
+            length = f'<br><span class="equiv">Syllabus length: {esc("; ".join(notes))}</span>'
+        desc = f'<br><span class="equiv">{esc(item.get("description") or "")}</span>' if item.get("description") else ""
+        points = f' · {esc(item.get("points"))} points' if item.get("points") is not None else ""
+        kind_label = "Touchstone Task" if item.get("kind") == "touchstone_task" else "Touchstone"
+        lis.append(
+            f'<li><b>{kind_label} {esc(item.get("id") or "")}: {esc(item.get("title") or "")}</b>{points}{length}{desc}</li>'
+        )
+    return (
+        '<section class="schools" id="touchstones"><h2>Touchstone details from the syllabus</h2>'
+        '<p class="disclaimer">These titles, points, and descriptions are copied from Sophia’s public syllabus PDF for this course. '
+        'Word counts, page counts, or recording lengths appear only when that syllabus states them.</p>'
+        f'<ul class="schools">{"".join(lis)}</ul></section>'
+    )
+
+
+def pair_block(row, pairs):
+    pair = (pairs or {}).get(row.get("sophia_slug") or "")
+    if not pair:
+        return ""
+    if (row.get("course_name") or "").endswith(" Lab"):
+        label = "Lecture course"
+    else:
+        label = "Lab course"
+    return (
+        f'<p class="note">{label}: <a href="/courses/{esc(pair["sophia_slug"])}/">{esc(pair["course_name"])}</a>. '
+        "Labs are separate 1-credit enrollments. Some schools award a combined credit only when both are completed; "
+        "that depends on the school’s published equivalency text.</p>"
+    )
+
+
+def render_page(row, kind, partners, ace_doc=None, ts_doc=None, pairs=None, verified=""):
     slug = row["sophia_slug"]
     url = f"{SITE}/courses/{slug}/"
     accepts, declined = schools_for(row, partners)
@@ -324,11 +399,17 @@ def render_page(row, kind, partners):
         where = f" <span class=\"state\">· {esc(s['state'])}</span>" if s["state"] else ""
         equiv = f'<span class="equiv">Transfers as {esc(s["equiv"])}</span>' if s["equiv"] else '<span class="equiv">Accepted — equivalency not printed on the page</span>'
         link = ""
+        if s.get("slug"):
+            link += f' <a class="ext" href="/schools/{esc(s["slug"])}/">School page</a>'
         if s["url"]:
-            link = f' <a class="ext" href="{esc(s["url"])}" rel="noopener nofollow">School page</a>'
+            link += f' <a class="ext" href="{esc(s["url"])}" rel="noopener nofollow">Sophia transfer page</a>'
+        pair = (pairs or {}).get(row.get("sophia_slug") or "")
+        flag = ""
+        if site_pages.pair_required(s.get("equiv") or "", row.get("course_name") or "", (pair or {}).get("course_name") or ""):
+            flag = '<br><span class="flag">Equivalency text indicates lecture and lab together</span>'
         school_items.append(
             f'<li data-name="{esc(s["name"].lower())}"><span class="sn">{esc(s["name"])}</span>{where}'
-            f'{link}<br>{equiv}</li>'
+            f'{link}<br>{equiv}{flag}</li>'
         )
     school_html = "\n".join(school_items) or '<li class="empty">No partner transfer page currently lists this course as accepted.</li>'
 
@@ -431,6 +512,7 @@ ul.schools li.empty{{color:var(--muted);border-top:none}}
 ul.schools .sn{{font-weight:600}}
 ul.schools .state,.equiv{{color:var(--muted);font-size:13px}}
 ul.schools .ext{{font:600 12px var(--sans);margin-left:8px}}
+.flag{{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font:600 11.5px var(--sans)}}
 #school-miss{{display:none;margin:8px 0 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;color:#c9cbc9;font-size:13.5px}}
 #school-miss.show{{display:block}}
 footer.site{{padding:10px 0 36px;color:var(--muted);font-size:12.5px;text-align:center}}
@@ -444,7 +526,9 @@ footer.site a{{margin:0 6px}}
       <a class="wordmark" href="/">sophia<span class="dot">·</span>index</a>
       <nav aria-label="Site">
         <a href="/">All courses</a>
-        <a href="/?view=school">Does my school accept this?</a>
+        <a href="/schools/">Schools</a>
+        <a href="/no-touchstones/">No touchstones</a>
+        <a href="/?view=school">By school</a>
       </nav>
     </div>
   </div>
@@ -458,7 +542,10 @@ footer.site a{{margin:0 6px}}
     {''.join(stats)}
   </div>
   {structure}
-  <p class="links"><a href="{esc(sophia)}" rel="noopener nofollow">View on Sophia</a><a href="/">Back to the index</a><a href="#schools">Schools that accept it</a></p>
+  {ace_block(row, ace_doc, verified or row.get("last_verified") or "")}
+  {pair_block(row, pairs)}
+  {touchstone_block(row, ts_doc)}
+  <p class="links"><a href="{esc(sophia)}" rel="noopener nofollow">View on Sophia</a><a href="/">Back to the index</a><a href="#schools">Schools that accept it</a><a href="/schools/">Compare schools</a></p>
   <section class="schools" id="schools">
     <h2>Schools whose transfer page accepts this</h2>
     {disclaimer}
@@ -513,7 +600,7 @@ q.addEventListener("input", function(){{
 """
 
 
-def sitemap(rows):
+def sitemap(rows, school_slugs=None, collected=""):
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -529,6 +616,12 @@ def sitemap(rows):
         verified = row.get("last_verified") or ""
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", verified):
             lines.append(f"    <lastmod>{verified}</lastmod>")
+        lines.append("  </url>")
+    for slug in school_slugs or []:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{SITE}/schools/{slug}/</loc>")
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", collected or ""):
+            lines.append(f"    <lastmod>{collected}</lastmod>")
         lines.append("  </url>")
     lines.append("</urlset>")
     lines.append("")
@@ -558,6 +651,15 @@ def generate(root, dry_run=False):
     os.chdir(root)
     rows = load_rows(root)
     partners = load_partners(os.path.join(root, "data", "partners.json"))
+    ace_doc = load_json(os.path.join(root, "data", "ace.json"))
+    ts_doc = load_json(os.path.join(root, "data", "touchstones.json"))
+    verified = ""
+    verified_path = os.path.join(root, "data", "verified.txt")
+    if os.path.exists(verified_path):
+        with open(verified_path, encoding="utf-8") as fh:
+            verified = fh.read().strip()
+    extra = site_pages.generate_extra(root, rows, partners, verified, dry_run=True)
+    pairs = extra["pairs"]
     wanted = {r["sophia_slug"] for r in rows}
     course_root = os.path.join(root, COURSES_DIR)
     existing = set()
@@ -570,6 +672,7 @@ def generate(root, dry_run=False):
         for slug in stale:
             print(f"would remove courses/{slug}/")
         print(f"would write {len(rows)} pages and {SITEMAP}")
+        site_pages.generate_extra(root, rows, partners, verified, dry_run=True)
         return
     for slug in stale:
         shutil.rmtree(os.path.join(course_root, slug))
@@ -578,7 +681,7 @@ def generate(root, dry_run=False):
         slug = row["sophia_slug"]
         dest_dir = os.path.join(course_root, slug)
         os.makedirs(dest_dir, exist_ok=True)
-        body = render_page(row, row["_kind"], partners)
+        body = render_page(row, row["_kind"], partners, ace_doc, ts_doc, pairs, verified)
         path = os.path.join(dest_dir, "index.html")
         # Avoid touching mtime when the bytes already match, so a clean
         # regen does not look like a change to every tool that watches files.
@@ -589,7 +692,8 @@ def generate(root, dry_run=False):
         if prev != body:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(body)
-    sm = sitemap(rows)
+    extra = site_pages.generate_extra(root, rows, partners, verified, dry_run=False)
+    sm = sitemap(rows, extra["school_slugs"], (partners or {}).get("collected") or "")
     sm_path = os.path.join(root, SITEMAP)
     prev_sm = ""
     if os.path.exists(sm_path):
