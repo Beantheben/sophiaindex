@@ -151,6 +151,9 @@ tbody tr{cursor:pointer}
 tbody tr:hover td{background:var(--panel2)}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
 td.name{white-space:normal;min-width:200px}
+td.hrs,th.hrs{white-space:normal}
+td.hrs .hrs,td.hrs .ratelink{white-space:normal}
+.plancompact{display:none}
 td.name .cn{font:600 14px var(--sans);color:var(--text)}
 td.name .cc{font:12px var(--mono);color:var(--muted)}
 .zero{color:var(--teal);font-weight:700}
@@ -320,6 +323,27 @@ td.planact{white-space:nowrap}
 .tablewrap{overflow-x:auto}
 @media (min-width:761px){
   .tablewrap{overflow:visible}
+  .card.tablecard table{width:100%;max-width:100%}
+  .card.tablecard thead th,.card.tablecard tbody td{padding:8px 6px}
+  .card.tablecard td.name{min-width:132px}
+  .card.tablecard td.hrs,.card.tablecard th.hrs{max-width:12.5em;line-height:1.35}
+  .card.tablecard .planbtn{padding:6px 8px;min-width:44px}
+  .card.tablecard .planfull{display:none}
+  .card.tablecard .plancompact{display:inline}
+  .card.tablecard .ratelink{min-width:0}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .card.tablecard thead th{letter-spacing:.03em;padding:8px 4px}
+  .card.tablecard tbody td{padding:8px 4px}
+  .card.tablecard td.name{min-width:112px}
+  .card.tablecard td.hrs,.card.tablecard th.hrs{max-width:9.5em}
+}
+@media (min-width:761px) and (max-width:820px){
+  .card.tablecard thead th{white-space:normal;letter-spacing:.02em;padding:7px 2px;line-height:1.25}
+  .card.tablecard tbody td{padding:8px 2px}
+  .card.tablecard td.name{min-width:100px}
+  .card.tablecard td.hrs,.card.tablecard th.hrs{max-width:8em}
+  .card.tablecard .planbtn{padding:6px 6px}
 }
 @media (max-width:760px){
   header.site{background:var(--base)}
@@ -418,7 +442,7 @@ td.planact{white-space:nowrap}
           <th data-k="milestones" class="num">Milestones</th>
           <th data-k="standalone_final" class="hideM">Final</th>
           <th data-k="transfer_partners" class="num">Partners</th>
-          <th data-k="_hrs" class="num" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
+          <th data-k="_hrs" class="num hrs" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
           <th class="hideM"></th>
           <th></th>
         </tr></thead>
@@ -443,7 +467,7 @@ td.planact{white-space:nowrap}
           <th data-k="activities" class="num">Activities</th>
           <th data-k="touchstones" class="num">Touchstones</th>
           <th data-k="transfer_partners" class="num">Partners</th>
-          <th data-k="_hrs" class="num" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
+          <th data-k="_hrs" class="num hrs" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
           <th class="hideM"></th>
           <th></th>
         </tr></thead>
@@ -700,10 +724,15 @@ function planHas(code){
   var c=String(code||"").toUpperCase();
   return S.plan.some(function(x){return String(x).toUpperCase()===c;});
 }
-function planBtn(r){
+function planBtn(r, compact){
   if(!r || !r.course_code) return "";
   var on=planHas(r.course_code);
-  return '<button type="button" class="planbtn'+(on?" on":"")+'" data-plan="'+esc(r.course_code)+'">'+(on?"In plan":"Add to plan")+'</button>';
+  var full=on?"In plan":"Add to plan";
+  var short=on?"In plan":"+ Plan";
+  var label=compact
+    ? '<span class="planfull">'+full+'</span><span class="plancompact">'+short+'</span>'
+    : full;
+  return '<button type="button" class="planbtn'+(on?" on":"")+'" data-plan="'+esc(r.course_code)+'" aria-label="'+full+'">'+label+'</button>';
 }
 
 /* ---------- table rendering ---------- */
@@ -757,9 +786,9 @@ function render(){
       '<td class="num" data-l="Milestones">'+esc(r.milestones)+'</td>'+
       '<td class="hideM" data-l="Separate final">'+esc(r.standalone_final)+'</td>'+
       '<td class="num" data-l="Partners">'+partnersCell(r.transfer_partners)+'</td>'+
-      '<td class="num" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
+      '<td class="num hrs" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
       '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" onclick="event.stopPropagation()">rate</a></td>'+
-      '<td class="planact" data-l="Plan">'+planBtn(r)+'</td>'+
+      '<td class="planact" data-l="Plan">'+planBtn(r, true)+'</td>'+
     '</tr>';
   }).join("");
   document.getElementById("rowCount").textContent=rows.length+" of "+S.courses.length+" courses";
@@ -767,6 +796,7 @@ function render(){
   renderLabs();
   syncSortHeads(document.querySelectorAll("#tblStd thead th"),S.sortK,S.sortDir);
   syncPhoneSort();
+  fitTableWraps();
 }
 function renderLabs(){
   var rows=sortRows(S.labs,S.labSortK,S.labSortDir);
@@ -778,9 +808,9 @@ function renderLabs(){
       '<td class="num" data-l="Activities">'+esc(r.activities)+'</td>'+
       '<td class="num" data-l="Touchstones">'+esc(r.touchstones)+'</td>'+
       '<td class="num" data-l="Partners">'+partnersCell(r.transfer_partners)+'</td>'+
-      '<td class="num" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
+      '<td class="num hrs" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
       '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" onclick="event.stopPropagation()">rate</a></td>'+
-      '<td class="planact" data-l="Plan">'+planBtn(r)+'</td>'+
+      '<td class="planact" data-l="Plan">'+planBtn(r, true)+'</td>'+
     '</tr>';
   }).join("");
   syncSortHeads(document.querySelectorAll("#tblLab thead th"),S.labSortK,S.labSortDir);
@@ -1937,11 +1967,24 @@ document.addEventListener("keydown", function(e){
   if(document.getElementById("viewTable").hidden) showView("tabTable");
   q.focus();
 });
-window.addEventListener("resize", setHeaderHeight);
+function fitTableWraps(){
+  var phone=window.matchMedia("(max-width:760px)").matches;
+  document.querySelectorAll(".tablewrap").forEach(function(wrap){
+    wrap.style.overflowX = "";
+    if(phone) return;
+    wrap.style.overflowX = "visible";
+    if(wrap.scrollWidth > wrap.clientWidth + 1) wrap.style.overflowX = "auto";
+  });
+}
+window.addEventListener("resize", function(){
+  setHeaderHeight();
+  fitTableWraps();
+});
 function boot(){
   if(booted) return;
   booted=true;
   setHeaderHeight();
+  fitTableWraps();
   setupWelcome();
   if(window.matchMedia("(max-width:760px)").matches){
     var key=document.getElementById("keycard");
