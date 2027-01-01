@@ -17,6 +17,11 @@ The page is vanilla HTML, CSS, and JavaScript. There is no build step. GitHub Pa
 | `schools/<slug>/index.html` | One static page per partner school, plus `/schools/` for side-by-side comparison. Regenerated with the course pages |
 | `no-touchstones/index.html` | Static list of current 0-touchstone courses, dated from `data/verified.txt` |
 | `report/index.html` | On-site hours report. Course names come from the CSVs; answers post to the existing Google Form |
+| `changes/index.html` | Dated site updates and catalog changes, plus `/changes/feed.xml` |
+| `og/` | 1200×630 link-preview images generated with the course pages |
+| `data/ratings.csv` | Cached community hour medians from the published Google Sheet. Regenerated with the course pages. Hours are never invented |
+| `404.html` | GitHub Pages not-found page, with search that opens `/?q=` |
+| `manifest.webmanifest` / `sw.js` | Add-to-home-screen manifest and a versioned service worker. Data stays network-first |
 | `llms.txt` | Plain-text summary of the site for AI and search tools. Regenerated with the course pages. Not listed in `sitemap.xml` |
 | `vendor/papaparse.min.js` | PapaParse 5.4.1, served from this repository |
 | `fonts/` | Self-hosted Inter and Space Grotesk files used by the privacy, terms, and report pages |
@@ -62,7 +67,7 @@ python3 scripts/verify_sophia.py --csv data/courses.csv --labs-csv data/labs.csv
 python3 scripts/collect_partners.py --dry-run   # fetch school lists, do not write
 python3 scripts/collect_ace.py                  # ACE National Guide validity dates
 python3 scripts/collect_touchstones.py          # syllabus touchstone details
-python3 scripts/generate_course_pages.py        # rewrite courses/, schools/, no-touchstones/, and sitemap.xml
+python3 scripts/generate_course_pages.py        # rewrite courses/, schools/, no-touchstones/, changes/, og/, and sitemap.xml
 ```
 
 School lists on the site are what each partner publishes. A course under “without transfer equivalency” is not shown as accepted. Schools that are not partners are searchable, and the page says Sophia does not publish a course list for them. Students still have to confirm with the registrar.

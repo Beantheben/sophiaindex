@@ -4,26 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self'">
+<script>
+(function(){try{var s=localStorage.getItem("sophiaindex.theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
 <title>Report your hours — Sophia Index</title>
 <meta name="description" content="Report how many hours a Sophia course took and how difficult it was. Anonymous, about 30 seconds, and the figures update the community hours on this site.">
+<meta name="theme-color" content="#191A1A">
 <link rel="canonical" href="https://sophiaindex.org/report/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sophia Index">
 <meta property="og:title" content="Report your hours — Sophia Index">
 <meta property="og:description" content="Report how many hours a Sophia course took and how difficult it was. Anonymous, about 30 seconds.">
 <meta property="og:url" content="https://sophiaindex.org/report/">
-<meta property="og:image" content="https://sophiaindex.org/og-card.png">
+<meta property="og:image" content="https://sophiaindex.org/og/report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Report your hours — Sophia Index">
 <meta name="twitter:description" content="Report how many hours a Sophia course took and how difficult it was. Anonymous, about 30 seconds.">
-<meta name="twitter:image" content="https://sophiaindex.org/og-card.png">
+<meta name="twitter:image" content="https://sophiaindex.org/og/report.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sophia Index","item":"https://sophiaindex.org/"},{"@type":"ListItem","position":2,"name":"Report your hours","item":"https://sophiaindex.org/report/"}]}
+</script>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-:root{
+:root,html[data-theme=dark]{
   --base:#191A1A; --panel:#202222; --panel2:#26292A; --border:#2D2F2F;
   --text:#E8E8E6; --muted:#8D9191; --teal:#20B8CD; --teal-dim:#1A8D9D;
   --amber:#D9A441; --radius:12px;
@@ -31,8 +41,13 @@
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --display:"Space Grotesk",var(--sans);
 }
+html[data-theme=light]{
+  --base:#F4F5F4; --panel:#FFFFFF; --panel2:#EEF0F0; --border:#D5D8D8;
+  --text:#1A1C1C; --muted:#4A5151; --teal:#0B6E7C; --teal-dim:#0A5E6A;
+  --amber:#D9A441;
+}
 *{box-sizing:border-box}
-html{color-scheme:dark;scroll-padding-top:7.5rem}
+html{scroll-padding-top:7.5rem}
 body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -135,6 +150,7 @@ footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44p
         <a href="/schools/">Schools</a>
         <a href="/no-touchstones/">No touchstones</a>
         <a href="/?view=school">By school</a>
+        <button type="button" class="themebtn" id="themeBtn" style="background:none;border:0;color:var(--muted);font:600 13px var(--sans);min-height:44px;cursor:pointer">Light mode</button>
       </nav>
     </div>
   </div>
@@ -207,6 +223,7 @@ footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44p
 <footer class="site">
   <div class="wrap">
     <a href="/terms.html">Terms of Use</a>
+    <a href="/changes/">What changed</a>
     <a href="/privacy.html">Privacy Policy</a>
     <div>sophiaindex.org · free, no signup, no ads · not affiliated with Sophia Learning</div>
   </div>
@@ -494,6 +511,24 @@ window.SophiaReport = {
 };
 
 loadCourses();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("themeBtn");
+  function current(){ return document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark"; }
+  function apply(theme, persist){
+    document.documentElement.setAttribute("data-theme", theme);
+    if(btn){ btn.textContent = theme==="light" ? "Dark mode" : "Light mode"; }
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", theme==="light" ? "#F4F5F4" : "#191A1A");
+    if(persist){ try{ localStorage.setItem("sophiaindex.theme", theme); }catch(e){} }
+  }
+  apply(current(), false);
+  if(btn) btn.addEventListener("click", function(){ apply(current()==="light"?"dark":"light", true); });
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("/sw.js").catch(function(){});
+  }
 })();
 </script>
 </body>

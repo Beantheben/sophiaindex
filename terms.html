@@ -4,23 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self'">
+<script>
+(function(){try{var s=localStorage.getItem("sophiaindex.theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
 <title>Terms of Use — Sophia Index</title>
 <meta name="description" content="Terms of use for Sophia Index, an independent reference for Sophia Learning course structure and workload. Not affiliated with Sophia.">
+<meta name="theme-color" content="#191A1A">
 <link rel="canonical" href="https://sophiaindex.org/terms.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sophia Index">
 <meta property="og:title" content="Terms of Use — Sophia Index">
 <meta property="og:description" content="Terms of use for Sophia Index, an independent reference for Sophia Learning course structure and workload. Not affiliated with Sophia.">
 <meta property="og:url" content="https://sophiaindex.org/terms.html">
-<meta property="og:image" content="https://sophiaindex.org/og-card.png">
+<meta property="og:image" content="https://sophiaindex.org/og/terms.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Terms of Use — Sophia Index">
 <meta name="twitter:description" content="Terms of use for Sophia Index, an independent reference for Sophia Learning course structure and workload. Not affiliated with Sophia.">
-<meta name="twitter:image" content="https://sophiaindex.org/og-card.png">
+<meta name="twitter:image" content="https://sophiaindex.org/og/terms.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sophia Index","item":"https://sophiaindex.org/"},{"@type":"ListItem","position":2,"name":"Terms of Use","item":"https://sophiaindex.org/terms.html"}]}
+</script>
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
   :root {
@@ -36,6 +46,16 @@
     --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
   }
 
+
+  html[data-theme=light] {
+    --base: #F4F5F4;
+    --panel: #FFFFFF;
+    --border: #D5D8D8;
+    --paper: #1A1C1C;
+    --muted: #4A5151;
+    --teal: #0B6E7C;
+    --amber: #8A5A00;
+  }
   * { box-sizing: border-box; }
 
   html { scroll-behavior: smooth; }
@@ -190,6 +210,7 @@
     <a class="wordmark" href="index.html">
       SophiaIndex <span class="tag">Unofficial</span>
     </a>
+    <button type="button" class="back" id="themeBtn" style="background:none;border:0;cursor:pointer;min-height:44px">Light mode</button>
     <a class="back" href="index.html">&larr; Back to index</a>
   </div>
 </header>
@@ -272,6 +293,8 @@
       <span>·</span>
       <a href="terms.html">Terms of Use</a>
       <span>·</span>
+      <a href="/changes/">What changed</a>
+      <span>·</span>
       <a href="privacy.html">Privacy Policy</a>
       <span>·</span>
       <a href="mailto:sophiaindexinfo@gmail.com">Contact</a>
@@ -281,5 +304,29 @@
 
 <script src="/events.js" defer></script>
 <script src="/welcome.js" defer></script>
+<script>
+(function(){
+  var btn=document.getElementById("themeBtn");
+  function current(){ return document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark"; }
+  function apply(theme, persist){
+    document.documentElement.setAttribute("data-theme", theme);
+    if(btn){ btn.textContent = theme==="light" ? "Dark mode" : "Light mode"; }
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", theme==="light" ? "#F4F5F4" : "#191A1A");
+    if(persist){ try{ localStorage.setItem("sophiaindex.theme", theme); }catch(e){} }
+  }
+  apply(current(), false);
+  if(btn) btn.addEventListener("click", function(){ apply(current()==="light"?"dark":"light", true); });
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("/sw.js").then(function(reg){
+      if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"});
+    }).catch(function(){});
+    var refreshing=false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if(refreshing) return; refreshing=true; location.reload();
+    });
+  }
+})();
+</script>
 </body>
 </html>

@@ -4,25 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self'">
+<script>(function(){try{var s=localStorage.getItem("sophiaindex.theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <title>Business Communication: 4 touchstones — Sophia Index</title>
 <meta name="description" content="Business Communication is a 3-credit Sophia course: 13 challenges, 4 touchstones, 4 milestones. 80 schools list it as accepted. Confirm with your registrar.">
+<meta name="theme-color" content="#191A1A">
 <link rel="canonical" href="https://sophiaindex.org/courses/business-communication/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sophia Index">
 <meta property="og:title" content="Business Communication: 4 touchstones — Sophia Index">
 <meta property="og:description" content="Business Communication is a 3-credit Sophia course: 13 challenges, 4 touchstones, 4 milestones. 80 schools list it as accepted. Confirm with your registrar.">
 <meta property="og:url" content="https://sophiaindex.org/courses/business-communication/">
-<meta property="og:image" content="https://sophiaindex.org/og-card.png">
+<meta property="og:image" content="https://sophiaindex.org/og/courses/business-communication.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Business Communication: 4 touchstones — Sophia Index">
 <meta name="twitter:description" content="Business Communication is a 3-credit Sophia course: 13 challenges, 4 touchstones, 4 milestones. 80 schools list it as accepted. Confirm with your registrar.">
-<meta name="twitter:image" content="https://sophiaindex.org/og-card.png">
+<meta name="twitter:image" content="https://sophiaindex.org/og/courses/business-communication.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,6 +62,13 @@
         "url": "https://www.sophia.org/",
         "sameAs": "https://www.sophia.org/online-courses/business/business-communication/"
       },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sophia Index",
+        "url": "https://sophiaindex.org/",
+        "description": "Unofficial index. Not affiliated with Sophia Learning."
+      },
+      "isAccessibleForFree": true,
       "mainEntityOfPage": "https://sophiaindex.org/courses/business-communication/",
       "numberOfCredits": 3,
       "about": "Business"
@@ -79,20 +90,50 @@
           "item": "https://sophiaindex.org/courses/business-communication/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sophiaindex.org/courses/business-communication/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many touchstones does Business Communication have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Business Communication has 4 touchstones and 13 challenges; 80 partner schools list it as accepted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Sophia Index an official Sophia Learning page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Sophia Index is an unofficial student-run index. It is not affiliated with Sophia Learning. Confirm counts and transfer with Sophia and your registrar."
+          }
+        }
+      ]
     }
   ]
 }
 </script>
 <style>
-:root{
+:root,html[data-theme=dark]{
   --base:#191A1A; --panel:#202222; --panel2:#26292A; --border:#2D2F2F;
   --text:#E8E8E6; --muted:#8D9191; --teal:#20B8CD; --teal-dim:#1A8D9D;
   --amber:#D9A441; --radius:12px;
   --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:"Space Grotesk",var(--sans);
+  color-scheme:dark;
+}
+html[data-theme=light]{
+  --base:#F4F5F4; --panel:#FFFFFF; --panel2:#EEF0F0; --border:#D5D8D8;
+  --text:#1A1C1C; --muted:#4A5151; --teal:#0B6E7C; --teal-dim:#0A5E6A;
+  --amber:#8A5A00;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-html{color-scheme:dark;scroll-padding-top:7.5rem}
+html{scroll-padding-top:7.5rem}
 body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -101,14 +142,16 @@ a:hover{text-decoration:underline}
 .wrap{max-width:820px;margin:0 auto;padding:0 16px}
 header.site{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--border)}
 .hrow{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-.wordmark{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
+.wordmark{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
 .wordmark .dot{color:var(--teal)}
 .wordmark:hover{text-decoration:none}
 nav{margin-left:auto;display:flex;gap:14px;font:600 13px var(--sans)}
-nav a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
-nav a:hover{color:var(--text);text-decoration:none}
+nav a,.themebtn{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px;background:none;border:0;font:600 13px var(--sans);cursor:pointer}
+nav a:hover,.themebtn:hover{color:var(--text);text-decoration:none}
 .crumb{margin:22px 0 0;font:12px var(--mono);color:var(--muted)}
-h1{margin:8px 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.15}
+h1{margin:8px 0 4px;font-family:var(--display);font-size:30px;letter-spacing:-.03em;line-height:1.15}
+.faq dt{font-weight:600;margin:10px 0 4px}
+.faq dd{margin:0 0 8px;color:var(--muted)}
 .ids{font:12.5px var(--mono);color:var(--muted);margin:0 0 16px}
 .answer{color:var(--text);font-size:16px;line-height:1.5;margin:0 0 14px}
 .banner{margin:0 0 14px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px}
@@ -153,6 +196,7 @@ footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44p
         <a href="/schools/">Schools</a>
         <a href="/no-touchstones/">No touchstones</a>
         <a href="/?view=school">By school</a>
+        <button type="button" class="themebtn" id="themeBtn" aria-pressed="false">Light mode</button>
       </nav>
     </div>
   </div>
@@ -160,7 +204,8 @@ footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44p
 <main class="wrap">
   <p class="crumb"><a href="/">Sophia Index</a> · Business Communication</p>
   <h1>Business Communication</h1>
-  <p class="ids">BUSI1025 · SOPH-0059 · Business · verified 2026-12-27</p>
+  <p class="ids">BUSI1025 · SOPH-0059 · Business · Last verified 2026-12-27</p>
+  <p class="note">Last verified against sophia.org: <b>2026-12-27</b>.</p>
   <p class="answer">Business Communication has 4 touchstones and 13 challenges; 80 partner schools list it as accepted.</p>
   
   <div class="stats">
@@ -170,7 +215,16 @@ footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44p
   <p class="note">ACE credit recommendation validity: <b>2025-05-01 to 2028-04-30</b>, from the ACE National Guide.</p>
   
   <section class="schools" id="touchstones"><h2>Touchstone details from the syllabus</h2><p class="disclaimer">These titles, points, and descriptions are copied from Sophia’s public syllabus PDF for this course. Word counts, page counts, or recording lengths appear only when that syllabus states them.</p><ul class="schools"><li><b>Touchstone 2: Managing Organizational Conﬂict</b> · 25 points<br><span class="equiv">Students will use the best practices for managing and moderating conﬂict in the workplace that they&#x27;ve learned in Unit 2 to address a given scenario. Students will analyze the situation and recommend solutions. To complete the assignment, students will download the response template and answer questions in 5-7 sentences each</span></li><li><b>Touchstone 3.1: Sending Good News and Bad News</b> · 25 points<br><span class="equiv">Syllabus length: 250-400 words</span><br><span class="equiv">Students will practice writing a message of 250-400 words with both good news and bad news to members of their team</span></li><li><b>Touchstone 3.2: Your Resume</b> · 50 points<br><span class="equiv">Students will create a resume that describes their experience so far, as well as their career goals and interests. Besides summarizing their background, this document will also serve as the ﬁrst impression of their communication skills</span></li><li><b>Touchstone 4: Oral Presentation</b> · 50 points<br><span class="equiv">Students will give a ﬁve-minute oral presentation with the purpose of teaching their colleagues some strategy or technique for better communication</span></li></ul></section>
-  <p class="links"><a href="https://www.sophia.org/online-courses/business/business-communication/" rel="noopener nofollow">View on Sophia</a><a href="/">Back to the index</a><a href="#schools">Schools that accept it</a><a href="/schools/">Compare schools</a></p>
+  <p class="links"><a href="https://www.sophia.org/online-courses/business/business-communication/" rel="noopener nofollow">View on Sophia</a><a href="/">Back to the index</a><a href="#schools">Schools that accept it</a><a href="/schools/">Compare schools</a><a href="/?compare=business-communication">Compare this course</a><a href="mailto:sophiaindexinfo@gmail.com?subject=Correction%3A%20Business%20Communication&amp;body=Course%3A%20Business%20Communication%0AWhat%20looks%20wrong%3A%0A%0AWhat%20it%20should%20say%3A%0A%0ASource%20%28optional%29%3A%0A">Report a correction</a></p>
+  <section class="schools" id="faq">
+    <h2>Questions about this page</h2>
+    <dl class="faq">
+      <dt>How many touchstones does Business Communication have?</dt>
+      <dd>Business Communication has 4 touchstones and 13 challenges; 80 partner schools list it as accepted.</dd>
+      <dt>Is Sophia Index an official Sophia Learning page?</dt>
+      <dd>No. Sophia Index is an unofficial student-run index. It is not affiliated with Sophia Learning. Confirm counts and transfer with Sophia and your registrar.</dd>
+    </dl>
+  </section>
   <section class="schools" id="schools">
     <h2>Schools whose transfer page accepts this</h2>
     <p class="disclaimer">School lists were collected from Sophia on 2026-12-27. The daily check updates them when a transfer page changes. A school is listed here only when its own Sophia transfer page puts this course in the equivalency table. The partner number on Sophia's course page is a separate count and can be higher or lower. 37 partner pages list this course under “without transfer equivalency,” which means Sophia does not currently show an established agreement — the school may still review it. This is not an official evaluation. Confirm with your registrar before you enroll.</p>
@@ -262,11 +316,47 @@ footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44p
 </main>
 <footer class="site">
   <div class="wrap">
+    <a href="/changes/">What changed</a>
     <a href="/terms.html">Terms of Use</a>
     <a href="/privacy.html">Privacy Policy</a>
     <div>sophiaindex.org · free, no signup, no ads · not affiliated with Sophia Learning</div>
   </div>
 </footer>
+<script>
+(function(){
+  var btn=document.getElementById("themeBtn");
+  function current(){ return document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark"; }
+  function apply(theme, persist){
+    document.documentElement.setAttribute("data-theme", theme);
+    if(btn){
+      btn.textContent = theme==="light" ? "Dark mode" : "Light mode";
+      btn.setAttribute("aria-pressed", theme==="light" ? "true" : "false");
+    }
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", theme==="light" ? "#F4F5F4" : "#191A1A");
+    if(persist){ try{ localStorage.setItem("sophiaindex.theme", theme); }catch(e){} }
+  }
+  apply(current(), false);
+  if(btn) btn.addEventListener("click", function(){ apply(current()==="light"?"dark":"light", true); });
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("/sw.js").then(function(reg){
+      if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"});
+      reg.addEventListener("updatefound", function(){
+        var nw=reg.installing; if(!nw) return;
+        nw.addEventListener("statechange", function(){
+          if(nw.state==="installed" && navigator.serviceWorker.controller) nw.postMessage({type:"SKIP_WAITING"});
+        });
+      });
+    }).catch(function(){});
+    var refreshing=false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if(refreshing) return; refreshing=true; location.reload();
+    });
+  }
+})();
+</script>
+<script src="/events.js" defer></script>
+<script src="/welcome.js" defer></script>
 <script type="application/json" id="declined-schools">[{"name": "Agora University", "state": "Virginia"}, {"name": "Alabama State University", "state": "Alabama"}, {"name": "Aspen University", "state": "Colorado"}, {"name": "Athens State University", "state": "Alabama"}, {"name": "Austin Medical Assistant Training", "state": "New York"}, {"name": "CAAN Academy of Nursing", "state": "Illinois"}, {"name": "California Institute of Applied Technology", "state": "California"}, {"name": "Carolina College of Biblical Studies", "state": "North Carolina"}, {"name": "Central New Mexico Community College", "state": "New Mexico"}, {"name": "Central Penn College", "state": "Pennsylvania"}, {"name": "Chancellor Institute", "state": "Florida"}, {"name": "Charter Oak State College", "state": "Connecticut"}, {"name": "College of Emergency Services", "state": "Oregon"}, {"name": "Denver College of Nursing", "state": "Colorado"}, {"name": "Denver College of Nursing - Houston Campus", "state": "Texas"}, {"name": "Fisher College", "state": "Massachusetts"}, {"name": "Heritage Valley Health System School of Nursing", "state": "Pennsylvania"}, {"name": "Institute of Taoist Education and Acupuncture", "state": "Colorado"}, {"name": "International College of Health Sciences", "state": "Florida"}, {"name": "Jose Maria Vargas University", "state": "Florida"}, {"name": "Martin Luther College", "state": "Minnesota"}, {"name": "Mercy In Action College of Midwifery", "state": "Idaho"}, {"name": "Monroe University", "state": "New York"}, {"name": "National University", "state": "California"}, {"name": "Nexford University", "state": "District of Columbia"}, {"name": "Northbridge University", "state": "Florida"}, {"name": "Patten University", "state": "California"}, {"name": "Philander Smith University", "state": "Arkansas"}, {"name": "Rowan University \u2013 Rita & Larry Salva School", "state": "Virginia"}, {"name": "South Carolina Central Christian College", "state": "South Carolina"}, {"name": "South Florida College of Nursing", "state": "Florida"}, {"name": "Southern University Shreveport Louisiana", "state": "Louisiana"}, {"name": "The Chicago School", "state": "Illinois"}, {"name": "Thomas Edison State University", "state": "New Jersey"}, {"name": "University of South Carolina Beaufort", "state": "South Carolina"}, {"name": "Walden University", "state": "Minnesota"}, {"name": "Whitworth University", "state": "Washington"}]</script>
 <script>
 (function(){
@@ -298,8 +388,8 @@ q.addEventListener("input", function(){
 });
 })();
 </script>
-<script data-goatcounter="https://sophiaidx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/events.js" defer></script>
 <script src="/welcome.js" defer></script>
+<script data-goatcounter="https://sophiaidx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

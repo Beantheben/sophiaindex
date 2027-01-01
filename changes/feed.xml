@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Sophia Index — What changed</title>
+  <link href="https://sophiaindex.org/changes/feed.xml" rel="self"/>
+  <link href="https://sophiaindex.org/changes/"/>
+  <updated>2027-01-01T00:00:00Z</updated>
+  <id>https://sophiaindex.org/changes/</id>
+  <author><name>Sophia Index</name></author>
+  <entry>
+    <title>Phone layout, planner export, and privacy polish</title>
+    <link href="https://sophiaindex.org/"/>
+    <id>https://sophiaindex.org/changes/#2027-01-01-0</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>The phone header is shorter, tap targets are larger, the planner can print or download a CSV, and privacy copy matches how the site actually works.</summary>
+  </entry>
+  <entry>
+    <title>On-site Report your hours page</title>
+    <link href="https://sophiaindex.org/report/"/>
+    <id>https://sophiaindex.org/changes/#2027-01-01-1</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Students can report hours on sophiaindex.org. Answers still go to the existing Google Form, so the community sheet stays the same.</summary>
+  </entry>
+  <entry>
+    <title>Link previews, fastest school paths, corrections, and a What changed feed</title>
+    <link href="https://sophiaindex.org/changes/"/>
+    <id>https://sophiaindex.org/changes/#2027-01-01-2</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Course, school, and site pages now have share images. Each school page lists accepted courses from lowest community hours, then fewest touchstones. Course rows and pages have a Report a correction email link. /changes/ lists dated site updates, with an Atom feed.</summary>
+  </entry>
+  <entry>
+    <title>Shareable filters, planner, school pages, ACE dates, and syllabus details</title>
+    <link href="https://sophiaindex.org/schools/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-28-3</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Search and sort can live in the URL. A planner stores a course list in the browser. Each partner school has a page, /schools/ can compare schools, and course pages show ACE dates and syllabus touchstone titles when those sources list them.</summary>
+  </entry>
+  <entry>
+    <title>Course counts and partner lists updated from Sophia</title>
+    <link href="https://sophiaindex.org/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-27-4</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>The daily check recorded 59 field changes and refreshed partner school lists from Sophia’s public pages.</summary>
+  </entry>
+  <entry>
+    <title>Partner school lists updated</title>
+    <link href="https://sophiaindex.org/schools/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-21-5</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Partner transfer lists were refreshed from Sophia’s public school pages.</summary>
+  </entry>
+  <entry>
+    <title>Central Michigan University Online removed from partner lists</title>
+    <link href="https://sophiaindex.org/schools/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-21-6</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Sophia’s Central Michigan University Online page now says the program is no longer active. The dead link and stale transfer list were removed. Confirm with the registrar.</summary>
+  </entry>
+  <entry>
+    <title>Central Michigan University Online is no longer an active Sophia program</title>
+    <link href="https://sophiaindex.org/schools/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-21-7</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Sophia&#x27;s Central Michigan University Online program page redirects to /disabled and says the program is no longer active. The stale transfer list and dead School page link were removed. Confirm with the registrar.</summary>
+  </entry>
+  <entry>
+    <title>New course: Introduction to Sustainability</title>
+    <link href="https://www.sophia.org/online-courses/science/introduction-to-sustainability/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-08-8</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>12 challenges, 5 milestones, 1 touchstones</summary>
+  </entry>
+  <entry>
+    <title>New course: Introduction to Philosophy</title>
+    <link href="https://www.sophia.org/online-courses/humanities/introduction-to-philosophy/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-08-9</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>19 challenges, 4 milestones, 3 touchstones</summary>
+  </entry>
+  <entry>
+    <title>New course: Introduction to Cybersecurity</title>
+    <link href="https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-cybersecurity/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-08-10</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>18 challenges, 6 milestones, 3 touchstones</summary>
+  </entry>
+  <entry>
+    <title>New course: Introduction to C++ Programming</title>
+    <link href="https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-c-programming/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-08-11</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>18 challenges, 6 milestones, 3 touchstones</summary>
+  </entry>
+  <entry>
+    <title>New course: AI Literacy</title>
+    <link href="https://www.sophia.org/online-courses/computer-science-and-it/ai-literacy/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-08-12</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>3 challenges, 1 milestones, 1 touchstones</summary>
+  </entry>
+  <entry>
+    <title>Lifespan Development: touchstones 0 → 1</title>
+    <link href="https://www.sophia.org/online-courses/social-science/lifespan-development/"/>
+    <id>https://sophiaindex.org/changes/#2026-12-08-13</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Picked up by the daily check against Sophia’s public course page.</summary>
+  </entry>
+  <entry>
+    <title>New course: Social Psychology</title>
+    <link href="https://www.sophia.org/online-courses/social-science/social-psychology/"/>
+    <id>https://sophiaindex.org/changes/#2026-09-01-14</id>
+    <updated>2026-09-01T00:00:00Z</updated>
+    <summary>17 challenges, 4 milestones, 3 touchstones</summary>
+  </entry>
+  <entry>
+    <title>New course: Healthcare Career Exploration</title>
+    <link href="https://www.sophia.org/online-courses/career-success/healthcare-career-exploration/"/>
+    <id>https://sophiaindex.org/changes/#2026-09-01-15</id>
+    <updated>2026-09-01T00:00:00Z</updated>
+    <summary>6 challenges, 2 milestones, 1 touchstones</summary>
+  </entry>
+  <entry>
+    <title>New course: Data Literacy</title>
+    <link href="https://www.sophia.org/online-courses/computer-science-and-it/data-literacy/"/>
+    <id>https://sophiaindex.org/changes/#2026-09-01-16</id>
+    <updated>2026-09-01T00:00:00Z</updated>
+    <summary>6 challenges, 2 milestones, 1 touchstones</summary>
+  </entry>
+</feed>
