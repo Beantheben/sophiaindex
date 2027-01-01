@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
+<title>Report your hours — Sophia Index</title>
+<meta name="description" content="Report how many hours a Sophia course took and how difficult it was. Anonymous, about 30 seconds, and the figures update the community hours on this site.">
+<link rel="canonical" href="https://sophiaindex.org/report/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sophia Index">
+<meta property="og:title" content="Report your hours — Sophia Index">
+<meta property="og:description" content="Report how many hours a Sophia course took and how difficult it was. Anonymous, about 30 seconds.">
+<meta property="og:url" content="https://sophiaindex.org/report/">
+<meta property="og:image" content="https://sophiaindex.org/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report your hours — Sophia Index">
+<meta name="twitter:description" content="Report how many hours a Sophia course took and how difficult it was. Anonymous, about 30 seconds.">
+<meta name="twitter:image" content="https://sophiaindex.org/og-card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{
+  --base:#191A1A; --panel:#202222; --panel2:#26292A; --border:#2D2F2F;
+  --text:#E8E8E6; --muted:#8D9191; --teal:#20B8CD; --teal-dim:#1A8D9D;
+  --amber:#D9A441; --radius:12px;
+  --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:"Space Grotesk",var(--sans);
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-padding-top:7.5rem}
+body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.site{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--border)}
+.hrow{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.wordmark{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text);display:inline-flex;align-items:center;min-height:44px}
+.wordmark .dot{color:var(--teal)}
+.wordmark:hover{text-decoration:none}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font:600 13px var(--sans)}
+nav a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+nav a:hover{color:var(--text);text-decoration:none}
+.crumb{margin:22px 0 0;font:12px var(--mono);color:var(--muted)}
+.crumb a{display:inline-flex;align-items:center;min-height:44px}
+h1{margin:8px 0 4px;font-family:var(--display);font-size:30px;letter-spacing:-.03em;line-height:1.15}
+.answer{color:var(--text);font-size:16px;line-height:1.5;margin:0 0 14px}
+.note{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 18px;margin:0 0 22px}
+.card h2{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
+.field{margin:0 0 18px}
+.field label,.legend{display:block;font:600 14px var(--sans);margin:0 0 8px}
+.hint{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:4px}
+.req{color:var(--amber);font-weight:600}
+input[type=search],input[type=text],input[type=number]{
+  width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);
+  font:16px var(--sans);padding:10px 12px;border-radius:999px;min-height:44px
+}
+input[aria-invalid=true]{border-color:var(--amber)}
+.picked{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--panel2);border:1px solid var(--teal-dim);border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.picked[hidden]{display:none}
+.picked b{font-weight:600}
+.picked button,.changebtn{
+  background:none;border:1px solid var(--border);color:var(--text);font:600 13px var(--sans);
+  padding:8px 14px;border-radius:999px;cursor:pointer;min-height:44px
+}
+.coursebox{border:1px solid var(--border);border-radius:10px;background:var(--panel2);max-height:280px;overflow:auto}
+.coursebox[hidden]{display:none}
+.coursebox button{
+  display:flex;align-items:center;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);
+  color:var(--text);font:14px var(--sans);padding:10px 12px;min-height:44px;cursor:pointer;border-radius:0
+}
+.coursebox button:last-child{border-bottom:none}
+.coursebox button:hover,.coursebox button[aria-selected=true]{background:var(--panel);color:var(--teal)}
+.coursebox .empty{padding:12px;color:var(--muted);font-size:13.5px}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;
+  padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel2);
+  font:600 14px var(--sans);cursor:pointer;margin:0
+}
+.radios input{accent-color:var(--teal);width:18px;height:18px}
+.radios label:has(input:checked){border-color:var(--teal);color:var(--teal)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
+.err{color:var(--amber);font-size:13px;margin:6px 0 0}
+.err[hidden]{display:none}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.ratecta{
+  background:var(--teal);color:#06282d;font-weight:700;font-size:14px;padding:8px 16px;border:none;
+  border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;cursor:pointer
+}
+.ratecta:hover{background:#3fc7da}
+.ratecta:disabled{opacity:.55;cursor:default}
+.fallback{font-size:13px;color:var(--muted);margin:14px 0 0}
+.fallback a{display:inline-flex;align-items:center;min-height:44px}
+.thanks h2{margin:0 0 8px}
+.thanks p{margin:0 0 12px;color:#c9cbc9}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 0}
+.links a{
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--border);
+  border-radius:999px;font:600 13px var(--sans);color:var(--teal)
+}
+.links a.primary{background:var(--teal);color:#06282d;border-color:var(--teal)}
+.links a:hover{text-decoration:none}
+.status{margin:0 0 12px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px}
+.status[hidden]{display:none}
+footer.site{padding:10px 0 36px;color:var(--muted);font-size:12.5px;text-align:center}
+footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:760px){
+  header.site{background:var(--base)}
+  .hrow{gap:8px;padding:8px 0;flex-wrap:nowrap}
+  nav{width:auto;margin-left:auto;flex-wrap:nowrap;overflow-x:auto;gap:8px;-webkit-overflow-scrolling:touch}
+  h1{font-size:26px}
+  .card{padding:14px}
+  .coursebox{max-height:220px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="hrow">
+      <a class="wordmark" href="/">sophia<span class="dot">·</span>index</a>
+      <nav aria-label="Site">
+        <a href="/">All courses</a>
+        <a href="/schools/">Schools</a>
+        <a href="/no-touchstones/">No touchstones</a>
+        <a href="/?view=school">By school</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="/">Sophia Index</a> · Report your hours</p>
+  <h1>Report your hours</h1>
+  <p class="answer">Took a Sophia course? Report how long it actually took. About 30 seconds, and anonymous.</p>
+  <p class="note">Answers go to the same Google Form that feeds the hours and difficulty figures on this site. No name, school, or email is asked.</p>
+
+  <div id="formCard" class="card">
+    <p class="status" id="formStatus" role="alert" hidden></p>
+    <form id="hoursForm" novalidate>
+      <div class="field">
+        <label for="courseSearch">Which course did you complete? <span class="req" aria-hidden="true">*</span></label>
+        <div class="picked" id="coursePicked" hidden>
+          <b id="coursePickedName"></b>
+          <button type="button" class="changebtn" id="courseChange">Change</button>
+        </div>
+        <input type="search" id="courseSearch" placeholder="Search courses A–Z…" autocomplete="off" aria-controls="courseList" aria-autocomplete="list" aria-expanded="true">
+        <div class="coursebox" id="courseList" role="listbox" aria-label="Courses A to Z"></div>
+        <input type="hidden" id="courseValue" name="course" required>
+        <p class="err" id="courseErr" hidden>Choose a course from the list.</p>
+      </div>
+
+      <div class="field">
+        <label for="hours">Total hours to complete, start to finish (your best estimate) <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="hours" name="hours" inputmode="decimal" autocomplete="off" required aria-describedby="hoursHint hoursErr">
+        <span class="hint" id="hoursHint">Enter a number from 1 to 250.</span>
+        <p class="err" id="hoursErr" hidden>Enter hours as a number between 1 and 250.</p>
+      </div>
+
+      <fieldset class="field" style="border:0;padding:0;margin:0 0 18px">
+        <legend class="legend">How difficult was it? <span class="hint" style="display:inline;margin:0">Optional. 1 is very easy, 5 is very hard.</span></legend>
+        <div class="radios" role="radiogroup" aria-label="Difficulty from 1, very easy, to 5, very hard">
+          <label><input type="radio" name="difficulty" value="1"> 1</label>
+          <label><input type="radio" name="difficulty" value="2"> 2</label>
+          <label><input type="radio" name="difficulty" value="3"> 3</label>
+          <label><input type="radio" name="difficulty" value="4"> 4</label>
+          <label><input type="radio" name="difficulty" value="5"> 5</label>
+        </div>
+        <div class="scale"><span>very easy</span><span>very hard</span></div>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true">
+        <label for="company">Company</label>
+        <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="actions">
+        <button class="ratecta" type="submit" id="submitBtn">Submit report</button>
+      </div>
+    </form>
+    <p class="fallback">Or <a id="googleFallback" href="https://docs.google.com/forms/d/e/1FAIpQLSeCgZEcIdpkciqUYulAbGvjPtCQ7eZiilw6thPO6y2yecaghw/viewform" rel="noopener">use the Google Form</a>.</p>
+    <noscript>
+      <p class="note">This page needs JavaScript to send the report. You can still <a href="https://docs.google.com/forms/d/e/1FAIpQLSeCgZEcIdpkciqUYulAbGvjPtCQ7eZiilw6thPO6y2yecaghw/viewform">use the Google Form</a>.</p>
+    </noscript>
+  </div>
+
+  <div id="thanksCard" class="card thanks" hidden>
+    <h2>Logged. Thank you.</h2>
+    <p>Your report shows on sophiaindex.org within a few minutes. It is used only as a median hours and difficulty figure for that course.</p>
+    <div class="links">
+      <a class="primary" href="/">Back to the home page</a>
+      <a href="/?view=plan">Open the planner</a>
+    </div>
+    <p class="fallback">Need to send another? <a href="/report/">Report hours for another course</a>, or <a href="https://docs.google.com/forms/d/e/1FAIpQLSeCgZEcIdpkciqUYulAbGvjPtCQ7eZiilw6thPO6y2yecaghw/viewform" rel="noopener">use the Google Form</a>.</p>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <a href="/terms.html">Terms of Use</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <div>sophiaindex.org · free, no signup, no ads · not affiliated with Sophia Learning</div>
+  </div>
+</footer>
+<script src="/events.js" defer></script>
+<script src="/welcome.js" defer></script>
+<script data-goatcounter="https://sophiaidx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+"use strict";
+var FORM_ID = "1FAIpQLSeCgZEcIdpkciqUYulAbGvjPtCQ7eZiilw6thPO6y2yecaghw";
+var FORM_VIEW = "https://docs.google.com/forms/d/e/" + FORM_ID + "/viewform";
+var FORM_POST = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
+var ENTRY_COURSE = "entry.850100469";
+var ENTRY_HOURS = "entry.1170298734";
+var ENTRY_DIFF = "entry.1625553393";
+var HOURS_MIN = 1;
+var HOURS_MAX = 250;
+
+var courses = [];
+var selected = "";
+var activeIndex = -1;
+
+var form = document.getElementById("hoursForm");
+var search = document.getElementById("courseSearch");
+var list = document.getElementById("courseList");
+var valueEl = document.getElementById("courseValue");
+var picked = document.getElementById("coursePicked");
+var pickedName = document.getElementById("coursePickedName");
+var changeBtn = document.getElementById("courseChange");
+var hoursEl = document.getElementById("hours");
+var courseErr = document.getElementById("courseErr");
+var hoursErr = document.getElementById("hoursErr");
+var statusEl = document.getElementById("formStatus");
+var submitBtn = document.getElementById("submitBtn");
+var formCard = document.getElementById("formCard");
+var thanksCard = document.getElementById("thanksCard");
+var fallback = document.getElementById("googleFallback");
+
+function showStatus(msg){
+  statusEl.textContent = msg || "";
+  statusEl.hidden = !msg;
+}
+function setInvalid(el, err, on){
+  if(el) el.setAttribute("aria-invalid", on ? "true" : "false");
+  if(err) err.hidden = !on;
+}
+function norm(s){ return String(s || "").trim().toLowerCase(); }
+function findCourse(name){
+  var n = norm(name);
+  if(!n) return "";
+  for(var i=0;i<courses.length;i++){
+    if(norm(courses[i]) === n) return courses[i];
+  }
+  return "";
+}
+function parseCsvNames(text){
+  var rows = [];
+  var row = [], cell = "", i = 0, q = false;
+  text = String(text || "").replace(/^\uFEFF/, "");
+  while(i < text.length){
+    var c = text[i];
+    if(q){
+      if(c === '"'){
+        if(text[i+1] === '"'){ cell += '"'; i += 2; continue; }
+        q = false; i++; continue;
+      }
+      cell += c; i++; continue;
+    }
+    if(c === '"'){ q = true; i++; continue; }
+    if(c === ","){ row.push(cell); cell = ""; i++; continue; }
+    if(c === "\n" || c === "\r"){
+      if(c === "\r" && text[i+1] === "\n") i++;
+      row.push(cell); rows.push(row); row = []; cell = ""; i++; continue;
+    }
+    cell += c; i++;
+  }
+  if(cell.length || row.length){ row.push(cell); rows.push(row); }
+  if(!rows.length) return [];
+  var header = rows[0].map(function(h){ return String(h || "").trim(); });
+  var idx = header.indexOf("course_name");
+  if(idx < 0) return [];
+  var names = [];
+  for(var r=1;r<rows.length;r++){
+    var name = String(rows[r][idx] || "").trim();
+    if(name) names.push(name);
+  }
+  return names;
+}
+function uniqueSorted(names){
+  var seen = {}, out = [];
+  names.forEach(function(n){
+    if(!seen[n]){ seen[n] = 1; out.push(n); }
+  });
+  out.sort(function(a,b){ return a.localeCompare(b, "en", {sensitivity:"base"}); });
+  return out;
+}
+function filtered(){
+  var q = norm(search.value);
+  if(!q) return courses.slice();
+  return courses.filter(function(n){ return norm(n).indexOf(q) >= 0; });
+}
+function renderList(){
+  var items = filtered();
+  list.innerHTML = "";
+  if(!items.length){
+    var empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No course matches that search.";
+    list.appendChild(empty);
+    activeIndex = -1;
+    return;
+  }
+  items.forEach(function(name, i){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("role", "option");
+    btn.setAttribute("data-name", name);
+    btn.setAttribute("aria-selected", name === selected ? "true" : "false");
+    btn.id = "course-opt-" + i;
+    btn.textContent = name;
+    if(i === activeIndex) btn.setAttribute("aria-current", "true");
+    list.appendChild(btn);
+  });
+}
+function selectCourse(name){
+  selected = name || "";
+  valueEl.value = selected;
+  if(selected){
+    picked.hidden = false;
+    pickedName.textContent = selected;
+    search.hidden = true;
+    list.hidden = true;
+    search.setAttribute("aria-expanded", "false");
+    setInvalid(search, courseErr, false);
+    fallback.href = FORM_VIEW + "?usp=pp_url&" + ENTRY_COURSE + "=" + encodeURIComponent(selected);
+  } else {
+    picked.hidden = true;
+    pickedName.textContent = "";
+    search.hidden = false;
+    list.hidden = false;
+    search.setAttribute("aria-expanded", "true");
+    fallback.href = FORM_VIEW;
+    renderList();
+  }
+}
+function hoursValue(){
+  var raw = String(hoursEl.value || "").trim();
+  if(!raw) return null;
+  if(!/^\d+(\.\d+)?$/.test(raw)) return NaN;
+  return parseFloat(raw);
+}
+function difficultyValue(){
+  var el = form.querySelector('input[name="difficulty"]:checked');
+  return el ? el.value : "";
+}
+function buildPayload(){
+  var body = new URLSearchParams();
+  body.set(ENTRY_COURSE, selected);
+  body.set(ENTRY_HOURS, String(hoursEl.value || "").trim());
+  var diff = difficultyValue();
+  if(diff) body.set(ENTRY_DIFF, diff);
+  return body;
+}
+function validate(){
+  var ok = true;
+  if(!selected || courses.indexOf(selected) < 0){
+    setInvalid(search, courseErr, true);
+    ok = false;
+  } else {
+    setInvalid(search, courseErr, false);
+  }
+  var h = hoursValue();
+  if(h == null || isNaN(h) || h < HOURS_MIN || h > HOURS_MAX){
+    setInvalid(hoursEl, hoursErr, true);
+    ok = false;
+  } else {
+    setInvalid(hoursEl, hoursErr, false);
+  }
+  return ok;
+}
+function showThanks(){
+  formCard.hidden = true;
+  thanksCard.hidden = false;
+  thanksCard.setAttribute("tabindex", "-1");
+  thanksCard.focus();
+}
+function loadCourses(){
+  return Promise.all([
+    fetch("/data/courses.csv").then(function(r){ if(!r.ok) throw new Error("courses"); return r.text(); }),
+    fetch("/data/labs.csv").then(function(r){ if(!r.ok) throw new Error("labs"); return r.text(); })
+  ]).then(function(parts){
+    courses = uniqueSorted(parseCsvNames(parts[0]).concat(parseCsvNames(parts[1])));
+    if(courses.length !== 90){
+      showStatus("The course list looks incomplete. You can still use the Google Form.");
+    }
+    renderList();
+    var params = new URLSearchParams(location.search);
+    var pre = params.get("course");
+    if(pre){
+      var match = findCourse(pre);
+      if(match) selectCourse(match);
+      else showStatus("That course name is not in the list. Search and pick the course you completed.");
+    }
+  }).catch(function(){
+    showStatus("Could not load the course list. Refresh, or use the Google Form.");
+  });
+}
+
+search.addEventListener("input", function(){
+  activeIndex = -1;
+  renderList();
+});
+search.addEventListener("keydown", function(e){
+  var items = filtered();
+  if(e.key === "ArrowDown"){
+    e.preventDefault();
+    activeIndex = Math.min(items.length - 1, activeIndex + 1);
+    renderList();
+    var el = document.getElementById("course-opt-" + activeIndex);
+    if(el) el.scrollIntoView({block:"nearest"});
+  } else if(e.key === "ArrowUp"){
+    e.preventDefault();
+    activeIndex = Math.max(0, activeIndex - 1);
+    renderList();
+    var up = document.getElementById("course-opt-" + activeIndex);
+    if(up) up.scrollIntoView({block:"nearest"});
+  } else if(e.key === "Enter"){
+    if(activeIndex >= 0 && items[activeIndex]){
+      e.preventDefault();
+      selectCourse(items[activeIndex]);
+      hoursEl.focus();
+    } else if(items.length === 1){
+      e.preventDefault();
+      selectCourse(items[0]);
+      hoursEl.focus();
+    }
+  }
+});
+list.addEventListener("click", function(e){
+  var btn = e.target.closest && e.target.closest("button[data-name]");
+  if(!btn) return;
+  selectCourse(btn.getAttribute("data-name"));
+  hoursEl.focus();
+});
+changeBtn.addEventListener("click", function(){
+  selectCourse("");
+  search.value = "";
+  search.focus();
+});
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  showStatus("");
+  if(document.getElementById("company").value){
+    showThanks();
+    return;
+  }
+  if(!validate()){
+    showStatus("Check the highlighted fields and try again.");
+    if(!selected) search.focus();
+    else hoursEl.focus();
+    return;
+  }
+  var payload = buildPayload();
+  submitBtn.disabled = true;
+  fetch(FORM_POST, {
+    method: "POST",
+    mode: "no-cors",
+    body: payload
+  }).then(function(){
+    if(typeof window.sophiaTrack === "function") window.sophiaTrack("report-submit", "Report submit");
+    showThanks();
+  }).catch(function(){
+    submitBtn.disabled = false;
+    showStatus("The report could not be sent. Try again, or use the Google Form.");
+  });
+});
+
+window.SophiaReport = {
+  entries: {course: ENTRY_COURSE, hours: ENTRY_HOURS, difficulty: ENTRY_DIFF},
+  postUrl: FORM_POST,
+  buildPayload: buildPayload,
+  courses: function(){ return courses.slice(); }
+};
+
+loadCourses();
+})();
+</script>
+</body>
+</html>

@@ -107,10 +107,6 @@ nav.views button:hover{color:var(--text)}
 .contactlink:hover{color:var(--text);text-decoration:none}
 .ratecta{background:var(--teal);color:#06282d;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .ratecta:hover{text-decoration:none;background:#3fc7da}
-.welcome{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);color:var(--text);font-size:13.5px}
-.welcome[hidden]{display:none}
-.welcome button{background:none;border:1px solid var(--border);color:var(--muted);font:600 13px var(--sans);border-radius:999px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
-
 .keycard{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:18px 0 0}
 .keycard>summary{list-style:none;cursor:pointer}
 .keycard>summary::-webkit-details-marker{display:none}
@@ -151,6 +147,9 @@ tbody tr{cursor:pointer}
 tbody tr:hover td{background:var(--panel2)}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
 td.name{white-space:normal;min-width:200px}
+td.hrs,th.hrs{white-space:normal}
+td.hrs .hrs,td.hrs .ratelink{white-space:normal}
+.plancompact{display:none}
 td.name .cn{font:600 14px var(--sans);color:var(--text)}
 td.name .cc{font:12px var(--mono);color:var(--muted)}
 .zero{color:var(--teal);font-weight:700}
@@ -320,6 +319,27 @@ td.planact{white-space:nowrap}
 .tablewrap{overflow-x:auto}
 @media (min-width:761px){
   .tablewrap{overflow:visible}
+  .card.tablecard table{width:100%;max-width:100%}
+  .card.tablecard thead th,.card.tablecard tbody td{padding:8px 6px}
+  .card.tablecard td.name{min-width:132px}
+  .card.tablecard td.hrs,.card.tablecard th.hrs{max-width:12.5em;line-height:1.35}
+  .card.tablecard .planbtn{padding:6px 8px;min-width:44px}
+  .card.tablecard .planfull{display:none}
+  .card.tablecard .plancompact{display:inline}
+  .card.tablecard .ratelink{min-width:0}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .card.tablecard thead th{letter-spacing:.03em;padding:8px 4px}
+  .card.tablecard tbody td{padding:8px 4px}
+  .card.tablecard td.name{min-width:112px}
+  .card.tablecard td.hrs,.card.tablecard th.hrs{max-width:9.5em}
+}
+@media (min-width:761px) and (max-width:820px){
+  .card.tablecard thead th{white-space:normal;letter-spacing:.02em;padding:7px 2px;line-height:1.25}
+  .card.tablecard tbody td{padding:8px 2px}
+  .card.tablecard td.name{min-width:100px}
+  .card.tablecard td.hrs,.card.tablecard th.hrs{max-width:8em}
+  .card.tablecard .planbtn{padding:6px 6px}
 }
 @media (max-width:760px){
   header.site{background:var(--base)}
@@ -339,10 +359,9 @@ td.planact{white-space:nowrap}
   .phonesort{display:flex}
   .keycard{padding:10px 14px;margin-top:12px}
   .keygrid{gap:8px 16px}
-  .welcome{margin-top:8px;padding:6px 10px}
 }
 @media print{
-  body.print-plan header.site, body.print-plan footer.site, body.print-plan .welcome,
+  body.print-plan header.site, body.print-plan footer.site,
   body.print-plan .controls, body.print-plan .planpick, body.print-plan .planbtns,
   body.print-plan .planbanner, body.print-plan nav.views, body.print-plan .ratecta,
   body.print-plan #viewTable, body.print-plan #viewTiers, body.print-plan #viewSchool,
@@ -374,16 +393,12 @@ td.planact{white-space:nowrap}
         <button id="tabPlan" type="button">Planner</button>
         <button id="tabAbout" type="button">About</button>
       </nav>
-      <a class="ratecta" id="rateTop" href="#" target="_blank" rel="noopener">Report your hours</a>
+      <a class="ratecta" id="rateTop" href="/report/">Report your hours</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="welcome" id="welcome" hidden>
-    <span>Search a course, pick your school, or build a plan.</span>
-    <button type="button" id="welcomeDismiss" aria-label="Dismiss welcome hint">Dismiss</button>
-  </div>
   <div class="notice" id="notice"></div>
 
   <section id="viewTable">
@@ -418,7 +433,7 @@ td.planact{white-space:nowrap}
           <th data-k="milestones" class="num">Milestones</th>
           <th data-k="standalone_final" class="hideM">Final</th>
           <th data-k="transfer_partners" class="num">Partners</th>
-          <th data-k="_hrs" class="num" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
+          <th data-k="_hrs" class="num hrs" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
           <th class="hideM"></th>
           <th></th>
         </tr></thead>
@@ -443,7 +458,7 @@ td.planact{white-space:nowrap}
           <th data-k="activities" class="num">Activities</th>
           <th data-k="touchstones" class="num">Touchstones</th>
           <th data-k="transfer_partners" class="num">Partners</th>
-          <th data-k="_hrs" class="num" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
+          <th data-k="_hrs" class="num hrs" title="community median hours · difficulty (1 = easiest, 5 = hardest)">Hours · Diff</th>
           <th class="hideM"></th>
           <th></th>
         </tr></thead>
@@ -539,6 +554,8 @@ td.planact{white-space:nowrap}
   </div>
 </footer>
 
+<script src="/events.js" defer></script>
+<script src="/welcome.js" defer></script>
 <script data-goatcounter="https://sophiaidx.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 <script>
@@ -546,8 +563,8 @@ td.planact{white-space:nowrap}
 "use strict";
 var SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQWk2WkdOm6rwGEu85ROKxZ_hd6q8UJpKU-zvIht4X4m2jQeHs48BvSMkuu6pD3jeTeQkvErHSXImA1/pub?single=true&output=csv&gid=";
 var RATINGS_GID = "170033960"; /* course facts now live in data/*.csv (git); the Sheet only serves Form-driven ratings */
-var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeCgZEcIdpkciqUYulAbGvjPtCQ7eZiilw6thPO6y2yecaghw/viewform";
-var PREFILL = FORM + "?usp=pp_url&entry.850100469=";
+var FORM = "/report/";
+var PREFILL = FORM + "?course=";
 var LOWQ = 54; // bottom-quintile partner warning threshold
 
 var S = {courses:[],labs:[],ratings:{},sortK:"course_name",sortDir:1,labSortK:"course_name",labSortDir:1,cached:null,changelog:null,plan:[],savedPlan:[],savedSchool:"",targetSchool:"",sharedPlan:null,urlReady:false,view:"table",ace:null,touchstones:null};
@@ -673,7 +690,7 @@ function hoursCell(name){
     var nLabel = g.n===1 ? '1 report, early estimate' : 'n='+g.n;
     return '<span class="'+cls+'">'+g.h+'h'+diff+' <span style="color:var(--muted)">('+nLabel+')</span></span>';
   }
-  return '<a class="ratelink" href="'+PREFILL+encodeURIComponent(name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">No reports yet — be the first</a>';
+  return '<a class="ratelink" href="'+PREFILL+encodeURIComponent(name)+'" onclick="event.stopPropagation()">No reports yet — be the first</a>';
 }
 function partnersCell(v){
   var n=num(v);
@@ -700,10 +717,15 @@ function planHas(code){
   var c=String(code||"").toUpperCase();
   return S.plan.some(function(x){return String(x).toUpperCase()===c;});
 }
-function planBtn(r){
+function planBtn(r, compact){
   if(!r || !r.course_code) return "";
   var on=planHas(r.course_code);
-  return '<button type="button" class="planbtn'+(on?" on":"")+'" data-plan="'+esc(r.course_code)+'">'+(on?"In plan":"Add to plan")+'</button>';
+  var full=on?"In plan":"Add to plan";
+  var short=on?"In plan":"+ Plan";
+  var label=compact
+    ? '<span class="planfull">'+full+'</span><span class="plancompact">'+short+'</span>'
+    : full;
+  return '<button type="button" class="planbtn'+(on?" on":"")+'" data-plan="'+esc(r.course_code)+'" aria-label="'+full+'">'+label+'</button>';
 }
 
 /* ---------- table rendering ---------- */
@@ -757,9 +779,9 @@ function render(){
       '<td class="num" data-l="Milestones">'+esc(r.milestones)+'</td>'+
       '<td class="hideM" data-l="Separate final">'+esc(r.standalone_final)+'</td>'+
       '<td class="num" data-l="Partners">'+partnersCell(r.transfer_partners)+'</td>'+
-      '<td class="num" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
-      '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">rate</a></td>'+
-      '<td class="planact" data-l="Plan">'+planBtn(r)+'</td>'+
+      '<td class="num hrs" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
+      '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" onclick="event.stopPropagation()">rate</a></td>'+
+      '<td class="planact" data-l="Plan">'+planBtn(r, true)+'</td>'+
     '</tr>';
   }).join("");
   document.getElementById("rowCount").textContent=rows.length+" of "+S.courses.length+" courses";
@@ -767,6 +789,7 @@ function render(){
   renderLabs();
   syncSortHeads(document.querySelectorAll("#tblStd thead th"),S.sortK,S.sortDir);
   syncPhoneSort();
+  fitTableWraps();
 }
 function renderLabs(){
   var rows=sortRows(S.labs,S.labSortK,S.labSortDir);
@@ -778,9 +801,9 @@ function renderLabs(){
       '<td class="num" data-l="Activities">'+esc(r.activities)+'</td>'+
       '<td class="num" data-l="Touchstones">'+esc(r.touchstones)+'</td>'+
       '<td class="num" data-l="Partners">'+partnersCell(r.transfer_partners)+'</td>'+
-      '<td class="num" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
-      '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">rate</a></td>'+
-      '<td class="planact" data-l="Plan">'+planBtn(r)+'</td>'+
+      '<td class="num hrs" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
+      '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" onclick="event.stopPropagation()">rate</a></td>'+
+      '<td class="planact" data-l="Plan">'+planBtn(r, true)+'</td>'+
     '</tr>';
   }).join("");
   syncSortHeads(document.querySelectorAll("#tblLab thead th"),S.labSortK,S.labSortDir);
@@ -861,7 +884,7 @@ function openDetail(id){
   '<div class="d-body"><div class="d-grid">'+rows.map(function(x){return '<span class="lbl">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span>';}).join("")+'</div>'+
   (isLab(r)?'<p class="d-note">Labs are separate 1-credit enrollments designed to pair with the lecture course.</p>':'')+
   tsHtml+
-  '<div class="d-actions">'+planBtn(r)+pageLinks+'<a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
+  '<div class="d-actions">'+planBtn(r)+pageLinks+'<a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
   d.showModal();
 }
 document.addEventListener("click",function(e){
@@ -1244,6 +1267,10 @@ function renderSchool(){
     result.innerHTML = renderSchoolDetail(chosen);
     updateSchoolPlanBar(chosen);
     syncUrl();
+    if(chosen.slug && window.sophiaTrack && S._trackedSchool !== chosen.slug){
+      S._trackedSchool = chosen.slug;
+      window.sophiaTrack("school-picked/" + chosen.slug, "School picked");
+    }
     return;
   }
   updateSchoolPlanBar(null);
@@ -1286,6 +1313,13 @@ document.getElementById("schoolPick").addEventListener("click", function(e){
   if(!b) return;
   document.getElementById("schoolQ").value = b.getAttribute("data-school");
   renderSchool();
+  if(window.sophiaTrack && S.partners && S.partners.schools){
+    var picked=S.partners.schools.find(function(s){ return s.name===b.getAttribute("data-school"); });
+    if(picked && picked.slug && S._trackedSchool !== picked.slug){
+      S._trackedSchool = picked.slug;
+      window.sophiaTrack("school-picked/" + picked.slug, "School picked");
+    }
+  }
 });
 function parseCourseList(raw){
   var seen={}, out=[], unknown=[];
@@ -1876,6 +1910,10 @@ document.getElementById("planSchoolPick").addEventListener("click", function(e){
   document.getElementById("planSchoolQ").value="";
   renderPlan();
   syncUrl();
+  if(window.sophiaTrack && S.partners && S.partners.schools){
+    var picked=S.partners.schools.find(function(s){ return s.name===b.getAttribute("data-plan-school"); });
+    if(picked && picked.slug) window.sophiaTrack("school-picked/" + picked.slug, "School picked");
+  }
 });
 document.getElementById("planSchoolSet").addEventListener("click", function(e){
   var b=e.target.closest && e.target.closest("#clearPlanSchool");
@@ -1913,20 +1951,6 @@ function revealSearchResults(){
     if(after<limit) window.scrollBy(0, after-limit);
   }
 }
-function setupWelcome(){
-  var box=document.getElementById("welcome");
-  var btn=document.getElementById("welcomeDismiss");
-  if(!box || !btn) return;
-  var key="sophiaindex.welcomeDismissed";
-  try{
-    if(localStorage.getItem(key)==="1"){ box.hidden=true; return; }
-  }catch(e){}
-  box.hidden=false;
-  btn.addEventListener("click", function(){
-    box.hidden=true;
-    try{ localStorage.setItem(key, "1"); }catch(e){}
-  });
-}
 document.addEventListener("keydown", function(e){
   if(e.key!=="/" || e.ctrlKey || e.metaKey || e.altKey) return;
   var t=e.target;
@@ -1937,12 +1961,24 @@ document.addEventListener("keydown", function(e){
   if(document.getElementById("viewTable").hidden) showView("tabTable");
   q.focus();
 });
-window.addEventListener("resize", setHeaderHeight);
+function fitTableWraps(){
+  var phone=window.matchMedia("(max-width:760px)").matches;
+  document.querySelectorAll(".tablewrap").forEach(function(wrap){
+    wrap.style.overflowX = "";
+    if(phone) return;
+    wrap.style.overflowX = "visible";
+    if(wrap.scrollWidth > wrap.clientWidth + 1) wrap.style.overflowX = "auto";
+  });
+}
+window.addEventListener("resize", function(){
+  setHeaderHeight();
+  fitTableWraps();
+});
 function boot(){
   if(booted) return;
   booted=true;
   setHeaderHeight();
-  setupWelcome();
+  fitTableWraps();
   if(window.matchMedia("(max-width:760px)").matches){
     var key=document.getElementById("keycard");
     if(key) key.open=false;

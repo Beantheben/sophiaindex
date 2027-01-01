@@ -16,9 +16,10 @@ The page is vanilla HTML, CSS, and JavaScript. There is no build step. GitHub Pa
 | `courses/<slug>/index.html` | One static page per course. Rewritten by `scripts/generate_course_pages.py` whenever the CSVs or partner file change. Commit the HTML; GitHub Pages does not build it |
 | `schools/<slug>/index.html` | One static page per partner school, plus `/schools/` for side-by-side comparison. Regenerated with the course pages |
 | `no-touchstones/index.html` | Static list of current 0-touchstone courses, dated from `data/verified.txt` |
+| `report/index.html` | On-site hours report. Course names come from the CSVs; answers post to the existing Google Form |
 | `llms.txt` | Plain-text summary of the site for AI and search tools. Regenerated with the course pages. Not listed in `sitemap.xml` |
 | `vendor/papaparse.min.js` | PapaParse 5.4.1, served from this repository |
-| `fonts/` | Self-hosted Inter and Space Grotesk files used by the privacy and terms pages |
+| `fonts/` | Self-hosted Inter and Space Grotesk files used by the privacy, terms, and report pages |
 | `data/ace.json` | ACE National Guide start and end dates, collected by `scripts/collect_ace.py`. A course ACE does not list is omitted |
 | `data/touchstones.json` | Touchstone titles, points, and descriptions copied from Sophia syllabus PDFs by `scripts/collect_touchstones.py` |
 | `data/verified.txt` | Date of the last successful check against sophia.org. The header prefers this over per-row dates |

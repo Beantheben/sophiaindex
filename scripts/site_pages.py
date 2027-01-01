@@ -172,6 +172,8 @@ def chrome(title, description, url, body, extra_head=""):
     <div>sophiaindex.org · free, no signup, no ads · not affiliated with Sophia Learning</div>
   </div>
 </footer>
+<script src="/events.js" defer></script>
+<script src="/welcome.js" defer></script>
 <script data-goatcounter="https://sophiaidx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
