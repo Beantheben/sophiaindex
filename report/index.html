@@ -211,6 +211,8 @@ footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44p
     <div>sophiaindex.org · free, no signup, no ads · not affiliated with Sophia Learning</div>
   </div>
 </footer>
+<script src="/events.js" defer></script>
+<script src="/welcome.js" defer></script>
 <script data-goatcounter="https://sophiaidx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function(){
@@ -476,6 +478,7 @@ form.addEventListener("submit", function(e){
     mode: "no-cors",
     body: payload
   }).then(function(){
+    if(typeof window.sophiaTrack === "function") window.sophiaTrack("report-submit", "Report submit");
     showThanks();
   }).catch(function(){
     submitBtn.disabled = false;

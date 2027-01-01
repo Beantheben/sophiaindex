@@ -107,10 +107,6 @@ nav.views button:hover{color:var(--text)}
 .contactlink:hover{color:var(--text);text-decoration:none}
 .ratecta{background:var(--teal);color:#06282d;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .ratecta:hover{text-decoration:none;background:#3fc7da}
-.welcome{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);color:var(--text);font-size:13.5px}
-.welcome[hidden]{display:none}
-.welcome button{background:none;border:1px solid var(--border);color:var(--muted);font:600 13px var(--sans);border-radius:999px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
-
 .keycard{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:18px 0 0}
 .keycard>summary{list-style:none;cursor:pointer}
 .keycard>summary::-webkit-details-marker{display:none}
@@ -363,10 +359,9 @@ td.planact{white-space:nowrap}
   .phonesort{display:flex}
   .keycard{padding:10px 14px;margin-top:12px}
   .keygrid{gap:8px 16px}
-  .welcome{margin-top:8px;padding:6px 10px}
 }
 @media print{
-  body.print-plan header.site, body.print-plan footer.site, body.print-plan .welcome,
+  body.print-plan header.site, body.print-plan footer.site,
   body.print-plan .controls, body.print-plan .planpick, body.print-plan .planbtns,
   body.print-plan .planbanner, body.print-plan nav.views, body.print-plan .ratecta,
   body.print-plan #viewTable, body.print-plan #viewTiers, body.print-plan #viewSchool,
@@ -404,10 +399,6 @@ td.planact{white-space:nowrap}
 </header>
 
 <main class="wrap">
-  <div class="welcome" id="welcome" hidden>
-    <span>Search a course, pick your school, or build a plan.</span>
-    <button type="button" id="welcomeDismiss" aria-label="Dismiss welcome hint">Dismiss</button>
-  </div>
   <div class="notice" id="notice"></div>
 
   <section id="viewTable">
@@ -563,6 +554,8 @@ td.planact{white-space:nowrap}
   </div>
 </footer>
 
+<script src="/events.js" defer></script>
+<script src="/welcome.js" defer></script>
 <script data-goatcounter="https://sophiaidx.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 <script>
@@ -1274,6 +1267,10 @@ function renderSchool(){
     result.innerHTML = renderSchoolDetail(chosen);
     updateSchoolPlanBar(chosen);
     syncUrl();
+    if(chosen.slug && window.sophiaTrack && S._trackedSchool !== chosen.slug){
+      S._trackedSchool = chosen.slug;
+      window.sophiaTrack("school-picked/" + chosen.slug, "School picked");
+    }
     return;
   }
   updateSchoolPlanBar(null);
@@ -1316,6 +1313,13 @@ document.getElementById("schoolPick").addEventListener("click", function(e){
   if(!b) return;
   document.getElementById("schoolQ").value = b.getAttribute("data-school");
   renderSchool();
+  if(window.sophiaTrack && S.partners && S.partners.schools){
+    var picked=S.partners.schools.find(function(s){ return s.name===b.getAttribute("data-school"); });
+    if(picked && picked.slug && S._trackedSchool !== picked.slug){
+      S._trackedSchool = picked.slug;
+      window.sophiaTrack("school-picked/" + picked.slug, "School picked");
+    }
+  }
 });
 function parseCourseList(raw){
   var seen={}, out=[], unknown=[];
@@ -1906,6 +1910,10 @@ document.getElementById("planSchoolPick").addEventListener("click", function(e){
   document.getElementById("planSchoolQ").value="";
   renderPlan();
   syncUrl();
+  if(window.sophiaTrack && S.partners && S.partners.schools){
+    var picked=S.partners.schools.find(function(s){ return s.name===b.getAttribute("data-plan-school"); });
+    if(picked && picked.slug) window.sophiaTrack("school-picked/" + picked.slug, "School picked");
+  }
 });
 document.getElementById("planSchoolSet").addEventListener("click", function(e){
   var b=e.target.closest && e.target.closest("#clearPlanSchool");
@@ -1943,20 +1951,6 @@ function revealSearchResults(){
     if(after<limit) window.scrollBy(0, after-limit);
   }
 }
-function setupWelcome(){
-  var box=document.getElementById("welcome");
-  var btn=document.getElementById("welcomeDismiss");
-  if(!box || !btn) return;
-  var key="sophiaindex.welcomeDismissed";
-  try{
-    if(localStorage.getItem(key)==="1"){ box.hidden=true; return; }
-  }catch(e){}
-  box.hidden=false;
-  btn.addEventListener("click", function(){
-    box.hidden=true;
-    try{ localStorage.setItem(key, "1"); }catch(e){}
-  });
-}
 document.addEventListener("keydown", function(e){
   if(e.key!=="/" || e.ctrlKey || e.metaKey || e.altKey) return;
   var t=e.target;
@@ -1985,7 +1979,6 @@ function boot(){
   booted=true;
   setHeaderHeight();
   fitTableWraps();
-  setupWelcome();
   if(window.matchMedia("(max-width:760px)").matches){
     var key=document.getElementById("keycard");
     if(key) key.open=false;
