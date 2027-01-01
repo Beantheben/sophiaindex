@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
 <title>Sophia Index — every Sophia course, counted</title>
 <meta name="description" content="Exact challenge, touchstone, and milestone counts for every Sophia course — which need no writing, how many schools accept each, and community-reported hours.">
 <link rel="canonical" href="https://sophiaindex.org/">
@@ -73,9 +73,7 @@
 <meta property="og:image" content="https://sophiaindex.org/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"
-        integrity="sha384-D/t0ZMqQW31H3az8ktEiNb39wyKnS82iFY52QPACM+IjKW3jDUhyIgh2PApRqJZs"
-        crossorigin="anonymous" defer></script>
+<script src="vendor/papaparse.min.js" defer></script>
 <style>
 :root{
   --base:#191A1A; --panel:#202222; --panel2:#26292A; --border:#2D2F2F;
@@ -85,7 +83,7 @@
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{color-scheme:dark}
+html{color-scheme:dark;scroll-padding-top:7.5rem}
 body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -93,24 +91,31 @@ a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-header.site{position:sticky;top:0;z-index:20;background:rgba(25,26,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+header.site{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--border)}
 .hrow{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
 .wordmark{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text);margin:0;line-height:1.2}
 .wordmark .dot{color:var(--teal)}
 .meta{font:12px var(--mono);color:var(--muted)}
 .meta b{color:var(--text);font-weight:600}
+.hmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .spacer{flex:1}
 nav.views{display:flex;gap:4px}
-nav.views button{background:none;border:1px solid transparent;color:var(--muted);font:600 13px var(--sans);padding:7px 14px;border-radius:999px;cursor:pointer}
+nav.views button{background:none;border:1px solid transparent;color:var(--muted);font:600 13px var(--sans);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
 nav.views button.on{background:var(--panel);border-color:var(--border);color:var(--text)}
 nav.views button:hover{color:var(--text)}
-.contactlink{color:var(--muted);font:600 13px var(--sans);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.contactlink{color:var(--muted);font:600 13px var(--sans);padding:7px 12px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .contactlink:hover{color:var(--text);text-decoration:none}
-.ratecta{background:var(--teal);color:#06282d;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.ratecta{background:var(--teal);color:#06282d;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .ratecta:hover{text-decoration:none;background:#3fc7da}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);color:var(--text);font-size:13.5px}
+.welcome[hidden]{display:none}
+.welcome button{background:none;border:1px solid var(--border);color:var(--muted);font:600 13px var(--sans);border-radius:999px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
 
 .keycard{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:18px 0 0}
+.keycard>summary{list-style:none;cursor:pointer}
+.keycard>summary::-webkit-details-marker{display:none}
 .keycard h2{margin:0 0 12px;font-size:16px;letter-spacing:-.01em}
+.keycard:not([open]) h2{margin:0}
 .keygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:13.5px;color:var(--muted)}
 .keygrid .k{display:flex;align-items:center;gap:10px}
 .keygrid svg{flex:none}
@@ -123,19 +128,20 @@ nav.views button:hover{color:var(--text)}
 .notice.show{display:block}
 
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
-.controls input[type=search],.controls select{background:var(--panel);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px}
+.controls input[type=search],.controls select{background:var(--panel);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;min-height:44px}
 .controls input[type=search]{min-width:200px;flex:1;max-width:340px}
-.toggle{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);cursor:pointer;user-select:none;background:var(--panel);border:1px solid var(--border);padding:8px 12px;border-radius:999px}
+.toggle{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);cursor:pointer;user-select:none;background:var(--panel);border:1px solid var(--border);padding:8px 12px;border-radius:999px;min-height:44px}
 .toggle input{accent-color:var(--teal)}
 .toggle.on{color:var(--teal);border-color:var(--teal-dim)}
 .count{font:12px var(--mono);color:var(--muted);margin-left:auto}
 
 .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:22px}
+.card.tablecard{overflow:visible}
 .card h2{font-size:15px;margin:0;padding:13px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .card h2 .sub{font:12px var(--mono);color:var(--muted);font-weight:400}
 
 table{width:100%;border-collapse:collapse;font:13.5px var(--mono)}
-thead th{position:sticky;top:0;background:var(--panel2);color:var(--muted);font:600 11.5px var(--sans);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none}
+thead th{position:sticky;top:var(--header-h, 64px);z-index:4;background:var(--panel2);color:var(--muted);font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none}
 thead th.num{text-align:right}
 thead th[aria-sort]:not([aria-sort=none])::after{content:" ↑";color:var(--teal)}
 thead th[aria-sort=descending]::after{content:" ↓";color:var(--teal)}
@@ -146,16 +152,18 @@ tbody tr:hover td{background:var(--panel2)}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
 td.name{white-space:normal;min-width:200px}
 td.name .cn{font:600 14px var(--sans);color:var(--text)}
-td.name .cc{font:11px var(--mono);color:var(--muted)}
+td.name .cc{font:12px var(--mono);color:var(--muted)}
 .zero{color:var(--teal);font-weight:700}
 .warn{color:var(--amber);font-weight:700}
-.pill{display:inline-block;font:600 10.5px var(--sans);letter-spacing:.04em;padding:2px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted);vertical-align:1px}
+.pill{display:inline-block;font:600 12px var(--sans);letter-spacing:.04em;padding:2px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted);vertical-align:1px}
 .pill.kc{border-color:var(--teal-dim);color:var(--teal)}
 .pill.retired{border-color:var(--amber);color:var(--amber)}
 .hrs{color:var(--text)}
 .hrs.dim{color:var(--muted);font-style:italic}
-.ratelink{color:var(--teal);font:600 12px var(--sans)}
+.ratelink{color:var(--teal);font:600 12px var(--sans);display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .emptycell{color:var(--muted)}
+.phonesort{display:none;align-items:center;gap:8px;margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.phonesort select{flex:1;background:var(--panel);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;min-height:44px}
 
 .labsnote{padding:10px 16px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border)}
 .labsnote b{color:var(--text)}
@@ -166,13 +174,13 @@ td.name .cc{font:11px var(--mono);color:var(--muted)}
 .tierboard h3{margin:0;font-size:18px;letter-spacing:-.01em}
 .tier{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--border)}
 .tier .grade{font:800 26px var(--sans);letter-spacing:-.02em;line-height:1.1}
-.tier .grade small{display:block;font:600 10.5px var(--sans);color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.tier .grade small{display:block;font:600 12px var(--sans);color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
 .tier.s .grade{color:var(--teal)} .tier.d .grade{color:var(--amber)}
 .tier .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:12.5px var(--mono);background:var(--panel2);border:1px solid var(--border);padding:4px 9px;border-radius:8px;color:var(--text);cursor:pointer}
+.chip{font:12.5px var(--mono);background:var(--panel2);border:1px solid var(--border);padding:4px 9px;border-radius:8px;color:var(--text);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .chip:hover{border-color:var(--teal-dim)}
 .chip .cr{color:var(--muted)}
-.tb-foot{font:11.5px var(--mono);color:var(--muted);padding:14px 0 10px;border-top:1px solid var(--border);margin-top:6px}
+.tb-foot{font:12px var(--mono);color:var(--muted);padding:14px 0 10px;border-top:1px solid var(--border);margin-top:6px}
 
 /* detail */
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:16px;max-width:520px;width:calc(100% - 32px);padding:0}
@@ -185,7 +193,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .d-grid .lbl{color:var(--muted);font:12px var(--sans)}
 .d-note{margin-top:14px;font-size:13px;color:var(--muted)}
 .d-actions{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
-.d-actions .close,.d-actions a.page{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer}
+.d-actions .close,.d-actions a.page,.d-head .close{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer;min-height:44px}
 .d-actions a.page:hover{text-decoration:none;border-color:var(--teal-dim)}
 .schoolprose{max-width:none}
 #schoolPick button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:10px;margin:0 0 6px;cursor:pointer}
@@ -218,7 +226,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
   tbody tr{border-bottom:1px solid var(--border);padding:11px 14px}
   tbody td{border:none;padding:1px 0;white-space:normal}
   td.num{text-align:left}
-  td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font:11px var(--sans)}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font:12px var(--sans)}
   td.name::before{content:none}
   .mrow{display:flex;gap:14px;flex-wrap:wrap;font:12.5px var(--mono);color:var(--muted);margin-top:3px}
   .controls input[type=search]{max-width:none}
@@ -226,7 +234,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
 }
 
 /* ---------- updates dialog ---------- */
-.updbtn{background:none;border:1px solid var(--border);color:var(--muted);font:600 12px var(--sans);padding:5px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.updbtn{background:none;border:1px solid var(--border);color:var(--muted);font:600 12px var(--sans);padding:5px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .updbtn:hover{color:var(--text);border-color:var(--teal-dim)}
 .updbtn .dotnew{width:6px;height:6px;border-radius:50%;background:var(--teal);display:none;flex:none}
 .updbtn.fresh .dotnew{display:block}
@@ -252,18 +260,22 @@ footer.site .sep{margin:0 8px;opacity:.5}
 .u-arrow{color:var(--muted);margin:0 4px}
 .u-up{color:var(--amber)}
 .u-down{color:var(--teal)}
-.u-tag{font:600 10px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--teal-dim);color:var(--teal);white-space:nowrap}
+.u-tag{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--teal-dim);color:var(--teal);white-space:nowrap}
 .u-tag.rm{border-color:#7a4a4a;color:#c98b8b}
 .u-empty{color:var(--muted);font-size:13.5px;padding:16px 0;line-height:1.55}
-.u-foot{padding:12px 20px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);line-height:1.5}
+.u-foot{padding:12px 20px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.5}
+.u-close{margin-left:auto}
+.d-head{display:flex;flex-direction:column}
+.d-head .d-top{display:flex;align-items:flex-start;gap:10px}
+.d-head .d-top h3{flex:1}
 
 /* share + planner */
-.copybtn,.planbtn,.iconbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);font:600 13px var(--sans);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:40px}
+.copybtn,.planbtn,.iconbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);font:600 13px var(--sans);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:44px}
 .copybtn:hover,.planbtn:hover,.iconbtn:hover{border-color:var(--teal-dim);color:var(--teal)}
 .copybtn.ok,.planbtn.ok{border-color:var(--teal);color:var(--teal)}
-.planbtn{padding:6px 10px;min-height:36px;font-size:12px;white-space:nowrap}
+.planbtn{padding:6px 10px;min-height:44px;font-size:12px;white-space:nowrap}
 .planbtn.on{border-color:var(--teal-dim);color:var(--teal)}
-.iconbtn{min-width:40px;padding:6px 10px}
+.iconbtn{min-width:44px;padding:6px 10px}
 .iconbtn:disabled{opacity:.35;cursor:default}
 td.planact{white-space:nowrap}
 .planwrap{padding:18px 16px 20px}
@@ -275,9 +287,9 @@ td.planact{white-space:nowrap}
 .planbanner .planacts{display:flex;gap:8px;flex-wrap:wrap}
 .planstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:0 0 14px}
 .planstat{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
-.planstat .lbl{display:block;color:var(--muted);font:11.5px var(--sans)}
+.planstat .lbl{display:block;color:var(--muted);font:12px var(--sans)}
 .planstat .val{font:600 18px var(--mono);font-variant-numeric:tabular-nums}
-.planstat .sub{display:block;margin-top:3px;color:var(--muted);font:11.5px var(--sans);line-height:1.4}
+.planstat .sub{display:block;margin-top:3px;color:var(--muted);font:12px var(--sans);line-height:1.4}
 .plannote{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;color:#c9cbc9;font-size:13.5px;line-height:1.55}
 .plannote b{color:var(--text)}
 .planlist{list-style:none;margin:0;padding:0}
@@ -285,14 +297,14 @@ td.planact{white-space:nowrap}
 .planitem:first-child{border-top:none}
 .planmain{flex:1;min-width:0}
 .planmain .cn{font:600 14px var(--sans)}
-.planmain .cc{font:11.5px var(--mono);color:var(--muted);margin-top:2px}
+.planmain .cc{font:12px var(--mono);color:var(--muted);margin-top:2px}
 .planmeta{font:12px var(--mono);color:var(--muted);margin-top:4px}
 .planbtns{display:flex;gap:6px;flex-wrap:wrap;flex:none}
 .planempty{color:var(--muted);font-size:13.5px;padding:8px 0 4px;line-height:1.55}
 .planpick{margin-top:8px}
 .planpick button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:10px 12px;border-radius:10px;margin:0 0 6px;cursor:pointer;min-height:44px}
 .planpick button:hover{border-color:var(--teal-dim)}
-.planpick .cc{display:block;font:11.5px var(--mono);color:var(--muted);margin-top:2px}
+.planpick .cc{display:block;font:12px var(--mono);color:var(--muted);margin-top:2px}
 .slist li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .slist .planbtn{flex:none}
 .schoolplanbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
@@ -305,12 +317,40 @@ td.planact{white-space:nowrap}
 .planschool .lbl{display:block;font:600 13px var(--sans);margin:0 0 8px}
 .planschoolset{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
 .planschoolset b{font-weight:600}
+.tablewrap{overflow-x:auto}
+@media (min-width:761px){
+  .tablewrap{overflow:visible}
+}
 @media (max-width:760px){
-  .controls .copybtn{width:100%}
+  header.site{background:var(--base)}
+  .hrow{gap:6px 8px;padding:6px 0}
+  .wordmark{font-size:17px}
+  .hmeta{flex:1;flex-wrap:nowrap;gap:6px;justify-content:flex-end}
+  .hoursline,.spacer{display:none}
+  .ratecta{padding:6px 10px;font-size:12px}
+  .controls{margin:12px 0 8px;gap:8px}
+  .controls .copybtn{width:auto}
+  .controls input[type=search]{flex:1 1 100%;max-width:none}
   .planitem{flex-direction:column}
   .planbtns{width:100%}
   .planbtns .iconbtn,.planbtns .planbtn{flex:1}
-  nav.views{flex-wrap:wrap}
+  nav.views{flex-wrap:nowrap;overflow-x:auto;width:calc(100% - 150px);-webkit-overflow-scrolling:touch}
+  nav.views button{flex:none;padding:7px 10px}
+  .phonesort{display:flex}
+  .keycard{padding:10px 14px;margin-top:12px}
+  .keygrid{gap:8px 16px}
+  .welcome{margin-top:8px;padding:6px 10px}
+}
+@media print{
+  body.print-plan header.site, body.print-plan footer.site, body.print-plan .welcome,
+  body.print-plan .controls, body.print-plan .planpick, body.print-plan .planbtns,
+  body.print-plan .planbanner, body.print-plan nav.views, body.print-plan .ratecta,
+  body.print-plan #viewTable, body.print-plan #viewTiers, body.print-plan #viewSchool,
+  body.print-plan #viewAbout, body.print-plan dialog{display:none!important}
+  body.print-plan, body.print-plan .card, body.print-plan .planstat{background:#fff;color:#111}
+  body.print-plan a{color:#111}
+  body.print-plan #viewPlan{display:block!important}
+  body.print-plan .planwrap{padding:0}
 }
 </style>
 </head>
@@ -320,11 +360,13 @@ td.planact{white-space:nowrap}
   <div class="wrap">
     <div class="hrow">
       <h1 class="wordmark">sophia<span class="dot">·</span>index</h1>
-      <span class="meta">verified <b id="mVerified">—</b></span>
-      <button id="btnUpdates" class="updbtn" type="button" aria-haspopup="dialog"><span class="dotnew"></span>Updates</button>
-      <span class="meta">community hours: <b id="mReported">—</b> courses reported</span>
+      <div class="hmeta">
+        <button id="btnUpdates" class="updbtn" type="button" aria-haspopup="dialog"><span class="dotnew"></span>Updates</button>
+        <span class="meta">verified <b id="mVerified">—</b></span>
+        <a class="contactlink" href="mailto:sophiaindexinfo@gmail.com">Contact</a>
+      </div>
+      <span class="meta hoursline">community hours: <b id="mReported">—</b> courses reported</span>
       <span class="spacer"></span>
-     <a class="contactlink" href="mailto:sophiaindexinfo@gmail.com">Contact</a>
       <nav class="views" aria-label="Views">
         <button id="tabTable" class="on" type="button">Courses</button>
         <button id="tabTiers" type="button">Writing tiers</button>
@@ -338,14 +380,18 @@ td.planact{white-space:nowrap}
 </header>
 
 <main class="wrap">
+  <div class="welcome" id="welcome" hidden>
+    <span>Search a course, pick your school, or build a plan.</span>
+    <button type="button" id="welcomeDismiss" aria-label="Dismiss welcome hint">Dismiss</button>
+  </div>
   <div class="notice" id="notice"></div>
 
   <section id="viewTable">
-    <div class="keycard">
-      <h2>Assessment types</h2>
+    <details class="keycard" id="keycard" open>
+      <summary><h2>Assessment types</h2></summary>
       <div class="keygrid" id="keystrip"></div>
       <div class="keyscale"><b>Hours</b> = community median · <b>Difficulty</b> = community median on a 1–5 scale, where <b>1 = easiest</b> and <b>5 = hardest</b> · <code style="font-family:var(--mono)">n</code> = number of reports (faded until n ≥ 3)</div>
-    </div>
+    </details>
     <div class="controls">
       <input type="search" id="q" placeholder="Search courses…" aria-label="Search courses">
       <select id="fCat" aria-label="Filter by category"><option value="">All categories</option></select>
@@ -355,9 +401,13 @@ td.planact{white-space:nowrap}
       <span class="count" id="rowCount"></span>
     </div>
 
-    <div class="card">
+    <div class="phonesort">
+      <label for="phoneSort">Sort by</label>
+      <select id="phoneSort" aria-label="Sort courses"></select>
+    </div>
+    <div class="card tablecard">
       <h2>Courses <span class="sub" id="stdCount"></span></h2>
-      <div style="overflow-x:auto">
+      <div class="tablewrap">
       <table id="tblStd" aria-label="Standard Sophia courses">
         <thead><tr>
           <th data-k="course_name">Course</th>
@@ -377,10 +427,14 @@ td.planact{white-space:nowrap}
       </div>
     </div>
 
-    <div class="card">
+    <div class="card tablecard">
       <h2>Labs <span class="sub">different format — no exams</span></h2>
       <div class="labsnote">All 5 labs are <b>1 credit, pass/fail, and have no milestones or final exam</b> — just lessons, activities, and 2 touchstones each. Each is a separate enrollment, designed to pair with its lecture course.</div>
-      <div style="overflow-x:auto">
+      <div class="phonesort">
+        <label for="phoneLabSort">Sort by</label>
+        <select id="phoneLabSort" aria-label="Sort labs"></select>
+      </div>
+      <div class="tablewrap">
       <table id="tblLab" aria-label="Sophia lab courses">
         <thead><tr>
           <th data-k="course_name">Lab</th>
@@ -443,6 +497,8 @@ td.planact{white-space:nowrap}
         <div class="controls" style="margin-top:0">
           <input type="search" id="planQ" placeholder="Add a course by name or code…" aria-label="Add a course to the planner" autocomplete="off">
           <button type="button" class="copybtn" id="copyPlan">Copy plan link</button>
+          <button type="button" class="copybtn" id="printPlan">Print plan</button>
+          <button type="button" class="copybtn" id="csvPlan">Download CSV</button>
           <button type="button" class="copybtn" id="clearPlan">Clear plan</button>
         </div>
         <div class="planpick" id="planPick"></div>
@@ -574,6 +630,7 @@ function applyData(courses,labs,ratings){
   applyFiltersFromUrl();
   resolvePlansAfterData();
   render(); renderTiers(); renderUpdates(); renderPlan();
+  setHeaderHeight();
   if(S.partners && !document.getElementById("viewSchool").hidden) renderSchool();
   if(S.targetSchool) ensureSchool();
   S.urlReady = true;
@@ -613,9 +670,10 @@ function hoursCell(name){
   if(g&&g.n>0&&!isNaN(g.h)){
     var cls = g.n<3?"hrs dim":"hrs";
     var diff = (!isNaN(g.d)&&g.d>0) ? ' · <span title="community difficulty, 1 = easiest, 5 = hardest">'+g.d+'/5</span>' : '';
-    return '<span class="'+cls+'">'+g.h+'h'+diff+' <span style="color:var(--muted)">(n='+g.n+')</span></span>';
+    var nLabel = g.n===1 ? '1 report, early estimate' : 'n='+g.n;
+    return '<span class="'+cls+'">'+g.h+'h'+diff+' <span style="color:var(--muted)">('+nLabel+')</span></span>';
   }
-  return '<a class="ratelink" href="'+PREFILL+encodeURIComponent(name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">— rate</a>';
+  return '<a class="ratelink" href="'+PREFILL+encodeURIComponent(name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">No reports yet — be the first</a>';
 }
 function partnersCell(v){
   var n=num(v);
@@ -708,6 +766,7 @@ function render(){
   document.getElementById("stdCount").textContent=S.courses.length+" standard courses";
   renderLabs();
   syncSortHeads(document.querySelectorAll("#tblStd thead th"),S.sortK,S.sortDir);
+  syncPhoneSort();
 }
 function renderLabs(){
   var rows=sortRows(S.labs,S.labSortK,S.labSortDir);
@@ -725,6 +784,7 @@ function renderLabs(){
     '</tr>';
   }).join("");
   syncSortHeads(document.querySelectorAll("#tblLab thead th"),S.labSortK,S.labSortDir);
+  syncPhoneSort();
 }
 function syncSortHeads(ths,k,dir){
   ths.forEach(function(th){
@@ -784,8 +844,8 @@ function openDetail(id){
   } else {
     rows=[["Credits",r.credits],["Category",r.category],["Units",r.units],["Challenges",r.challenges],["Touchstones",r.touchstones],["Knowledge checks",r.knowledge_checks||"0"],["Milestones (incl. final)",r.milestones],["Separate final",r.standalone_final],["Pass threshold",r.pass_threshold+"%"],["Transfer partners",num(r.transfer_partners)<0?"unverified":r.transfer_partners]];
   }
-  rows.push(["Community hours", g&&g.n>0 ? g.h+"h median (n="+g.n+")" : "no reports yet"]);
-  if(g&&g.n>0&&!isNaN(g.d)) rows.push(["Community difficulty", g.d+" / 5  (1 = easiest, 5 = hardest)"]);
+  rows.push(["Community hours", g&&g.n>0 ? g.h+"h median ("+(g.n===1?"1 report, early estimate":"n="+g.n)+")" : "No reports yet — be the first"]);
+  if(g&&g.n>0&&!isNaN(g.d)) rows.push(["Community difficulty", g.d+" / 5  (1 = easiest, 5 = hardest)"+(g.n===1?" · 1 report, early estimate":"")]);
   var ace = S.ace && S.ace.courses ? S.ace.courses[r.ace_id] : null;
   if(ace && ace.start && ace.end) rows.push(["ACE validity", ace.start+" to "+ace.end]);
   var pair = pairFor(r);
@@ -885,7 +945,7 @@ Object.keys(tabs).forEach(function(id){
 });
 document.getElementById("jumpSchool").addEventListener("click",function(){ showView("tabSchool"); });
 ["q","fCat","fCr"].forEach(function(id){
-  document.getElementById(id).addEventListener("input",function(){ render(); syncUrl(); });
+  document.getElementById(id).addEventListener("input",function(){ render(); syncUrl(); revealSearchResults(); });
 });
 document.getElementById("cbZero").addEventListener("change",function(){
   document.getElementById("tZero").classList.toggle("on",this.checked); render(); syncUrl();
@@ -904,6 +964,67 @@ document.querySelectorAll("#tblLab thead th").forEach(function(th){
     renderLabs(); syncUrl();
   });
 });
+
+var PHONE_SORTS = [
+  ["course_name:1","Course A–Z"],
+  ["course_name:-1","Course Z–A"],
+  ["credits:1","Credits, low to high"],
+  ["credits:-1","Credits, high to low"],
+  ["challenges:1","Challenges, low to high"],
+  ["challenges:-1","Challenges, high to low"],
+  ["touchstones:1","Touchstones, low to high"],
+  ["touchstones:-1","Touchstones, high to low"],
+  ["milestones:1","Milestones, low to high"],
+  ["milestones:-1","Milestones, high to low"],
+  ["transfer_partners:1","Partners, low to high"],
+  ["transfer_partners:-1","Partners, high to low"],
+  ["_hrs:1","Hours, low to high"],
+  ["_hrs:-1","Hours, high to low"]
+];
+var PHONE_LAB_SORTS = [
+  ["course_name:1","Lab A–Z"],
+  ["course_name:-1","Lab Z–A"],
+  ["lessons:1","Lessons, low to high"],
+  ["lessons:-1","Lessons, high to low"],
+  ["activities:1","Activities, low to high"],
+  ["activities:-1","Activities, high to low"],
+  ["touchstones:1","Touchstones, low to high"],
+  ["touchstones:-1","Touchstones, high to low"],
+  ["transfer_partners:1","Partners, low to high"],
+  ["transfer_partners:-1","Partners, high to low"],
+  ["_hrs:1","Hours, low to high"],
+  ["_hrs:-1","Hours, high to low"]
+];
+function fillSortSelect(sel, options){
+  if(!sel || sel.options.length) return;
+  options.forEach(function(pair){
+    var o=document.createElement("option");
+    o.value=pair[0]; o.textContent=pair[1];
+    sel.appendChild(o);
+  });
+}
+function syncPhoneSort(){
+  var std=document.getElementById("phoneSort");
+  var lab=document.getElementById("phoneLabSort");
+  fillSortSelect(std, PHONE_SORTS);
+  fillSortSelect(lab, PHONE_LAB_SORTS);
+  if(std) std.value = S.sortK + ":" + S.sortDir;
+  if(lab) lab.value = S.labSortK + ":" + S.labSortDir;
+}
+function applyPhoneSort(sel, lab){
+  var parts=String(sel.value||"").split(":");
+  var k=parts[0], dir=parts[1]==="-1"?-1:1;
+  if(lab){
+    if(!LAB_SORT[k]) return;
+    S.labSortK=k; S.labSortDir=dir; renderLabs();
+  } else {
+    if(!STD_SORT[k]) return;
+    S.sortK=k; S.sortDir=dir; render();
+  }
+  syncUrl();
+}
+document.getElementById("phoneSort").addEventListener("change", function(){ applyPhoneSort(this, false); });
+document.getElementById("phoneLabSort").addEventListener("change", function(){ applyPhoneSort(this, true); });
 
 
 /* ---------- updates (Sophia change feed) ---------- */
@@ -999,6 +1120,8 @@ function renderUpdates(){
   html+='</div><div class="u-foot">Counts describe Sophia\u2019s current published course pages. '+
         'If you are already enrolled, your version may not have been updated. '+
         'Not affiliated with Sophia Learning.</div>';
+  html=html.replace('<div class="d-head"><h3>What Sophia changed</h3>',
+    '<div class="d-head"><div class="d-top"><h3>What Sophia changed</h3><button type="button" class="close u-close" id="updatesClose">Close</button></div>');
   d.innerHTML=html;
 
   btn.classList.toggle("todo", todo.length>0);
@@ -1014,7 +1137,7 @@ function loadUpdates(){
   }).catch(function(){
     S.changelog=null;
     document.getElementById("updates").innerHTML=
-      '<div class="d-head"><h3>What Sophia changed</h3></div>'+
+      '<div class="d-head"><div class="d-top"><h3>What Sophia changed</h3><button type="button" class="close u-close" id="updatesClose">Close</button></div></div>'+
       '<div class="u-body"><p class="u-empty">Change history isn\u2019t available right now.</p></div>';
   });
 }
@@ -1022,7 +1145,13 @@ document.getElementById("btnUpdates").addEventListener("click",function(){
   document.getElementById("updates").showModal();
 });
 document.getElementById("updates").addEventListener("click",function(e){
-  if(e.target===this) this.close();
+  if(e.target===this || (e.target.closest && e.target.closest("#updatesClose,.u-close"))) this.close();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    var u=document.getElementById("updates");
+    if(u.open) u.close();
+  }
 });
 
 /* ---------- school acceptance lookup ---------- */
@@ -1452,7 +1581,7 @@ function renderPlan(){
   }).join("");
   list.innerHTML=unknownHtml+rows.map(function(r,i){
     var g=hoursEstimate(r);
-    var hrs = g ? g.h+"h median (n="+g.n+")" : "no community hours yet";
+    var hrs = g ? g.h+"h median ("+(g.n===1?"1 report, early estimate":"n="+g.n)+")" : "no community hours yet";
     var bits = isLab(r)
       ? r.credits+" cr · lab · "+r.lessons+" lessons · "+r.activities+" activities · "+r.touchstones+" touchstones · "+hrs
       : r.credits+" cr · "+r.challenges+" challenges · "+r.touchstones+" touchstones · "+r.milestones+" milestones · "+hrs;
@@ -1577,7 +1706,7 @@ function syncUrl(){
     if(cr) p.set("cr", cr);
     if(zero) p.set("zero", "1");
     if(S.sortK && S.sortK!=="course_name") p.set("sort", S.sortK);
-    if(S.sortDir===-1) p.set("dir", "desc");
+      if(S.sortDir===-1) p.set("dir", "desc");
     if(S.labSortK && S.labSortK!=="course_name") p.set("lsort", S.labSortK);
     if(S.labSortDir===-1) p.set("ldir", "desc");
   }
@@ -1674,6 +1803,50 @@ document.getElementById("copyPlan").addEventListener("click", function(){
   syncUrl();
   copyText(location.origin + currentShareUrl(), this);
 });
+document.getElementById("printPlan").addEventListener("click", function(){
+  document.body.classList.add("print-plan");
+  window.print();
+});
+window.addEventListener("afterprint", function(){
+  document.body.classList.remove("print-plan");
+});
+function csvEscape(v){
+  var s=String(v==null?"":v);
+  if(/[",\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function downloadPlanCsv(){
+  var rows=planRows();
+  var header=["course_code","course_name","credits","category","challenges","touchstones","milestones","lessons","activities","community_median_hours","community_n","target_school","transfer_status"];
+  var lines=[header.join(",")];
+  rows.forEach(function(r){
+    var g=ratingOf(r.course_name);
+    var xfer=transferStatus(r);
+    lines.push([
+      r.course_code||"",
+      r.course_name||"",
+      r.credits||"",
+      isLab(r)?"Lab":(r.category||""),
+      isLab(r)?"":(r.challenges||""),
+      r.touchstones||"",
+      isLab(r)?"":(r.milestones||""),
+      isLab(r)?(r.lessons||""):"",
+      isLab(r)?(r.activities||""):"",
+      g&&g.n>0&&!isNaN(g.h)?g.h:"",
+      g&&g.n>0?g.n:"",
+      S.targetSchool||"",
+      xfer?xfer.text:""
+    ].map(csvEscape).join(","));
+  });
+  var blob=new Blob([lines.join("\n")+"\n"], {type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="sophia-index-plan.csv";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 0);
+}
+document.getElementById("csvPlan").addEventListener("click", downloadPlanCsv);
 document.getElementById("clearPlan").addEventListener("click", function(){
   clearCurrentPlan();
 });
@@ -1720,9 +1893,60 @@ window.addEventListener("popstate", function(){
 
 /* boot: wait for PapaParse (deferred), but never hang if the CDN fails */
 var booted=false;
+function setHeaderHeight(){
+  var header=document.querySelector("header.site");
+  if(!header) return;
+  document.documentElement.style.setProperty("--header-h", header.getBoundingClientRect().height+"px");
+}
+function revealSearchResults(){
+  if(window.innerWidth>760) return;
+  var q=document.getElementById("q").value.trim();
+  if(!q) return;
+  var row=document.querySelector("#tblStd tbody tr");
+  if(!row) return;
+  var header=document.querySelector("header.site");
+  var top=row.getBoundingClientRect().top;
+  var limit=header ? header.getBoundingClientRect().bottom+8 : 8;
+  if(top>window.innerHeight-48 || top<limit){
+    row.scrollIntoView({block:"nearest"});
+    var after=row.getBoundingClientRect().top;
+    if(after<limit) window.scrollBy(0, after-limit);
+  }
+}
+function setupWelcome(){
+  var box=document.getElementById("welcome");
+  var btn=document.getElementById("welcomeDismiss");
+  if(!box || !btn) return;
+  var key="sophiaindex.welcomeDismissed";
+  try{
+    if(localStorage.getItem(key)==="1"){ box.hidden=true; return; }
+  }catch(e){}
+  box.hidden=false;
+  btn.addEventListener("click", function(){
+    box.hidden=true;
+    try{ localStorage.setItem(key, "1"); }catch(e){}
+  });
+}
+document.addEventListener("keydown", function(e){
+  if(e.key!=="/" || e.ctrlKey || e.metaKey || e.altKey) return;
+  var t=e.target;
+  if(t && (t.closest && t.closest("input,textarea,select,[contenteditable=true]"))) return;
+  var q=document.getElementById("q");
+  if(!q) return;
+  e.preventDefault();
+  if(document.getElementById("viewTable").hidden) showView("tabTable");
+  q.focus();
+});
+window.addEventListener("resize", setHeaderHeight);
 function boot(){
   if(booted) return;
   booted=true;
+  setHeaderHeight();
+  setupWelcome();
+  if(window.matchMedia("(max-width:760px)").matches){
+    var key=document.getElementById("keycard");
+    if(key) key.open=false;
+  }
   bootPlanFromLocation();
   load();
   loadUpdates();

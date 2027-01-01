@@ -1,0 +1,36 @@
+# Sophia Index
+
+> Unofficial index of Sophia Learning courses. Not affiliated with Sophia Learning.
+
+Sophia Index (https://sophiaindex.org) lists challenge, milestone, touchstone, and credit counts for Sophia Learning courses, plus community-reported hours. It is independent and not affiliated with, endorsed by, or sponsored by Sophia Learning, LLC or Strategic Education, Inc.
+
+Last verified against sophia.org: 2026-12-31.
+
+## Key pages
+
+- Home / course table and planner: https://sophiaindex.org/
+- Partner school pages and comparison: https://sophiaindex.org/schools/
+- Courses with no touchstones: https://sophiaindex.org/no-touchstones/
+- Course pages: https://sophiaindex.org/courses/<slug>/ (example: https://sophiaindex.org/courses/business-law/)
+- School pages: https://sophiaindex.org/schools/<slug>/ (example: https://sophiaindex.org/schools/snhu/)
+- Planner: https://sophiaindex.org/?view=plan
+- Privacy: https://sophiaindex.org/privacy.html
+- Terms: https://sophiaindex.org/terms.html
+
+## Current catalog snapshot
+
+- 85 standard courses and 5 labs in this index.
+- 22 current standard courses have 0 touchstones.
+- 122 partner schools publish a Sophia transfer list, collected 2026-12-27.
+
+## Data sources
+
+- Course counts: Sophia's public catalog and course pages, stored in data/courses.csv and data/labs.csv.
+- ACE recommendation dates: ACE's public National Guide.
+- Touchstone titles and descriptions: Sophia's public syllabus PDFs.
+- School acceptance lists: each partner school's public Sophia transfer page.
+- Community hours and difficulty: a published Google Sheet fed by the Report your hours form (tab columns course_name, median_hours, median_difficulty, n).
+
+## Optional
+
+- Sitemap: https://sophiaindex.org/sitemap.xml

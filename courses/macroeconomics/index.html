@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
 <title>Macroeconomics: 0 touchstones, 10 challenges — Sophia Index</title>
 <meta name="description" content="Macroeconomics (ECON1001) is a 3-credit Sophia course: 10 challenges, 0 touchstones, 5 milestones. 94 schools list it as accepted. Confirm with your registrar.">
 <link rel="canonical" href="https://sophiaindex.org/courses/macroeconomics/">
@@ -92,48 +92,55 @@
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{color-scheme:dark}
+html{color-scheme:dark;scroll-padding-top:7.5rem}
 body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:820px;margin:0 auto;padding:0 16px}
-header.site{position:sticky;top:0;z-index:20;background:rgba(25,26,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+header.site{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--border)}
 .hrow{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
 .wordmark{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
 .wordmark .dot{color:var(--teal)}
 .wordmark:hover{text-decoration:none}
 nav{margin-left:auto;display:flex;gap:14px;font:600 13px var(--sans)}
-nav a{color:var(--muted)}
+nav a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 nav a:hover{color:var(--text);text-decoration:none}
 .crumb{margin:22px 0 0;font:12px var(--mono);color:var(--muted)}
 h1{margin:8px 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.15}
 .ids{font:12.5px var(--mono);color:var(--muted);margin:0 0 16px}
+.answer{color:var(--text);font-size:16px;line-height:1.5;margin:0 0 14px}
 .banner{margin:0 0 14px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 14px}
 .stat{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
-.stat .lbl{display:block;color:var(--muted);font:11.5px var(--sans);letter-spacing:.02em}
+.stat .lbl{display:block;color:var(--muted);font:12px var(--sans);letter-spacing:.02em}
 .stat .val{font:600 18px var(--mono);font-variant-numeric:tabular-nums}
 .stat .val.zero{color:var(--teal)}
 .note{color:#c9cbc9;font-size:14.5px;margin:0 0 14px}
 .note b{color:var(--text)}
 .links{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 22px;font:600 13.5px var(--sans)}
-section.schools{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 18px;margin-bottom:28px}
-section.schools h2{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+section.schools{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 18px;margin-bottom:28px;scroll-margin-top:7.5rem}
+section.schools h2{margin:0 0 8px;font-size:18px;letter-spacing:-.02em;scroll-margin-top:7.5rem}
 .disclaimer{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px}
-input[type=search]{width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;margin:0 0 12px}
+input[type=search]{width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;margin:0 0 12px;min-height:44px}
 ul.schools{list-style:none;margin:0;padding:0}
 ul.schools li{padding:9px 0;border-top:1px solid var(--border);font-size:14px}
 ul.schools li.empty{color:var(--muted);border-top:none}
 ul.schools .sn{font-weight:600}
 ul.schools .state,.equiv{color:var(--muted);font-size:13px}
-ul.schools .ext{font:600 12px var(--sans);margin-left:8px}
-.flag{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font:600 11.5px var(--sans)}
+ul.schools .ext{font:600 12px var(--sans);margin-left:8px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.flag{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font:600 12px var(--sans)}
 #school-miss{display:none;margin:8px 0 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;color:#c9cbc9;font-size:13.5px}
 #school-miss.show{display:block}
 footer.site{padding:10px 0 36px;color:var(--muted);font-size:12.5px;text-align:center}
-footer.site a{margin:0 6px}
+footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:760px){
+  header.site{background:var(--base)}
+  .hrow{gap:8px;padding:8px 0;flex-wrap:nowrap}
+  nav{margin-left:auto;flex-wrap:nowrap;overflow-x:auto;gap:8px;-webkit-overflow-scrolling:touch}
+}
 </style>
 </head>
 <body>
@@ -154,6 +161,7 @@ footer.site a{margin:0 6px}
   <p class="crumb"><a href="/">Sophia Index</a> · Macroeconomics</p>
   <h1>Macroeconomics</h1>
   <p class="ids">ECON1001 · SOPH-0012 · Social Science · verified 2026-12-27</p>
+  <p class="answer">Macroeconomics has 0 touchstones and 10 challenges; 94 partner schools list it as accepted.</p>
   
   <div class="stats">
     <div class="stat"><span class="lbl">Credits</span><span class="val">3</span></div><div class="stat"><span class="lbl">Units</span><span class="val">4</span></div><div class="stat"><span class="lbl">Challenges</span><span class="val">10</span></div><div class="stat"><span class="lbl">Touchstones</span><span class="val zero">0</span></div><div class="stat"><span class="lbl">Milestones</span><span class="val">5</span></div><div class="stat"><span class="lbl">Separate final</span><span class="val">Y</span></div><div class="stat"><span class="lbl">Pass threshold</span><span class="val">70%</span></div><div class="stat"><span class="lbl">Partners on Sophia&#x27;s page</span><span class="val">97</span></div>

@@ -78,6 +78,7 @@ jobs:
           if [ -d courses ]; then git add -- courses; fi
           if [ -d schools ]; then git add -- schools; fi
           if [ -d no-touchstones ]; then git add -- no-touchstones; fi
+          if [ -f llms.txt ]; then git add -- llms.txt; fi
           # The verifier snapshot is only worth committing when course facts moved.
           if [ "${{ steps.verify.outputs.outcome }}" = "changes" ]; then
             git add -- state/live_snapshot.json state/report_hash.txt

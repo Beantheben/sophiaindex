@@ -45,16 +45,7 @@ CATEGORY_PATH = {
     "Social Science": "social-science",
 }
 
-CSP = (
-    "default-src 'self'; base-uri 'self'; object-src 'none'; "
-    "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; "
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-    "font-src 'self' https://fonts.gstatic.com data:; "
-    "img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; "
-    "connect-src 'self' https://docs.google.com https://*.googleusercontent.com "
-    "https://sophiaidx.goatcounter.com https://gc.zgo.at; "
-    "form-action 'self' https://docs.google.com"
-)
+CSP = site_pages.CSP
 
 STATIC_URLS = [
     f"{SITE}/",
@@ -189,22 +180,57 @@ def meta_description(row, kind, n_accept):
     school = f" {n_accept} schools list it as accepted."
     confirm = " Confirm with your registrar."
     text = body + school + confirm
-    if len(text) <= 170:
+    if len(text) <= 160:
         return text
     shorter = body.replace(f" ({code})", "", 1)
     text = shorter + school + confirm
-    if len(text) <= 170:
+    if len(text) <= 160:
         return text
-    return (shorter + confirm).strip()
+    text = shorter + school
+    if len(text) <= 160:
+        return text.strip()
+    text = shorter + confirm
+    if len(text) <= 160:
+        return text.strip()
+    return shorter.strip()[:160].rstrip(" ,;.")
+
+
+_TITLE_CACHE = {}
 
 
 def page_title(row, kind):
+    key = (row.get("sophia_slug"), kind)
+    if key in _TITLE_CACHE:
+        return _TITLE_CACHE[key]
     name = row["course_name"]
     if kind == "lab":
         detail = f"{count_phrase(row.get('touchstones'), 'touchstone', 'touchstones')}, {count_phrase(row.get('activities'), 'activity', 'activities')}"
+        short = count_phrase(row.get("touchstones"), "touchstone", "touchstones")
     else:
         detail = f"{count_phrase(row.get('touchstones'), 'touchstone', 'touchstones')}, {count_phrase(row.get('challenges'), 'challenge', 'challenges')}"
-    return f"{name}: {detail} — Sophia Index"
+        short = count_phrase(row.get("touchstones"), "touchstone", "touchstones")
+    title = site_pages.fit_title([
+        f"{name}: {detail} — Sophia Index",
+        f"{name}: {short} — Sophia Index",
+        f"{name} — Sophia Index",
+        name,
+    ])
+    _TITLE_CACHE[key] = title
+    return title
+
+
+def answer_sentence(row, kind, n_accept):
+    name = row["course_name"]
+    touch = count_phrase(row.get("touchstones"), "touchstone", "touchstones")
+    school = (
+        f"{n_accept} partner school"
+        f"{'' if n_accept == 1 else 's'} list it as accepted"
+    )
+    if kind == "lab":
+        activities = count_phrase(row.get("activities"), "activity", "activities")
+        return f"{name} has {touch} and {activities}; {school}."
+    challenges = count_phrase(row.get("challenges"), "challenge", "challenges")
+    return f"{name} has {touch} and {challenges}; {school}."
 
 
 def json_ld(row, kind, url, description, sophia):
@@ -475,48 +501,55 @@ def render_page(row, kind, partners, ace_doc=None, ts_doc=None, pairs=None, veri
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }}
 *{{box-sizing:border-box}}
-html{{color-scheme:dark}}
+html{{color-scheme:dark;scroll-padding-top:7.5rem}}
 body{{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}}
 a{{color:var(--teal);text-decoration:none}}
 a:hover{{text-decoration:underline}}
 :focus-visible{{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}}
 @media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
 .wrap{{max-width:820px;margin:0 auto;padding:0 16px}}
-header.site{{position:sticky;top:0;z-index:20;background:rgba(25,26,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}}
+header.site{{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--border)}}
 .hrow{{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}}
 .wordmark{{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}}
 .wordmark .dot{{color:var(--teal)}}
 .wordmark:hover{{text-decoration:none}}
 nav{{margin-left:auto;display:flex;gap:14px;font:600 13px var(--sans)}}
-nav a{{color:var(--muted)}}
+nav a{{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}}
 nav a:hover{{color:var(--text);text-decoration:none}}
 .crumb{{margin:22px 0 0;font:12px var(--mono);color:var(--muted)}}
 h1{{margin:8px 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.15}}
 .ids{{font:12.5px var(--mono);color:var(--muted);margin:0 0 16px}}
+.answer{{color:var(--text);font-size:16px;line-height:1.5;margin:0 0 14px}}
 .banner{{margin:0 0 14px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px}}
 .stats{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 14px}}
 .stat{{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}}
-.stat .lbl{{display:block;color:var(--muted);font:11.5px var(--sans);letter-spacing:.02em}}
+.stat .lbl{{display:block;color:var(--muted);font:12px var(--sans);letter-spacing:.02em}}
 .stat .val{{font:600 18px var(--mono);font-variant-numeric:tabular-nums}}
 .stat .val.zero{{color:var(--teal)}}
 .note{{color:#c9cbc9;font-size:14.5px;margin:0 0 14px}}
 .note b{{color:var(--text)}}
 .links{{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 22px;font:600 13.5px var(--sans)}}
-section.schools{{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 18px;margin-bottom:28px}}
-section.schools h2{{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}}
+.links a{{display:inline-flex;align-items:center;min-height:44px}}
+section.schools{{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 18px;margin-bottom:28px;scroll-margin-top:7.5rem}}
+section.schools h2{{margin:0 0 8px;font-size:18px;letter-spacing:-.02em;scroll-margin-top:7.5rem}}
 .disclaimer{{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px}}
-input[type=search]{{width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;margin:0 0 12px}}
+input[type=search]{{width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;margin:0 0 12px;min-height:44px}}
 ul.schools{{list-style:none;margin:0;padding:0}}
 ul.schools li{{padding:9px 0;border-top:1px solid var(--border);font-size:14px}}
 ul.schools li.empty{{color:var(--muted);border-top:none}}
 ul.schools .sn{{font-weight:600}}
 ul.schools .state,.equiv{{color:var(--muted);font-size:13px}}
-ul.schools .ext{{font:600 12px var(--sans);margin-left:8px}}
-.flag{{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font:600 11.5px var(--sans)}}
+ul.schools .ext{{font:600 12px var(--sans);margin-left:8px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}}
+.flag{{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font:600 12px var(--sans)}}
 #school-miss{{display:none;margin:8px 0 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;color:#c9cbc9;font-size:13.5px}}
 #school-miss.show{{display:block}}
 footer.site{{padding:10px 0 36px;color:var(--muted);font-size:12.5px;text-align:center}}
-footer.site a{{margin:0 6px}}
+footer.site a{{margin:0 6px;display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:760px){{
+  header.site{{background:var(--base)}}
+  .hrow{{gap:8px;padding:8px 0;flex-wrap:nowrap}}
+  nav{{margin-left:auto;flex-wrap:nowrap;overflow-x:auto;gap:8px;-webkit-overflow-scrolling:touch}}
+}}
 </style>
 </head>
 <body>
@@ -537,6 +570,7 @@ footer.site a{{margin:0 6px}}
   <p class="crumb"><a href="/">Sophia Index</a> · {esc(row["course_name"])}</p>
   <h1>{esc(row["course_name"])}</h1>
   <p class="ids">{esc(ids)}</p>
+  <p class="answer">{esc(answer_sentence(row, kind, len(accepts)))}</p>
   {banner}
   <div class="stats">
     {''.join(stats)}
@@ -600,6 +634,66 @@ q.addEventListener("input", function(){{
 """
 
 
+def write_llms_txt(root, rows, partners, verified):
+    courses = [r for r in rows if r.get("_kind") != "lab"]
+    labs = [r for r in rows if r.get("_kind") == "lab"]
+    zero = [r for r in courses if str(r.get("touchstones") or "") == "0"]
+    partner_n = 0
+    collected = ""
+    if partners:
+        partner_n = sum(1 for s in (partners.get("schools") or []) if s.get("partner"))
+        collected = partners.get("collected") or ""
+    verified = verified or "an unstated date"
+    body = "\n".join([
+        "# Sophia Index",
+        "",
+        "> Unofficial index of Sophia Learning courses. Not affiliated with Sophia Learning.",
+        "",
+        "Sophia Index (https://sophiaindex.org) lists challenge, milestone, touchstone, and credit counts for Sophia Learning courses, plus community-reported hours. It is independent and not affiliated with, endorsed by, or sponsored by Sophia Learning, LLC or Strategic Education, Inc.",
+        "",
+        f"Last verified against sophia.org: {verified}.",
+        "",
+        "## Key pages",
+        "",
+        "- Home / course table and planner: https://sophiaindex.org/",
+        "- Partner school pages and comparison: https://sophiaindex.org/schools/",
+        "- Courses with no touchstones: https://sophiaindex.org/no-touchstones/",
+        "- Course pages: https://sophiaindex.org/courses/<slug>/ (example: https://sophiaindex.org/courses/business-law/)",
+        "- School pages: https://sophiaindex.org/schools/<slug>/ (example: https://sophiaindex.org/schools/snhu/)",
+        "- Planner: https://sophiaindex.org/?view=plan",
+        "- Privacy: https://sophiaindex.org/privacy.html",
+        "- Terms: https://sophiaindex.org/terms.html",
+        "",
+        "## Current catalog snapshot",
+        "",
+        f"- {len(courses)} standard courses and {len(labs)} labs in this index.",
+        f"- {len(zero)} current standard courses have 0 touchstones.",
+        f"- {partner_n} partner schools publish a Sophia transfer list"
+        + (f", collected {collected}." if collected else "."),
+        "",
+        "## Data sources",
+        "",
+        "- Course counts: Sophia's public catalog and course pages, stored in data/courses.csv and data/labs.csv.",
+        "- ACE recommendation dates: ACE's public National Guide.",
+        "- Touchstone titles and descriptions: Sophia's public syllabus PDFs.",
+        "- School acceptance lists: each partner school's public Sophia transfer page.",
+        "- Community hours and difficulty: a published Google Sheet fed by the Report your hours form (tab columns course_name, median_hours, median_difficulty, n).",
+        "",
+        "## Optional",
+        "",
+        "- Sitemap: https://sophiaindex.org/sitemap.xml",
+        "",
+    ])
+    path = os.path.join(root, "llms.txt")
+    prev = ""
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            prev = fh.read()
+    if prev != body:
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(body)
+
+
 def sitemap(rows, school_slugs=None, collected=""):
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -658,6 +752,13 @@ def generate(root, dry_run=False):
     if os.path.exists(verified_path):
         with open(verified_path, encoding="utf-8") as fh:
             verified = fh.read().strip()
+    _TITLE_CACHE.clear()
+    site_pages.USED_TITLES.clear()
+    site_pages.USED_TITLES.update({
+        "Sophia Index — every Sophia course, counted",
+        "Privacy Policy — Sophia Index",
+        "Terms of Use — Sophia Index",
+    })
     extra = site_pages.generate_extra(root, rows, partners, verified, dry_run=True)
     pairs = extra["pairs"]
     wanted = {r["sophia_slug"] for r in rows}
@@ -693,6 +794,7 @@ def generate(root, dry_run=False):
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(body)
     extra = site_pages.generate_extra(root, rows, partners, verified, dry_run=False)
+    write_llms_txt(root, rows, partners, verified)
     sm = sitemap(rows, extra["school_slugs"], (partners or {}).get("collected") or "")
     sm_path = os.path.join(root, SITEMAP)
     prev_sm = ""
