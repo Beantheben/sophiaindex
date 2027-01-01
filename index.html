@@ -374,7 +374,7 @@ td.planact{white-space:nowrap}
         <button id="tabPlan" type="button">Planner</button>
         <button id="tabAbout" type="button">About</button>
       </nav>
-      <a class="ratecta" id="rateTop" href="#" target="_blank" rel="noopener">Report your hours</a>
+      <a class="ratecta" id="rateTop" href="/report/">Report your hours</a>
     </div>
   </div>
 </header>
@@ -546,8 +546,8 @@ td.planact{white-space:nowrap}
 "use strict";
 var SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQWk2WkdOm6rwGEu85ROKxZ_hd6q8UJpKU-zvIht4X4m2jQeHs48BvSMkuu6pD3jeTeQkvErHSXImA1/pub?single=true&output=csv&gid=";
 var RATINGS_GID = "170033960"; /* course facts now live in data/*.csv (git); the Sheet only serves Form-driven ratings */
-var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeCgZEcIdpkciqUYulAbGvjPtCQ7eZiilw6thPO6y2yecaghw/viewform";
-var PREFILL = FORM + "?usp=pp_url&entry.850100469=";
+var FORM = "/report/";
+var PREFILL = FORM + "?course=";
 var LOWQ = 54; // bottom-quintile partner warning threshold
 
 var S = {courses:[],labs:[],ratings:{},sortK:"course_name",sortDir:1,labSortK:"course_name",labSortDir:1,cached:null,changelog:null,plan:[],savedPlan:[],savedSchool:"",targetSchool:"",sharedPlan:null,urlReady:false,view:"table",ace:null,touchstones:null};
@@ -673,7 +673,7 @@ function hoursCell(name){
     var nLabel = g.n===1 ? '1 report, early estimate' : 'n='+g.n;
     return '<span class="'+cls+'">'+g.h+'h'+diff+' <span style="color:var(--muted)">('+nLabel+')</span></span>';
   }
-  return '<a class="ratelink" href="'+PREFILL+encodeURIComponent(name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">No reports yet — be the first</a>';
+  return '<a class="ratelink" href="'+PREFILL+encodeURIComponent(name)+'" onclick="event.stopPropagation()">No reports yet — be the first</a>';
 }
 function partnersCell(v){
   var n=num(v);
@@ -758,7 +758,7 @@ function render(){
       '<td class="hideM" data-l="Separate final">'+esc(r.standalone_final)+'</td>'+
       '<td class="num" data-l="Partners">'+partnersCell(r.transfer_partners)+'</td>'+
       '<td class="num" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
-      '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">rate</a></td>'+
+      '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" onclick="event.stopPropagation()">rate</a></td>'+
       '<td class="planact" data-l="Plan">'+planBtn(r)+'</td>'+
     '</tr>';
   }).join("");
@@ -779,7 +779,7 @@ function renderLabs(){
       '<td class="num" data-l="Touchstones">'+esc(r.touchstones)+'</td>'+
       '<td class="num" data-l="Partners">'+partnersCell(r.transfer_partners)+'</td>'+
       '<td class="num" data-l="Hours">'+hoursCell(r.course_name)+'</td>'+
-      '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">rate</a></td>'+
+      '<td class="hideM"><a class="ratelink" href="'+PREFILL+encodeURIComponent(r.course_name)+'" onclick="event.stopPropagation()">rate</a></td>'+
       '<td class="planact" data-l="Plan">'+planBtn(r)+'</td>'+
     '</tr>';
   }).join("");
@@ -861,7 +861,7 @@ function openDetail(id){
   '<div class="d-body"><div class="d-grid">'+rows.map(function(x){return '<span class="lbl">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span>';}).join("")+'</div>'+
   (isLab(r)?'<p class="d-note">Labs are separate 1-credit enrollments designed to pair with the lecture course.</p>':'')+
   tsHtml+
-  '<div class="d-actions">'+planBtn(r)+pageLinks+'<a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'" target="_blank" rel="noopener">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
+  '<div class="d-actions">'+planBtn(r)+pageLinks+'<a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
   d.showModal();
 }
 document.addEventListener("click",function(e){

@@ -53,6 +53,7 @@ STATIC_URLS = [
     f"{SITE}/terms.html",
     f"{SITE}/schools/",
     f"{SITE}/no-touchstones/",
+    f"{SITE}/report/",
 ]
 
 
@@ -661,6 +662,7 @@ def write_llms_txt(root, rows, partners, verified):
         "- Course pages: https://sophiaindex.org/courses/<slug>/ (example: https://sophiaindex.org/courses/business-law/)",
         "- School pages: https://sophiaindex.org/schools/<slug>/ (example: https://sophiaindex.org/schools/snhu/)",
         "- Planner: https://sophiaindex.org/?view=plan",
+        "- Report your hours: https://sophiaindex.org/report/",
         "- Privacy: https://sophiaindex.org/privacy.html",
         "- Terms: https://sophiaindex.org/terms.html",
         "",
