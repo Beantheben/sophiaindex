@@ -1,7 +1,7 @@
 /* Sophia Index service worker.
    Versioned caches. HTML and data are network-first so counts and hours stay current.
    Shell assets can fall back to cache when offline. */
-var VERSION = "si-2027-01-01-3";
+var VERSION = "si-2027-01-01-4";
 var SHELL = "shell-" + VERSION;
 var DATA = "data-" + VERSION;
 var SHELL_URLS = [

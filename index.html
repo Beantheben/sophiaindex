@@ -261,8 +261,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .d-actions .close,.d-actions a.page,.d-head .close{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer;min-height:44px}
 .d-actions a.page:hover{text-decoration:none;border-color:var(--teal-dim)}
 .schoolprose{max-width:none}
-#schoolPick button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:10px;margin:0 0 6px;cursor:pointer}
+#schoolPick button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:10px;margin:0 0 6px;cursor:pointer;min-height:44px}
 #schoolPick button:hover{border-color:var(--teal-dim)}
+.pickhead{margin:10px 0 8px;font:600 12px var(--sans);color:var(--muted);letter-spacing:.02em}
+.other-schools{margin:12px 0 0}
+.other-schools>summary{cursor:pointer;color:var(--muted);font:600 13px var(--sans);min-height:44px;display:flex;align-items:center}
+.other-school-list{max-height:320px;overflow:auto;margin-top:8px}
 #schoolResult h4{margin:16px 0 6px;font-size:17px;letter-spacing:-.01em}
 .slist{list-style:none;margin:8px 0 0;padding:0}
 .slist li{padding:7px 0;border-top:1px solid var(--border);font-size:14px}
@@ -1065,7 +1069,7 @@ function showView(id){
   S.view = currentViewName();
   if(id==="tabSchool") ensureSchool();
   if(id==="tabPlan"){
-    if(S.targetSchool) ensureSchool();
+    ensureSchool();
     renderPlan();
   }
   if(id==="tabCompare") renderCompare();
@@ -1366,6 +1370,12 @@ function renderSchool(){
   var needle = document.getElementById("schoolQ").value.trim().toLowerCase();
   pick.innerHTML = "";
   result.innerHTML = "";
+  if(!needle){
+    updateSchoolPlanBar(null);
+    renderSchoolPicker(pick, doc.schools, "", "data-school");
+    result.innerHTML = '<p class="school-note">Partner schools with a Sophia course list are shown first. Search by college name, or pick a school. A partner school opens the courses its Sophia transfer page lists as accepted.</p>';
+    return;
+  }
   if(needle.length<2){
     updateSchoolPlanBar(null);
     result.innerHTML = '<p class="school-note">Search by college name. A partner school opens the courses its Sophia transfer page lists as accepted.</p>';
@@ -1393,13 +1403,33 @@ function renderSchool(){
     result.innerHTML = '<p class="school-note">No school by that name is in Sophia’s public directory as of '+(doc.collected||"the collection date")+'. The directory is not every college in the country. Confirm with the registrar.</p>';
     return;
   }
-  pick.innerHTML = hits.slice(0, 20).map(function(s){
-    var tag = s.partner ? "" : ' <span class="u-what">no published course list</span>';
-    return '<button type="button" data-school="'+esc(s.name)+'">'+esc(s.name)+(s.state?' · '+esc(s.state):'')+tag+'</button>';
-  }).join("");
-  if(hits.length>20){
-    pick.innerHTML += '<p class="school-note">Showing 20 of '+hits.length+'. Keep typing to narrow it.</p>';
-  }
+  renderSchoolPicker(pick, hits, needle, "data-school");
+}
+function schoolNameSort(a,b){
+  return (a.name||"").localeCompare(b.name||"", undefined, {sensitivity:"base"});
+}
+function schoolPickButton(s, attr){
+  var tag = s.partner ? "" : ' <span class="u-what">no published course list</span>';
+  return '<button type="button" '+attr+'="'+esc(s.name)+'">'+esc(s.name)+(s.state?' · '+esc(s.state):'')+tag+'</button>';
+}
+function renderSchoolPicker(pick, schools, needle, attr){
+  var all = (S.partners && S.partners.schools) || schools || [];
+  var partnerN = all.filter(function(s){ return s.partner; }).length;
+  var otherN = all.filter(function(s){ return !s.partner; }).length;
+  var partners = schools.filter(function(s){ return s.partner; }).sort(schoolNameSort);
+  var others = schools.filter(function(s){ return !s.partner; }).sort(schoolNameSort);
+  var html = '<p class="pickhead">Schools with a Sophia course list ('+partnerN+')</p>';
+  html += partners.length
+    ? partners.map(function(s){ return schoolPickButton(s, attr); }).join("")
+    : '<p class="school-note">No partner school matches that name.</p>';
+  html += '<details class="other-schools"'+(needle ? " open" : "")+'>';
+  html += '<summary>Other schools, no course list from Sophia ('+otherN+')</summary>';
+  html += '<div class="other-school-list">';
+  html += others.length
+    ? others.map(function(s){ return schoolPickButton(s, attr); }).join("")
+    : '<p class="school-note">No other school matches that name.</p>';
+  html += '</div></details>';
+  pick.innerHTML = html;
 }
 function ensureSchool(){
   if(S.partners){ renderSchool(); return; }
@@ -1599,17 +1629,19 @@ function renderPlanSchool(){
         : "Add courses to check them against "+school.name+"’s published accepted list.";
     }
   }
-  if(q.length<2 || !S.partners || !S.partners.schools){ pick.innerHTML=""; return; }
+  if(!S.partners || !S.partners.schools){ pick.innerHTML=""; return; }
+  if(!q){
+    renderSchoolPicker(pick, S.partners.schools, "", "data-plan-school");
+    return;
+  }
+  if(q.length<2){ pick.innerHTML=""; return; }
   var needle=q.toLowerCase();
-  var hits=S.partners.schools.filter(function(s){ return (s.name||"").toLowerCase().indexOf(needle)>=0; }).slice(0,12);
+  var hits=S.partners.schools.filter(function(s){ return (s.name||"").toLowerCase().indexOf(needle)>=0; });
   if(!hits.length){
     pick.innerHTML='<p class="planempty">No school by that name is in Sophia’s public directory.</p>';
     return;
   }
-  pick.innerHTML=hits.map(function(s){
-    var tag=s.partner?"":' <span class="cc">no published course list</span>';
-    return '<button type="button" data-plan-school="'+esc(s.name)+'">'+esc(s.name)+(s.state?' · '+esc(s.state):'')+tag+'</button>';
-  }).join("");
+  renderSchoolPicker(pick, hits, needle, "data-plan-school");
 }
 function hoursEstimate(row){
   var g=ratingOf(row.course_name);
