@@ -13,14 +13,16 @@ import shutil
 SITE = "https://sophiaindex.org"
 CSP = (
     "default-src 'self'; base-uri 'self'; object-src 'none'; "
-    "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; "
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-    "font-src 'self' https://fonts.gstatic.com data:; "
+    "script-src 'self' 'unsafe-inline' https://gc.zgo.at; "
+    "style-src 'self' 'unsafe-inline'; "
+    "font-src 'self' data:; "
     "img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; "
     "connect-src 'self' https://docs.google.com https://*.googleusercontent.com "
     "https://sophiaidx.goatcounter.com https://gc.zgo.at; "
     "form-action 'self' https://docs.google.com"
 )
+TITLE_LIMIT = 60
+USED_TITLES = set()
 
 PAGE_CSS = """
 :root{
@@ -31,20 +33,20 @@ PAGE_CSS = """
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{color-scheme:dark}
+html{color-scheme:dark;scroll-padding-top:7.5rem}
 body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header.site{position:sticky;top:0;z-index:20;background:rgba(25,26,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+header.site{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--border)}
 .hrow{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
 .wordmark{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
 .wordmark .dot{color:var(--teal)}
 .wordmark:hover{text-decoration:none}
 nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font:600 13px var(--sans)}
-nav a{color:var(--muted)}
+nav a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 nav a:hover{color:var(--text);text-decoration:none}
 .crumb{margin:22px 0 0;font:12px var(--mono);color:var(--muted)}
 h1{margin:8px 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.15}
@@ -52,30 +54,36 @@ h1{margin:8px 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.15}
 .note,.disclaimer{margin:0 0 14px}
 .banner{margin:0 0 14px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 18px;margin:0 0 22px}
+.card h2,h2{scroll-margin-top:7.5rem}
 .card h2{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
 .links{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 22px;font:600 13.5px var(--sans)}
+.links a{display:inline-flex;align-items:center;min-height:44px}
 ul.plain{list-style:none;margin:0;padding:0}
 ul.plain li{padding:10px 0;border-top:1px solid var(--border);font-size:14px}
 ul.plain li:first-child{border-top:none}
+ul.plain a{display:inline-flex;align-items:center;min-height:44px}
 .equiv,.meta{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.flag{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font:600 11.5px var(--sans)}
+.flag{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font:600 12px var(--sans)}
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
-select,input[type=search]{background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;min-height:40px;max-width:100%}
-button{background:var(--panel2);border:1px solid var(--border);color:var(--text);font:600 13px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+select,input[type=search]{background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;min-height:44px;max-width:100%}
+button{background:var(--panel2);border:1px solid var(--border);color:var(--text);font:600 13px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:44px}
 table{width:100%;border-collapse:collapse;font:13.5px var(--sans)}
 th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 th{color:var(--muted);font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.04em}
 .miss{color:var(--amber)}
 footer.site{padding:10px 0 36px;color:var(--muted);font-size:12.5px;text-align:center}
-footer.site a{margin:0 6px}
+footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44px}
+.answer{color:var(--text);font-size:16px;line-height:1.5;margin:0 0 12px}
 @media (max-width:760px){
+  header.site{background:var(--base)}
+  .hrow{gap:8px;padding:8px 0;flex-wrap:nowrap}
+  nav{width:auto;margin-left:auto;flex-wrap:nowrap;overflow-x:auto;gap:8px;-webkit-overflow-scrolling:touch}
   table,thead,tbody,tr,td,th{display:block}
   thead{display:none}
   tr{border-bottom:1px solid var(--border);padding:10px 0}
   td{border:none;padding:2px 0}
   td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px}
   .controls select,.controls input[type=search],.controls button{width:100%}
-  nav{width:100%;margin-left:0}
 }
 """
 
@@ -86,6 +94,31 @@ def esc(s):
 
 def slug_ok(slug):
     return bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug or ""))
+
+
+def fit_title(candidates, used=None):
+    """Pick the first unique title at or under TITLE_LIMIT characters."""
+    used = USED_TITLES if used is None else used
+    cleaned = []
+    for raw in candidates:
+        text = " ".join(str(raw or "").split())
+        if text and text not in cleaned:
+            cleaned.append(text)
+    for text in cleaned:
+        if len(text) <= TITLE_LIMIT and text not in used:
+            used.add(text)
+            return text
+    for text in cleaned:
+        if text not in used:
+            used.add(text)
+            return text
+    fallback = cleaned[0] if cleaned else "Sophia Index"
+    n = 2
+    while f"{fallback} ({n})" in used:
+        n += 1
+    title = f"{fallback} ({n})"
+    used.add(title)
+    return title
 
 
 def chrome(title, description, url, body, extra_head=""):
@@ -229,12 +262,22 @@ def render_school_page(school, rows, collected, pairs):
     accepts = school.get("accepts") or []
     declined = school.get("declined") or []
     by_ace, by_name = course_lookup(rows)
-    title = f"{name}: Sophia courses accepted — Sophia Index"
+    title = fit_title([
+        f"{name}: Sophia courses accepted — Sophia Index",
+        f"{name}: Sophia courses — Sophia Index",
+        f"{name} — Sophia Index",
+        name,
+    ])
     description = (
         f"{name} lists {len(accepts)} Sophia course"
         f"{'' if len(accepts) == 1 else 's'} as accepted on its Sophia transfer page. "
         "Confirm with the registrar."
     )
+    if len(description) > 160:
+        description = (
+            f"{name} lists {len(accepts)} Sophia course"
+            f"{'' if len(accepts) == 1 else 's'} as accepted. Confirm with the registrar."
+        )
     items = []
     for item in accepts:
         row = resolve_item(item, by_ace, by_name)
@@ -294,7 +337,10 @@ def render_schools_index(partners):
         f'{"" if len(s.get("accepts") or [])==1 else "s"}</span></li>'
         for s in schools
     )
-    title = "Compare Sophia partner schools — Sophia Index"
+    title = fit_title([
+        "Compare Sophia partner schools — Sophia Index",
+        "Compare Sophia partner schools",
+    ])
     description = (
         f"Compare 2 or 3 partner schools side by side using the Sophia transfer lists collected"
         f"{(' on ' + collected) if collected else ''}. Confirm with the registrar."
@@ -374,11 +420,25 @@ def render_no_touchstones(rows, verified):
     zero = [r for r in rows if r.get("_kind") != "lab" and str(r.get("touchstones") or "") == "0"]
     zero.sort(key=lambda r: (r.get("course_name") or "").lower())
     verified = verified or ""
-    title = "Sophia courses with no touchstones — Sophia Index"
+    title = fit_title([
+        "Sophia courses with no touchstones — Sophia Index",
+        "Sophia courses with no touchstones",
+    ])
     description = (
         f"{len(zero)} current Sophia courses have 0 touchstones"
         + (f", verified {verified}" if verified else "")
         + ". Counts come from this index’s course list."
+    )
+    if len(description) > 160:
+        description = (
+            f"{len(zero)} current Sophia courses have 0 touchstones"
+            + (f", verified {verified}" if verified else "")
+            + "."
+        )
+    answer = (
+        f"As of {verified}, {len(zero)} Sophia courses have no touchstones."
+        if verified
+        else f"{len(zero)} Sophia courses have no touchstones."
     )
     rows_html = []
     for r in zero:
@@ -396,6 +456,7 @@ def render_no_touchstones(rows, verified):
     body = f"""
   <p class="crumb"><a href="/">Sophia Index</a> · No touchstones</p>
   <h1>Sophia courses with no touchstones</h1>
+  <p class="answer">{esc(answer)}</p>
   {date_html}
   <p class="note">These {len(zero)} current standard courses have 0 touchstones in this index’s course list. A touchstone is written or project work. Labs are listed separately on the home page and each has 2 touchstones. Counts describe the current catalog version. Confirm on Sophia before you enroll.</p>
   <section class="card">

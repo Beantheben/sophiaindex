@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
 <title>Privacy Policy — Sophia Index</title>
 <meta name="description" content="Privacy policy for Sophia Index. What we collect (almost nothing), how community submissions and analytics work, and what we never do.">
 <link rel="canonical" href="https://sophiaindex.org/privacy.html">
@@ -21,9 +21,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
   :root {
     --base:   #191A1A;
@@ -65,7 +63,7 @@
   }
   .wordmark:hover { text-decoration: none; }
   .tag {
-    font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--muted);
+    font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted);
     border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px;
     letter-spacing: 0.02em; text-transform: uppercase;
   }
@@ -135,8 +133,8 @@
 
   <div class="title-block">
     <h1>Privacy Policy</h1>
-    <div class="effective">Effective: 2026-07-24 &nbsp;·&nbsp; Last updated: 2026-12-27</div>
-    <p class="lede">Short version: this site collects almost nothing, has no accounts, no ads, and no email list, and never sells anything about you.</p>
+    <div class="effective">Effective: 2026-07-24 &nbsp;·&nbsp; Last updated: 2027-01-01</div>
+    <p class="lede">Short version: this site collects almost nothing, has no accounts, no ads, and no email list, and does not sell your information or share it for advertising.</p>
   </div>
 
   <main>
@@ -144,7 +142,7 @@
     <section>
       <h2><span class="num">01</span> The short version</h2>
       <div class="callout">
-        <p>SophiaIndex is a free, static reference site. There is no account to create and nothing to log in to. The only information involved is (a) anonymous workload reports you choose to submit, and (b) basic, cookie-free analytics about page visits. We don't run ads, don't build an email list, and don't sell or share your information. That's the whole story — the sections below just spell it out.</p>
+        <p>SophiaIndex is a free, static reference site. There is no account to create and nothing to log in to. The information involved is (a) anonymous workload reports you choose to submit, (b) basic, cookie-free analytics about page visits, and (c) the ordinary request data that hosting and data services receive to run the site. We don't run ads, don't build an email list, and don't sell your information or share it for advertising. That's the whole story — the sections below just spell it out.</p>
       </div>
     </section>
 
@@ -166,20 +164,21 @@
 
     <section>
       <h2><span class="num">03</span> Analytics</h2>
-      <p>To understand how many people visit and which pages get used, this site uses <strong>GoatCounter</strong>, a privacy-focused analytics tool. GoatCounter does <strong>not</strong> use cookies, does not track you across other websites, and does not collect personal information. It records aggregate, non-identifying details like page views, referring links, and general browser and screen information. You can read how it works at <a href="https://www.goatcounter.com/help/privacy" rel="noopener">goatcounter.com/help/privacy</a>.</p>
+      <p>To understand how many people visit and which pages get used, this site uses <strong>GoatCounter</strong>, a privacy-focused analytics tool. GoatCounter does <strong>not</strong> use cookies, does not track you across other websites, and does not collect personal information. It records aggregate, non-identifying details like page views, referring links, general browser and screen information, and approximate country based on IP address. You can read how it works at <a href="https://www.goatcounter.com/help/privacy" rel="noopener">goatcounter.com/help/privacy</a>.</p>
     </section>
 
     <section>
       <h2><span class="num">04</span> Where the data lives</h2>
-      <p>Course data and community reports are stored in Google Sheets and collected through Google Forms. When you submit a report or load this page's data, that information is handled by Google under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>. We don't operate our own servers or databases, and we don't store anything about you beyond what's described above.</p>
-      <p>The course planner can save the list of courses you select, and an optional target school, in this browser's local storage. That stays on your device. It is not sent to Sophia Index. A shared planner link puts those course codes, and the school if one is set, in the URL, so anyone you give the link to can open the same list.</p>
+      <p>This site is hosted on <strong>GitHub Pages</strong>. Like any web host, GitHub receives visitor IP addresses and standard request logs when a page or file is loaded.</p>
+      <p>Course lists are served from this site. Community hours and difficulty are loaded from a published Google Sheet, and reports are collected through Google Forms. When you submit a report or the page loads that sheet, Google receives those requests and handles them under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>. We don't operate our own servers or databases, and we don't store anything about you beyond what's described above.</p>
+      <p>The course planner can save the list of courses you select, and an optional target school, in this browser's local storage. A first-visit hint is also remembered in local storage after you dismiss it. That stays on your device. It is not sent to Sophia Index. A shared planner link puts those course codes, and the school if one is set, in the URL, so anyone you give the link to can open the same list.</p>
     </section>
 
     <section>
       <h2><span class="num">05</span> What we don't do</h2>
       <ul>
         <li>No advertising and no ad trackers.</li>
-        <li>No selling, renting, or sharing of your information.</li>
+        <li>No selling or renting of your information, and no sharing of it for advertising. GitHub Pages, GoatCounter, Google Forms, and Google Sheets process the requests needed to host the site, count visits, load community hours, and collect reports.</li>
         <li>No email list, newsletter, or marketing messages.</li>
         <li>No user accounts, logins, or profiles.</li>
         <li>No cross-site or behavioral tracking.</li>
@@ -193,7 +192,7 @@
 
     <section>
       <h2><span class="num">07</span> Your choices and contact</h2>
-      <p>Because submissions are anonymous, we generally can't locate an individual report to remove it. If you believe a specific submission should be corrected or taken down, or you have any privacy question, email <a href="mailto:sophiaindexinfo@gmail.com">sophiaindexinfo@gmail.com</a> and describe the issue. We'll do what we reasonably can.</p>
+      <p>Because submissions are anonymous, we generally can't locate an individual report to remove it. If you believe a specific submission should be corrected or taken down, or you have any privacy question, email <a href="mailto:sophiaindexinfo@gmail.com">sophiaindexinfo@gmail.com</a> and describe the issue. We'll do what we reasonably can. Emails sent to that address are kept in that inbox so we can reply.</p>
     </section>
 
     <section>
