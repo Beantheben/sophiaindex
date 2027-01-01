@@ -4,7 +4,7 @@
 
 Sophia Index (https://sophiaindex.org) lists challenge, milestone, touchstone, and credit counts for Sophia Learning courses, plus community-reported hours. It is independent and not affiliated with, endorsed by, or sponsored by Sophia Learning, LLC or Strategic Education, Inc.
 
-Last verified against sophia.org: 2026-12-31.
+Last verified against sophia.org: 2027-01-01.
 
 ## Key pages
 
