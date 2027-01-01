@@ -668,8 +668,6 @@ footer.site a{{margin:0 6px;display:inline-flex;align-items:center;min-height:44
   </div>
 </footer>
 <script>{site_pages.THEME_SCRIPT}</script>
-<script src="/events.js" defer></script>
-<script src="/welcome.js" defer></script>
 <script type="application/json" id="declined-schools">{declined_blob}</script>
 <script>
 (function(){{
