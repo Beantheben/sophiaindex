@@ -26,6 +26,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_pages
+import ratings as ratings_mod
+import og_images
+import pwa_icons
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://sophiaindex.org"
@@ -54,6 +57,7 @@ STATIC_URLS = [
     f"{SITE}/schools/",
     f"{SITE}/no-touchstones/",
     f"{SITE}/report/",
+    f"{SITE}/changes/",
 ]
 
 
@@ -250,6 +254,13 @@ def json_ld(row, kind, url, description, sophia):
             "url": "https://www.sophia.org/",
             "sameAs": sophia,
         },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Sophia Index",
+            "url": SITE + "/",
+            "description": "Unofficial index. Not affiliated with Sophia Learning.",
+        },
+        "isAccessibleForFree": True,
         "mainEntityOfPage": url,
     }
     if credits is not None:
@@ -409,11 +420,12 @@ def render_page(row, kind, partners, ace_doc=None, ts_doc=None, pairs=None, veri
             "(the part you cannot speed through). Counts describe the current catalog version.</p>"
         )
 
+    verified_date = row.get("last_verified") or ""
     ids = " · ".join(p for p in [
         row.get("course_code") or "",
         row.get("ace_id") or "",
         row.get("category") or ("Lab" if kind == "lab" else ""),
-        ("verified " + row["last_verified"]) if row.get("last_verified") else "",
+        ("Last verified " + verified_date) if verified_date else "",
     ] if p)
 
     if retired:
@@ -463,7 +475,38 @@ def render_page(row, kind, partners, ace_doc=None, ts_doc=None, pairs=None, veri
         "This is not an official evaluation. Confirm with your registrar before you enroll.</p>"
     )
 
-    ld = json_ld(row, kind, url, description, sophia)
+    ld_graph = json.loads(json_ld(row, kind, url, description, sophia))
+    faq = {
+        "@type": "FAQPage",
+        "@id": url + "#faq",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": f"How many touchstones does {row['course_name']} have?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": answer_sentence(row, kind, len(accepts)),
+                },
+            },
+            {
+                "@type": "Question",
+                "name": "Is Sophia Index an official Sophia Learning page?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Sophia Index is an unofficial student-run index. It is not affiliated with Sophia Learning. Confirm counts and transfer with Sophia and your registrar.",
+                },
+            },
+        ],
+    }
+    ld_graph["@graph"].append(faq)
+    ld = json.dumps(ld_graph, ensure_ascii=True, indent=2)
+    og_image = f"{SITE}/og/courses/{slug}.png"
+    compare_href = f"/?compare={esc(slug)}"
+    correct_href = site_pages.correction_mailto(row["course_name"])
+    verified_line = (
+        f'<p class="note">Last verified against sophia.org: <b>{esc(verified_date)}</b>.</p>'
+        if verified_date else ""
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -472,37 +515,49 @@ def render_page(row, kind, partners, ace_doc=None, ts_doc=None, pairs=None, veri
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
+{site_pages.THEME_BOOT}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<meta name="theme-color" content="#191A1A">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sophia Index">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og-card.png">
+<meta property="og:image" content="{og_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="{SITE}/og-card.png">
+<meta name="twitter:image" content="{og_image}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <script type="application/ld+json">
 {ld}
 </script>
 <style>
-:root{{
+:root,html[data-theme=dark]{{
   --base:#191A1A; --panel:#202222; --panel2:#26292A; --border:#2D2F2F;
   --text:#E8E8E6; --muted:#8D9191; --teal:#20B8CD; --teal-dim:#1A8D9D;
   --amber:#D9A441; --radius:12px;
   --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:"Space Grotesk",var(--sans);
+  color-scheme:dark;
+}}
+html[data-theme=light]{{
+  --base:#F4F5F4; --panel:#FFFFFF; --panel2:#EEF0F0; --border:#D5D8D8;
+  --text:#1A1C1C; --muted:#4A5151; --teal:#0B6E7C; --teal-dim:#0A5E6A;
+  --amber:#8A5A00;
+  color-scheme:light;
 }}
 *{{box-sizing:border-box}}
-html{{color-scheme:dark;scroll-padding-top:7.5rem}}
+html{{scroll-padding-top:7.5rem}}
 body{{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}}
 a{{color:var(--teal);text-decoration:none}}
 a:hover{{text-decoration:underline}}
@@ -511,14 +566,16 @@ a:hover{{text-decoration:underline}}
 .wrap{{max-width:820px;margin:0 auto;padding:0 16px}}
 header.site{{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--border)}}
 .hrow{{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}}
-.wordmark{{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}}
+.wordmark{{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}}
 .wordmark .dot{{color:var(--teal)}}
 .wordmark:hover{{text-decoration:none}}
 nav{{margin-left:auto;display:flex;gap:14px;font:600 13px var(--sans)}}
-nav a{{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}}
-nav a:hover{{color:var(--text);text-decoration:none}}
+nav a,.themebtn{{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px;background:none;border:0;font:600 13px var(--sans);cursor:pointer}}
+nav a:hover,.themebtn:hover{{color:var(--text);text-decoration:none}}
 .crumb{{margin:22px 0 0;font:12px var(--mono);color:var(--muted)}}
-h1{{margin:8px 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.15}}
+h1{{margin:8px 0 4px;font-family:var(--display);font-size:30px;letter-spacing:-.03em;line-height:1.15}}
+.faq dt{{font-weight:600;margin:10px 0 4px}}
+.faq dd{{margin:0 0 8px;color:var(--muted)}}
 .ids{{font:12.5px var(--mono);color:var(--muted);margin:0 0 16px}}
 .answer{{color:var(--text);font-size:16px;line-height:1.5;margin:0 0 14px}}
 .banner{{margin:0 0 14px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px}}
@@ -563,6 +620,7 @@ footer.site a{{margin:0 6px;display:inline-flex;align-items:center;min-height:44
         <a href="/schools/">Schools</a>
         <a href="/no-touchstones/">No touchstones</a>
         <a href="/?view=school">By school</a>
+        <button type="button" class="themebtn" id="themeBtn" aria-pressed="false">Light mode</button>
       </nav>
     </div>
   </div>
@@ -571,6 +629,7 @@ footer.site a{{margin:0 6px;display:inline-flex;align-items:center;min-height:44
   <p class="crumb"><a href="/">Sophia Index</a> · {esc(row["course_name"])}</p>
   <h1>{esc(row["course_name"])}</h1>
   <p class="ids">{esc(ids)}</p>
+  {verified_line}
   <p class="answer">{esc(answer_sentence(row, kind, len(accepts)))}</p>
   {banner}
   <div class="stats">
@@ -580,7 +639,16 @@ footer.site a{{margin:0 6px;display:inline-flex;align-items:center;min-height:44
   {ace_block(row, ace_doc, verified or row.get("last_verified") or "")}
   {pair_block(row, pairs)}
   {touchstone_block(row, ts_doc)}
-  <p class="links"><a href="{esc(sophia)}" rel="noopener nofollow">View on Sophia</a><a href="/">Back to the index</a><a href="#schools">Schools that accept it</a><a href="/schools/">Compare schools</a></p>
+  <p class="links"><a href="{esc(sophia)}" rel="noopener nofollow">View on Sophia</a><a href="/">Back to the index</a><a href="#schools">Schools that accept it</a><a href="/schools/">Compare schools</a><a href="{compare_href}">Compare this course</a><a href="{correct_href}">Report a correction</a></p>
+  <section class="schools" id="faq">
+    <h2>Questions about this page</h2>
+    <dl class="faq">
+      <dt>How many touchstones does {esc(row["course_name"])} have?</dt>
+      <dd>{esc(answer_sentence(row, kind, len(accepts)))}</dd>
+      <dt>Is Sophia Index an official Sophia Learning page?</dt>
+      <dd>No. Sophia Index is an unofficial student-run index. It is not affiliated with Sophia Learning. Confirm counts and transfer with Sophia and your registrar.</dd>
+    </dl>
+  </section>
   <section class="schools" id="schools">
     <h2>Schools whose transfer page accepts this</h2>
     {disclaimer}
@@ -593,11 +661,13 @@ footer.site a{{margin:0 6px;display:inline-flex;align-items:center;min-height:44
 </main>
 <footer class="site">
   <div class="wrap">
+    <a href="/changes/">What changed</a>
     <a href="/terms.html">Terms of Use</a>
     <a href="/privacy.html">Privacy Policy</a>
     <div>sophiaindex.org · free, no signup, no ads · not affiliated with Sophia Learning</div>
   </div>
 </footer>
+<script>{site_pages.THEME_SCRIPT}</script>
 <script type="application/json" id="declined-schools">{declined_blob}</script>
 <script>
 (function(){{
@@ -665,6 +735,8 @@ def write_llms_txt(root, rows, partners, verified):
         "- School pages: https://sophiaindex.org/schools/<slug>/ (example: https://sophiaindex.org/schools/snhu/)",
         "- Planner: https://sophiaindex.org/?view=plan",
         "- Report your hours: https://sophiaindex.org/report/",
+        "- What changed: https://sophiaindex.org/changes/",
+        "- Changes feed: https://sophiaindex.org/changes/feed.xml",
         "- Privacy: https://sophiaindex.org/privacy.html",
         "- Terms: https://sophiaindex.org/terms.html",
         "",
@@ -762,8 +834,10 @@ def generate(root, dry_run=False):
         "Sophia Index — every Sophia course, counted",
         "Privacy Policy — Sophia Index",
         "Terms of Use — Sophia Index",
+        "Page not found — Sophia Index",
     })
-    extra = site_pages.generate_extra(root, rows, partners, verified, dry_run=True)
+    ratings = ratings_mod.load_ratings(root, fetch=not dry_run)
+    extra = site_pages.generate_extra(root, rows, partners, verified, dry_run=True, ratings=ratings)
     pairs = extra["pairs"]
     wanted = {r["sophia_slug"] for r in rows}
     course_root = os.path.join(root, COURSES_DIR)
@@ -777,7 +851,7 @@ def generate(root, dry_run=False):
         for slug in stale:
             print(f"would remove courses/{slug}/")
         print(f"would write {len(rows)} pages and {SITEMAP}")
-        site_pages.generate_extra(root, rows, partners, verified, dry_run=True)
+        site_pages.generate_extra(root, rows, partners, verified, dry_run=True, ratings=ratings)
         return
     for slug in stale:
         shutil.rmtree(os.path.join(course_root, slug))
@@ -797,7 +871,9 @@ def generate(root, dry_run=False):
         if prev != body:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(body)
-    extra = site_pages.generate_extra(root, rows, partners, verified, dry_run=False)
+    extra = site_pages.generate_extra(root, rows, partners, verified, dry_run=False, ratings=ratings)
+    og_images.generate_og_images(root, rows, partners)
+    pwa_icons.write_icons(root)
     write_llms_txt(root, rows, partners, verified)
     sm = sitemap(rows, extra["school_slugs"], (partners or {}).get("collected") or "")
     sm_path = os.path.join(root, SITEMAP)

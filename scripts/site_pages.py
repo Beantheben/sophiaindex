@@ -9,6 +9,9 @@ import json
 import os
 import re
 import shutil
+import urllib.parse
+
+import ratings as ratings_mod
 
 SITE = "https://sophiaindex.org"
 CSP = (
@@ -19,21 +22,68 @@ CSP = (
     "img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; "
     "connect-src 'self' https://docs.google.com https://*.googleusercontent.com "
     "https://sophiaidx.goatcounter.com https://gc.zgo.at; "
-    "form-action 'self' https://docs.google.com"
+    "form-action 'self' https://docs.google.com; "
+    "worker-src 'self'; manifest-src 'self'"
 )
+THEME_BOOT = (
+    '<script>(function(){try{var s=localStorage.getItem("sophiaindex.theme");'
+    'var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");'
+    'document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>'
+)
+THEME_SCRIPT = r"""
+(function(){
+  var btn=document.getElementById("themeBtn");
+  function current(){ return document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark"; }
+  function apply(theme, persist){
+    document.documentElement.setAttribute("data-theme", theme);
+    if(btn){
+      btn.textContent = theme==="light" ? "Dark mode" : "Light mode";
+      btn.setAttribute("aria-pressed", theme==="light" ? "true" : "false");
+    }
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", theme==="light" ? "#F4F5F4" : "#191A1A");
+    if(persist){ try{ localStorage.setItem("sophiaindex.theme", theme); }catch(e){} }
+  }
+  apply(current(), false);
+  if(btn) btn.addEventListener("click", function(){ apply(current()==="light"?"dark":"light", true); });
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("/sw.js").then(function(reg){
+      if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"});
+      reg.addEventListener("updatefound", function(){
+        var nw=reg.installing; if(!nw) return;
+        nw.addEventListener("statechange", function(){
+          if(nw.state==="installed" && navigator.serviceWorker.controller) nw.postMessage({type:"SKIP_WAITING"});
+        });
+      });
+    }).catch(function(){});
+    var refreshing=false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if(refreshing) return; refreshing=true; location.reload();
+    });
+  }
+})();
+"""
 TITLE_LIMIT = 60
 USED_TITLES = set()
 
 PAGE_CSS = """
-:root{
+:root,html[data-theme=dark]{
   --base:#191A1A; --panel:#202222; --panel2:#26292A; --border:#2D2F2F;
   --text:#E8E8E6; --muted:#8D9191; --teal:#20B8CD; --teal-dim:#1A8D9D;
   --amber:#D9A441; --radius:12px;
   --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:"Space Grotesk",var(--sans);
+  color-scheme:dark;
+}
+html[data-theme=light]{
+  --base:#F4F5F4; --panel:#FFFFFF; --panel2:#EEF0F0; --border:#D5D8D8;
+  --text:#1A1C1C; --muted:#4A5151; --teal:#0B6E7C; --teal-dim:#0A5E6A;
+  --amber:#8A5A00;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-html{color-scheme:dark;scroll-padding-top:7.5rem}
+html{scroll-padding-top:7.5rem}
 body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -42,14 +92,14 @@ a:hover{text-decoration:underline}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 header.site{position:sticky;top:0;z-index:20;background:var(--base);border-bottom:1px solid var(--border)}
 .hrow{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
-.wordmark{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
+.wordmark{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
 .wordmark .dot{color:var(--teal)}
 .wordmark:hover{text-decoration:none}
 nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font:600 13px var(--sans)}
-nav a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
-nav a:hover{color:var(--text);text-decoration:none}
+nav a,.themebtn{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 4px;background:none;border:0;font:600 13px var(--sans);cursor:pointer}
+nav a:hover,.themebtn:hover{color:var(--text);text-decoration:none}
 .crumb{margin:22px 0 0;font:12px var(--mono);color:var(--muted)}
-h1{margin:8px 0 4px;font-size:30px;letter-spacing:-.03em;line-height:1.15}
+h1{margin:8px 0 4px;font-family:var(--display);font-size:30px;letter-spacing:-.03em;line-height:1.15}
 .ids,.note,.disclaimer{color:var(--muted);font-size:13.5px;line-height:1.55}
 .note,.disclaimer{margin:0 0 14px}
 .banner{margin:0 0 14px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px}
@@ -74,6 +124,16 @@ th{color:var(--muted);font:600 12px var(--sans);text-transform:uppercase;letter-
 footer.site{padding:10px 0 36px;color:var(--muted);font-size:12.5px;text-align:center}
 footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44px}
 .answer{color:var(--text);font-size:16px;line-height:1.5;margin:0 0 12px}
+.faststats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:0 0 14px}
+.faststats .stat{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.faststats .lbl{display:block;color:var(--muted);font:12px var(--sans)}
+.faststats .val{font:600 18px var(--mono);font-variant-numeric:tabular-nums}
+.planall{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--teal);color:#06282d;font:700 13px var(--sans)}
+.planall:hover{text-decoration:none}
+.hrs.dim{color:var(--muted);font-style:italic}
+.correct{font:600 12px var(--sans)}
+.change-day{margin:0 0 18px}
+.change-date{font:600 12px var(--mono);color:var(--teal);margin:0 0 8px}
 @media (max-width:760px){
   header.site{background:var(--base)}
   .hrow{gap:8px;padding:8px 0;flex-wrap:nowrap}
@@ -121,7 +181,67 @@ def fit_title(candidates, used=None):
     return title
 
 
-def chrome(title, description, url, body, extra_head=""):
+def correction_mailto(name):
+    subject = urllib.parse.quote(f"Correction: {name}")
+    body = urllib.parse.quote(
+        f"Course: {name}\nWhat looks wrong:\n\nWhat it should say:\n\nSource (optional):\n"
+    )
+    return f"mailto:sophiaindexinfo@gmail.com?subject={subject}&amp;body={body}"
+
+
+def og_image_for(url):
+    path = url.replace(SITE, "") or "/"
+    if path.startswith("/courses/") and path.count("/") >= 3:
+        slug = path.strip("/").split("/")[1]
+        return f"{SITE}/og/courses/{slug}.png"
+    if path.startswith("/schools/") and path.rstrip("/") != "/schools":
+        slug = path.strip("/").split("/")[1]
+        return f"{SITE}/og/schools/{slug}.png"
+    mapping = {
+        "/": f"{SITE}/og/site.png",
+        "/schools/": f"{SITE}/og/schools.png",
+        "/no-touchstones/": f"{SITE}/og/no-touchstones.png",
+        "/report/": f"{SITE}/og/report.png",
+        "/changes/": f"{SITE}/og/changes.png",
+        "/privacy.html": f"{SITE}/og/privacy.png",
+        "/terms.html": f"{SITE}/og/terms.png",
+    }
+    return mapping.get(path, f"{SITE}/og/site.png")
+
+
+def breadcrumb_ld(url, crumbs):
+    items = []
+    for i, (name, href) in enumerate(crumbs, 1):
+        items.append({"@type": "ListItem", "position": i, "name": name, "item": href})
+    return {
+        "@type": "BreadcrumbList",
+        "@id": url + "#breadcrumb",
+        "itemListElement": items,
+    }
+
+
+def chrome(title, description, url, body, extra_head="", og_image=None, crumbs=None):
+    image = og_image or og_image_for(url)
+    ld = ""
+    if crumbs:
+        graph = [
+            {
+                "@type": "WebPage",
+                "@id": url + "#webpage",
+                "url": url,
+                "name": title,
+                "description": description,
+                "isPartOf": {"@id": SITE + "/#website"},
+                "breadcrumb": {"@id": url + "#breadcrumb"},
+                "inLanguage": "en",
+            },
+            breadcrumb_ld(url, crumbs),
+        ]
+        ld = (
+            '<script type="application/ld+json">\n'
+            + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=True, indent=2)
+            + "\n</script>"
+        )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -129,22 +249,29 @@ def chrome(title, description, url, body, extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
+{THEME_BOOT}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<meta name="theme-color" content="#191A1A">
 <link rel="canonical" href="{esc(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sophia Index">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(url)}">
-<meta property="og:image" content="{SITE}/og-card.png">
+<meta property="og:image" content="{esc(image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="{SITE}/og-card.png">
+<meta name="twitter:image" content="{esc(image)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/fonts/fonts.css">
+{ld}
 {extra_head}
 <style>{PAGE_CSS}</style>
 </head>
@@ -158,6 +285,7 @@ def chrome(title, description, url, body, extra_head=""):
         <a href="/schools/">Schools</a>
         <a href="/no-touchstones/">No touchstones</a>
         <a href="/?view=school">By school</a>
+        <button type="button" class="themebtn" id="themeBtn" aria-pressed="false">Light mode</button>
       </nav>
     </div>
   </div>
@@ -167,11 +295,13 @@ def chrome(title, description, url, body, extra_head=""):
 </main>
 <footer class="site">
   <div class="wrap">
+    <a href="/changes/">What changed</a>
     <a href="/terms.html">Terms of Use</a>
     <a href="/privacy.html">Privacy Policy</a>
     <div>sophiaindex.org · free, no signup, no ads · not affiliated with Sophia Learning</div>
   </div>
 </footer>
+<script>{THEME_SCRIPT}</script>
 <script src="/events.js" defer></script>
 <script src="/welcome.js" defer></script>
 <script data-goatcounter="https://sophiaidx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -254,10 +384,109 @@ def school_course_li(item, row, pair_row):
     plan = ""
     if row and row.get("course_code"):
         plan = f' · <a href="/?view=plan&amp;courses={esc(row["course_code"])}">Add to planner</a>'
-    return f"<li>{label}{plan}{equiv_html}{flag}</li>"
+    correct = f' · <a class="correct" href="{correction_mailto(name)}">Report a correction</a>' if name else ""
+    return f"<li>{label}{plan}{correct}{equiv_html}{flag}</li>"
 
 
-def render_school_page(school, rows, collected, pairs):
+def _touchstones(row):
+    try:
+        return int(float((row or {}).get("touchstones") or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def _credits(row):
+    try:
+        return int(float((row or {}).get("credits") or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def fastest_path_entries(school, rows, ratings):
+    by_ace, by_name = course_lookup(rows)
+    entries = []
+    seen = set()
+    for item in school.get("accepts") or []:
+        row = resolve_item(item, by_ace, by_name)
+        name = (row or {}).get("course_name") or item.get("name") or ""
+        key = name.lower()
+        if not name or key in seen:
+            continue
+        seen.add(key)
+        rating = (ratings or {}).get(name) or {}
+        n = int(rating.get("n") or 0)
+        hours = rating.get("h") if n >= 1 else None
+        entries.append({
+            "name": name,
+            "row": row,
+            "item": item,
+            "n": n,
+            "hours": hours,
+            "touchstones": _touchstones(row),
+            "credits": _credits(row),
+            "code": (row or {}).get("course_code") or "",
+            "slug": (row or {}).get("sophia_slug") or "",
+        })
+
+    def sort_key(entry):
+        if entry["hours"] is None:
+            return (1, entry["touchstones"], entry["name"].lower())
+        return (0, entry["hours"], entry["touchstones"], entry["name"].lower())
+
+    entries.sort(key=sort_key)
+    return entries
+
+
+def fastest_path_html(school, rows, ratings):
+    entries = fastest_path_entries(school, rows, ratings)
+    if not entries:
+        return ""
+    credits = sum(e["credits"] for e in entries)
+    reported = [e for e in entries if e["hours"] is not None]
+    hours_sum = sum(e["hours"] for e in reported)
+    hours_txt = "—"
+    if reported:
+        hours_txt = (str(int(hours_sum)) if float(hours_sum).is_integer() else f"{hours_sum:.1f}") + "h"
+    hours_sub = (
+        f"{len(reported)} of {len(entries)} courses have community hour reports"
+        if entries else ""
+    )
+    codes = [e["code"] for e in entries if e["code"]]
+    plan = ""
+    if codes:
+        href = "/?view=plan&amp;courses=" + urllib.parse.quote(",".join(codes), safe=",")
+        href += "&amp;school=" + urllib.parse.quote(school.get("name") or "")
+        plan = f'<p class="links"><a class="planall" href="{href}">Add all to plan</a></p>'
+    lis = []
+    for entry in entries:
+        href = f"/courses/{esc(entry['slug'])}/" if entry["slug"] else ""
+        label = f'<a href="{href}">{esc(entry["name"])}</a>' if href else esc(entry["name"])
+        if entry["hours"] is None:
+            hours = '<span class="meta">no reports yet</span>'
+        else:
+            dim = " dim" if entry["n"] < 3 else ""
+            hours = f'<span class="meta hrs{dim}">{esc(ratings_mod.hours_label({"h": entry["hours"], "n": entry["n"]}))}</span>'
+        ts = f'{entry["touchstones"]} touchstone' + ("" if entry["touchstones"] == 1 else "s")
+        cred = f'{entry["credits"]} credit' + ("" if entry["credits"] == 1 else "s") if entry["row"] else "credits unknown"
+        lis.append(f"<li>{label}{hours}<span class=\"equiv\">{esc(cred)} · {esc(ts)}</span></li>")
+    return f"""
+  <section class="card" id="fastest-path">
+    <h2>Fastest path</h2>
+    <p class="disclaimer">Accepted courses at this school, ordered by lowest community median hours when at least one report exists, then by fewest touchstones. Courses with no reports sit at the end. Hour figures with fewer than 3 reports are early estimates. Hours are never guessed. Confirm transfer with the registrar.</p>
+    <div class="faststats">
+      <div class="stat"><span class="lbl">Courses</span><span class="val">{len(entries)}</span></div>
+      <div class="stat"><span class="lbl">Total credits</span><span class="val">{credits}</span></div>
+      <div class="stat"><span class="lbl">Estimated hours</span><span class="val">{esc(hours_txt)}</span><span class="lbl">{esc(hours_sub)}</span></div>
+    </div>
+    {plan}
+    <ul class="plain">
+      {''.join(lis)}
+    </ul>
+  </section>
+"""
+
+
+def render_school_page(school, rows, collected, pairs, ratings=None):
     slug = school["slug"]
     url = f"{SITE}/schools/{slug}/"
     name = school.get("name") or slug
@@ -305,7 +534,9 @@ def render_school_page(school, rows, collected, pairs):
     <a href="/?view=school&amp;school={esc(name)}">Open in By school</a>
     <a href="/?view=plan&amp;school={esc(name)}">Plan with this school</a>
     <a href="/schools/">Compare schools</a>
+    <a href="#fastest-path">Fastest path</a>
   </p>
+  {fastest_path_html(school, rows, ratings or {})}
   <section class="card">
     <h2>Courses this school’s Sophia page lists as accepted</h2>
     <p class="disclaimer">This page copies the equivalency table Sophia publishes for {esc(name)}.{collected_bit} A course under “without transfer equivalency” is not shown as accepted. This is not an official evaluation. Confirm with the registrar before you enroll.</p>
@@ -321,7 +552,12 @@ def render_school_page(school, rows, collected, pairs):
     <ul class="plain">{''.join(declined_items)}</ul>
   </section>
 """
-    return chrome(title, description, url, body)
+    crumbs = [
+        ("Sophia Index", SITE + "/"),
+        ("Schools", SITE + "/schools/"),
+        (name, url),
+    ]
+    return chrome(title, description, url, body, crumbs=crumbs)
 
 
 def render_schools_index(partners):
@@ -414,7 +650,8 @@ document.getElementById("compareBtn").addEventListener("click", function(){{
 }})();
 </script>
 """
-    return chrome(title, description, url, body)
+    crumbs = [("Sophia Index", SITE + "/"), ("Schools", url)]
+    return chrome(title, description, url, body, crumbs=crumbs)
 
 
 def render_no_touchstones(rows, verified):
@@ -447,7 +684,8 @@ def render_no_touchstones(rows, verified):
         rows_html.append(
             "<tr>"
             f'<td data-l="Course"><a href="/courses/{esc(r["sophia_slug"])}/">{esc(r["course_name"])}</a>'
-            f'<span class="meta">{esc(r.get("course_code") or "")} · {esc(r.get("category") or "")}</span></td>'
+            f'<span class="meta">{esc(r.get("course_code") or "")} · {esc(r.get("category") or "")}</span>'
+            f'<a class="correct" href="{correction_mailto(r["course_name"])}">Report a correction</a></td>'
             f'<td data-l="Credits">{esc(r.get("credits") or "")}</td>'
             f'<td data-l="Challenges">{esc(r.get("challenges") or "")}</td>'
             f'<td data-l="Milestones">{esc(r.get("milestones") or "")}</td>'
@@ -473,7 +711,8 @@ def render_no_touchstones(rows, verified):
     extra = ""
     if verified:
         extra = f'<meta name="revised" content="{esc(verified)}">'
-    return chrome(title, description, url, body, extra_head=extra)
+    crumbs = [("Sophia Index", SITE + "/"), ("No touchstones", url)]
+    return chrome(title, description, url, body, extra_head=extra, crumbs=crumbs)
 
 
 def write_if_changed(path, body):
@@ -487,7 +726,154 @@ def write_if_changed(path, body):
             fh.write(body)
 
 
-def generate_extra(root, rows, partners, verified, dry_run=False):
+CHANGELOG_SINCE = "2026-08-06"
+SHOWN_FIELDS = {"challenges": "challenges", "touchstones": "touchstones"}
+
+
+def load_json_file(path, fallback):
+    if not os.path.exists(path):
+        return fallback
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def catalog_change_items(changelog):
+    items = []
+    for entry in changelog or []:
+        date = entry.get("date") or ""
+        if not date or date < CHANGELOG_SINCE:
+            continue
+        course = entry.get("course") or ""
+        if entry.get("type") == "course_added":
+            items.append({
+                "date": date,
+                "title": f"New course: {course}",
+                "body": entry.get("note") or "Sophia added this course to the public catalog.",
+                "href": entry.get("source") or "/",
+            })
+        elif entry.get("type") == "course_removed":
+            items.append({
+                "date": date,
+                "title": f"Course removed: {course}",
+                "body": entry.get("note") or "Sophia no longer lists this course.",
+                "href": "/",
+            })
+        elif entry.get("type") == "partner_inactive":
+            items.append({
+                "date": date,
+                "title": f"{course} is no longer an active Sophia program",
+                "body": entry.get("note") or "The stale partner list was removed.",
+                "href": "/schools/",
+            })
+        elif entry.get("field") in SHOWN_FIELDS:
+            field = SHOWN_FIELDS[entry["field"]]
+            items.append({
+                "date": date,
+                "title": f"{course}: {field} {entry.get('old')} → {entry.get('new')}",
+                "body": "Picked up by the daily check against Sophia’s public course page.",
+                "href": entry.get("source") or "/",
+            })
+    return items
+
+
+def collect_change_items(root):
+    site = load_json_file(os.path.join(root, "data", "site_updates.json"), [])
+    catalog = catalog_change_items(load_json_file(os.path.join(root, "data", "changelog.json"), []))
+    items = []
+    for entry in site:
+        items.append({
+            "date": entry.get("date") or "",
+            "title": entry.get("title") or "",
+            "body": entry.get("body") or "",
+            "href": entry.get("href") or "/changes/",
+            "kind": "site",
+        })
+    for entry in catalog:
+        entry = dict(entry)
+        entry["kind"] = "catalog"
+        items.append(entry)
+    items.sort(key=lambda e: (e.get("date") or "", e.get("title") or ""), reverse=True)
+    return items
+
+
+def render_changes_page(root):
+    url = f"{SITE}/changes/"
+    title = fit_title(["What changed — Sophia Index", "What changed"])
+    description = "Dated Sophia Index site updates, plus challenge and touchstone changes picked up from Sophia’s public course pages."
+    items = collect_change_items(root)
+    by_date = []
+    seen = {}
+    for item in items:
+        date = item.get("date") or "undated"
+        if date not in seen:
+            seen[date] = {"date": date, "items": []}
+            by_date.append(seen[date])
+        seen[date]["items"].append(item)
+    blocks = []
+    for group in by_date:
+        lis = []
+        for item in group["items"]:
+            href = item.get("href") or ""
+            title_html = esc(item.get("title") or "")
+            if href.startswith("http"):
+                title_html = f'<a href="{esc(href)}" rel="noopener nofollow">{title_html}</a>'
+            elif href.startswith("/"):
+                title_html = f'<a href="{esc(href)}">{title_html}</a>'
+            kind = "Site update" if item.get("kind") == "site" else "Catalog change"
+            lis.append(
+                f'<li><b>{title_html}</b><span class="meta">{esc(kind)}</span>'
+                f'<span class="equiv">{esc(item.get("body") or "")}</span></li>'
+            )
+        blocks.append(
+            f'<section class="card change-day"><h2 class="change-date">{esc(group["date"])}</h2>'
+            f'<ul class="plain">{"".join(lis)}</ul></section>'
+        )
+    body = f"""
+  <p class="crumb"><a href="/">Sophia Index</a> · What changed</p>
+  <h1>What changed</h1>
+  <p class="answer">Site updates and catalog changes, newest first.</p>
+  <p class="note">Catalog notes come from the same Updates list on the home page: challenge counts, touchstone counts, and new courses since {esc(CHANGELOG_SINCE)}. Site notes cover planning pages, the hours report, and later index changes. <a href="/changes/feed.xml">Atom feed</a>.</p>
+  {''.join(blocks) or '<p class="note">No dated changes are recorded yet.</p>'}
+"""
+    crumbs = [("Sophia Index", SITE + "/"), ("What changed", url)]
+    extra = '<link rel="alternate" type="application/atom+xml" title="Sophia Index changes" href="/changes/feed.xml">'
+    return chrome(title, description, url, body, extra_head=extra, crumbs=crumbs)
+
+
+def render_changes_feed(root):
+    items = collect_change_items(root)
+    updated = (items[0]["date"] + "T00:00:00Z") if items and items[0].get("date") else "2027-01-01T00:00:00Z"
+    entries = []
+    for i, item in enumerate(items[:80]):
+        date = item.get("date") or "2027-01-01"
+        href = item.get("href") or "/changes/"
+        if href.startswith("/"):
+            href = SITE + href
+        eid = f"{SITE}/changes/#{date}-{i}"
+        entries.append(
+            "  <entry>\n"
+            f"    <title>{esc(item.get('title') or 'Update')}</title>\n"
+            f"    <link href=\"{esc(href)}\"/>\n"
+            f"    <id>{esc(eid)}</id>\n"
+            f"    <updated>{esc(date)}T00:00:00Z</updated>\n"
+            f"    <summary>{esc(item.get('body') or '')}</summary>\n"
+            "  </entry>"
+        )
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        "  <title>Sophia Index — What changed</title>\n"
+        f"  <link href=\"{SITE}/changes/feed.xml\" rel=\"self\"/>\n"
+        f"  <link href=\"{SITE}/changes/\"/>\n"
+        f"  <updated>{esc(updated)}</updated>\n"
+        f"  <id>{SITE}/changes/</id>\n"
+        "  <author><name>Sophia Index</name></author>\n"
+        + "\n".join(entries)
+        + "\n</feed>\n"
+    )
+
+
+def generate_extra(root, rows, partners, verified, dry_run=False, ratings=None):
     pairs = lecture_lab_pairs(rows)
     schools = []
     if partners:
@@ -508,9 +894,12 @@ def generate_extra(root, rows, partners, verified, dry_run=False):
         shutil.rmtree(os.path.join(school_root, slug))
         print(f"removed schools/{slug}/")
     collected = (partners or {}).get("collected") or ""
+    ratings = ratings or {}
     for school in schools:
         dest = os.path.join(school_root, school["slug"], "index.html")
-        write_if_changed(dest, render_school_page(school, rows, collected, pairs))
+        write_if_changed(dest, render_school_page(school, rows, collected, pairs, ratings))
     write_if_changed(os.path.join(school_root, "index.html"), render_schools_index(partners or {"schools": []}))
     write_if_changed(os.path.join(root, "no-touchstones", "index.html"), render_no_touchstones(rows, verified))
+    write_if_changed(os.path.join(root, "changes", "index.html"), render_changes_page(root))
+    write_if_changed(os.path.join(root, "changes", "feed.xml"), render_changes_feed(root))
     return {"school_slugs": sorted(wanted), "pairs": pairs}

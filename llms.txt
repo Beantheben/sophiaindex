@@ -15,6 +15,8 @@ Last verified against sophia.org: 2027-01-01.
 - School pages: https://sophiaindex.org/schools/<slug>/ (example: https://sophiaindex.org/schools/snhu/)
 - Planner: https://sophiaindex.org/?view=plan
 - Report your hours: https://sophiaindex.org/report/
+- What changed: https://sophiaindex.org/changes/
+- Changes feed: https://sophiaindex.org/changes/feed.xml
 - Privacy: https://sophiaindex.org/privacy.html
 - Terms: https://sophiaindex.org/terms.html
 

@@ -1,0 +1,44 @@
+[
+  {
+    "date": "2027-01-01",
+    "title": "Link previews, fastest school paths, corrections, and a What changed feed",
+    "body": "Course, school, and site pages now have share images. Each school page lists accepted courses from lowest community hours, then fewest touchstones. Course rows and pages have a Report a correction email link. /changes/ lists dated site updates, with an Atom feed.",
+    "href": "/changes/"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "On-site Report your hours page",
+    "body": "Students can report hours on sophiaindex.org. Answers still go to the existing Google Form, so the community sheet stays the same.",
+    "href": "/report/"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Phone layout, planner export, and privacy polish",
+    "body": "The phone header is shorter, tap targets are larger, the planner can print or download a CSV, and privacy copy matches how the site actually works.",
+    "href": "/"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Shareable filters, planner, school pages, ACE dates, and syllabus details",
+    "body": "Search and sort can live in the URL. A planner stores a course list in the browser. Each partner school has a page, /schools/ can compare schools, and course pages show ACE dates and syllabus touchstone titles when those sources list them.",
+    "href": "/schools/"
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Course counts and partner lists updated from Sophia",
+    "body": "The daily check recorded 59 field changes and refreshed partner school lists from Sophia’s public pages.",
+    "href": "/"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Partner school lists updated",
+    "body": "Partner transfer lists were refreshed from Sophia’s public school pages.",
+    "href": "/schools/"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Central Michigan University Online removed from partner lists",
+    "body": "Sophia’s Central Michigan University Online page now says the program is no longer active. The dead link and stale transfer list were removed. Confirm with the registrar.",
+    "href": "/schools/"
+  }
+]

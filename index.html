@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://sophiaidx.goatcounter.com https://gc.zgo.at; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://sophiaidx.goatcounter.com https://gc.zgo.at; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self'">
+<script>
+(function(){try{var s=localStorage.getItem("sophiaindex.theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
 <title>Sophia Index — every Sophia course, counted</title>
 <meta name="description" content="Exact challenge, touchstone, and milestone counts for every Sophia course — which need no writing, how many schools accept each, and community-reported hours.">
 <link rel="canonical" href="https://sophiaindex.org/">
@@ -13,10 +16,12 @@
 <meta property="og:title" content="Every Sophia course, counted">
 <meta property="og:description" content="Exact challenge, touchstone, and milestone counts for every Sophia course — which need no writing, how many schools accept each, and community-reported hours.">
 <meta property="og:url" content="https://sophiaindex.org/">
+<meta property="og:image" content="https://sophiaindex.org/og/site.png">
+<meta name="theme-color" content="#191A1A">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sophia Index — every Sophia course, counted">
 <meta name="twitter:description" content="Exact challenge, touchstone, and milestone counts for every Sophia course — which need no writing, how many schools accept each, and community-reported hours.">
-<meta name="twitter:image" content="https://sophiaindex.org/og-card.png">
+<meta name="twitter:image" content="https://sophiaindex.org/og/site.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,8 +31,43 @@
       "@id": "https://sophiaindex.org/#website",
       "name": "Sophia Index",
       "url": "https://sophiaindex.org/",
-      "description": "Exact challenge, touchstone, and milestone counts for every Sophia course, plus community-reported hours.",
-      "inLanguage": "en"
+      "description": "Unofficial index of Sophia Learning courses. Not affiliated with Sophia Learning. Exact challenge, touchstone, and milestone counts, plus community-reported hours.",
+      "inLanguage": "en",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://sophiaindex.org/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sophiaindex.org/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Sophia Index?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The counts Sophia doesn't publish in one place: exact challenges, touchstones, and milestones for every course, pulled from course structures and the public catalog, kept current."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the hours come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every hours figure is the median of community reports for that course, with n shown so you can judge it. Figures with fewer than 3 reports are shown faded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Sophia Index affiliated with Sophia Learning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Sophia Index is an independent, unofficial reference. It is not affiliated with, endorsed by, or sponsored by Sophia Learning."
+          }
+        }
+      ]
     },
     {
       "@type": "Dataset",
@@ -68,22 +108,48 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="Sophia Index changes" href="/changes/feed.xml">
 
 <!-- social share image -->
-<meta property="og:image" content="https://sophiaindex.org/og-card.png">
+<meta property="og:image" content="https://sophiaindex.org/og/site.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <script src="vendor/papaparse.min.js" defer></script>
 <style>
-:root{
+:root,html[data-theme=dark]{
   --base:#191A1A; --panel:#202222; --panel2:#26292A; --border:#2D2F2F;
   --text:#E8E8E6; --muted:#8D9191; --teal:#20B8CD; --teal-dim:#1A8D9D;
   --amber:#D9A441; --radius:12px;
   --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+html[data-theme=light]{
+  --base:#F4F5F4; --panel:#FFFFFF; --panel2:#EEF0F0; --border:#D5D8D8;
+  --text:#1A1C1C; --muted:#4A5151; --teal:#0B6E7C; --teal-dim:#0A5E6A;
+  --amber:#8A5A00;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-html{color-scheme:dark;scroll-padding-top:7.5rem}
+html{scroll-padding-top:7.5rem}
+.skip{position:absolute;left:-9999px;top:8px;z-index:40;background:var(--panel);color:var(--text);border:1px solid var(--teal);border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}
+.skip:focus{left:16px}
+.themebtn{background:none;border:1px solid var(--border);color:var(--muted);font:600 12px var(--sans);padding:5px 11px;border-radius:999px;cursor:pointer;min-height:44px}
+.comparebar{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid var(--teal-dim);border-radius:var(--radius);background:var(--panel)}
+.comparebar.show{display:flex}
+.cmp{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 12px var(--sans);color:var(--muted);margin-top:4px}
+td.name .correctlink{margin-left:8px}
+.cmp input{accent-color:var(--teal);width:18px;height:18px}
+.correctlink{color:var(--teal);font:600 12px var(--sans);display:inline-flex;align-items:center;min-height:44px}
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cmpcard{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px}
+.cmpcard h4{margin:0 0 8px;font-size:16px}
+.cmpcard dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;font:13px var(--sans)}
+.cmpcard dt{color:var(--muted)}
+.faq{margin:18px 0 0}
+.faq dt{font-weight:600;margin:10px 0 4px}
+.faq dd{margin:0 0 8px;color:var(--muted)}
 body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -105,7 +171,7 @@ nav.views button.on{background:var(--panel);border-color:var(--border);color:var
 nav.views button:hover{color:var(--text)}
 .contactlink{color:var(--muted);font:600 13px var(--sans);padding:7px 12px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .contactlink:hover{color:var(--text);text-decoration:none}
-.ratecta{background:var(--teal);color:#06282d;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.ratecta{background:#20B8CD;color:#06282d;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .ratecta:hover{text-decoration:none;background:#3fc7da}
 .keycard{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:18px 0 0}
 .keycard>summary{list-style:none;cursor:pointer}
@@ -195,13 +261,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .d-actions .close,.d-actions a.page,.d-head .close{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer;min-height:44px}
 .d-actions a.page:hover{text-decoration:none;border-color:var(--teal-dim)}
 .schoolprose{max-width:none}
-#schoolPick button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:10px;margin:0 0 6px;cursor:pointer}
+#schoolPick button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:10px;margin:0 0 6px;cursor:pointer;min-height:44px}
 #schoolPick button:hover{border-color:var(--teal-dim)}
+.pickhead{margin:10px 0 8px;font:600 12px var(--sans);color:var(--muted);letter-spacing:.02em}
+.other-schools{margin:12px 0 0}
+.other-schools>summary{cursor:pointer;color:var(--muted);font:600 13px var(--sans);min-height:44px;display:flex;align-items:center}
+.other-school-list{max-height:320px;overflow:auto;margin-top:8px}
 #schoolResult h4{margin:16px 0 6px;font-size:17px;letter-spacing:-.01em}
 .slist{list-style:none;margin:8px 0 0;padding:0}
 .slist li{padding:7px 0;border-top:1px solid var(--border);font-size:14px}
 .slist .equiv{display:block;color:var(--muted);font-size:12.5px}
-.school-note{color:#c9cbc9;font-size:13.5px;line-height:1.55;margin:0 0 8px}
+.school-note{color:var(--text);font-size:13.5px;line-height:1.55;margin:0 0 8px;opacity:.92}
 details.declined{margin-top:14px;font-size:13.5px;color:var(--muted)}
 details.declined summary{cursor:pointer;color:var(--text);font-weight:600}
 button.linkish{background:none;border:none;padding:0;color:var(--teal);font:inherit;cursor:pointer}
@@ -211,7 +281,7 @@ button.linkish:hover{text-decoration:underline}
 .prose{padding:22px;max-width:720px;font-size:14.5px}
 .prose h3{margin:22px 0 8px;font-size:16px}
 .prose h3:first-child{margin-top:0}
-.prose p{margin:0 0 12px;color:#c9cbc9}
+.prose p{margin:0 0 12px;color:var(--text)}
 .prose code{font:12.5px var(--mono);background:var(--panel2);padding:1px 5px;border-radius:5px}
 
 footer.site{padding:26px 0 40px;color:var(--muted);font-size:12.5px;text-align:center}
@@ -279,7 +349,7 @@ footer.site .sep{margin:0 8px;opacity:.5}
 td.planact{white-space:nowrap}
 .planwrap{padding:18px 16px 20px}
 .planwrap h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
-.planlead{margin:0 0 14px;color:#c9cbc9;font-size:14px;line-height:1.55}
+.planlead{margin:0 0 14px;color:var(--text);font-size:14px;line-height:1.55}
 .planlead b{color:var(--text)}
 .planbanner{margin:0 0 14px;padding:12px 14px;border:1px solid var(--teal-dim);border-radius:10px;background:rgba(32,184,205,.08);font-size:13.5px;line-height:1.5}
 .planbanner p{margin:0 0 10px}
@@ -289,7 +359,7 @@ td.planact{white-space:nowrap}
 .planstat .lbl{display:block;color:var(--muted);font:12px var(--sans)}
 .planstat .val{font:600 18px var(--mono);font-variant-numeric:tabular-nums}
 .planstat .sub{display:block;margin-top:3px;color:var(--muted);font:12px var(--sans);line-height:1.4}
-.plannote{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;color:#c9cbc9;font-size:13.5px;line-height:1.55}
+.plannote{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13.5px;line-height:1.55}
 .plannote b{color:var(--text)}
 .planlist{list-style:none;margin:0;padding:0}
 .planitem{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--border)}
@@ -357,6 +427,7 @@ td.planact{white-space:nowrap}
   nav.views{flex-wrap:nowrap;overflow-x:auto;width:calc(100% - 150px);-webkit-overflow-scrolling:touch}
   nav.views button{flex:none;padding:7px 10px}
   .phonesort{display:flex}
+  .skip{position:static;left:auto;margin:10px 0 0;font-size:13px;border:0;padding:0;background:none;color:var(--teal);min-height:44px}
   .keycard{padding:10px 14px;margin-top:12px}
   .keygrid{gap:8px 16px}
 }
@@ -374,6 +445,7 @@ td.planact{white-space:nowrap}
 </style>
 </head>
 <body>
+<a class="skip" href="#tblStd">Skip to results</a>
 
 <header class="site">
   <div class="wrap">
@@ -381,6 +453,7 @@ td.planact{white-space:nowrap}
       <h1 class="wordmark">sophia<span class="dot">·</span>index</h1>
       <div class="hmeta">
         <button id="btnUpdates" class="updbtn" type="button" aria-haspopup="dialog"><span class="dotnew"></span>Updates</button>
+        <button id="themeBtn" class="themebtn" type="button" aria-pressed="false">Light mode</button>
         <span class="meta">verified <b id="mVerified">—</b></span>
         <a class="contactlink" href="mailto:sophiaindexinfo@gmail.com">Contact</a>
       </div>
@@ -391,6 +464,7 @@ td.planact{white-space:nowrap}
         <button id="tabTiers" type="button">Writing tiers</button>
         <button id="tabSchool" type="button">By school</button>
         <button id="tabPlan" type="button">Planner</button>
+        <button id="tabCompare" type="button">Compare</button>
         <button id="tabAbout" type="button">About</button>
       </nav>
       <a class="ratecta" id="rateTop" href="/report/">Report your hours</a>
@@ -419,6 +493,11 @@ td.planact{white-space:nowrap}
     <div class="phonesort">
       <label for="phoneSort">Sort by</label>
       <select id="phoneSort" aria-label="Sort courses"></select>
+    </div>
+    <div class="comparebar" id="compareBar">
+      <span id="compareCount">0 courses selected</span>
+      <button type="button" class="copybtn" id="openCompare">Compare</button>
+      <button type="button" class="copybtn" id="clearCompare">Clear</button>
     </div>
     <div class="card tablecard">
       <h2>Courses <span class="sub" id="stdCount"></span></h2>
@@ -497,6 +576,7 @@ td.planact{white-space:nowrap}
       <div class="planwrap">
         <h3>Course planner</h3>
         <p class="planlead">Build a personal Sophia plan in this browser. Totals come from this site’s course counts and community hour medians. Nothing is sent to a server. Confirm transfer with your registrar before you enroll.</p>
+        <p class="school-note">New feature, with more updates coming. Have an idea or a fix for the planner? Email <a href="mailto:sophiaindexinfo@gmail.com?subject=Course%20planner%20suggestion">sophiaindexinfo@gmail.com</a>.</p>
         <div id="planBanner" class="planbanner" hidden></div>
         <div class="planschool">
           <span class="lbl">Target school <span style="font-weight:400;color:var(--muted)">(optional)</span></span>
@@ -523,6 +603,16 @@ td.planact{white-space:nowrap}
     </div>
   </section>
 
+  <section id="viewCompare" hidden>
+    <div class="card">
+      <div class="planwrap">
+        <h3>Compare courses</h3>
+        <p class="planlead">Select 2 or 3 courses from the table, a course page, or this view. The address keeps the comparison as <code>?compare=</code> so you can share it. Hours and difficulty appear only when the community sheet has reports.</p>
+        <div id="compareOut"><p class="planempty">Choose 2 or 3 courses to compare.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="viewAbout" hidden>
     <div class="card"><div class="prose">
       <h3>What this is</h3>
@@ -538,7 +628,16 @@ td.planact{white-space:nowrap}
       <p>The Courses view keeps search, category, credits, the no-writing filter, the active tab, and table sort in the page URL, so a copied link reopens the same list. The By school tab lists the courses a partner school’s Sophia page marks as accepted, and those courses can be added to the Planner. The Planner stores your selected courses, and an optional target school, in this browser and can encode them in a share link. Opening a shared plan does not replace a plan already saved here unless you choose to import it.</p>
       <h3>Accuracy</h3>
       <p>Counts describe the <b>current</b> version of each course as listed in Sophia's catalog. Sophia revises courses; if you enrolled a while ago your dashboard may differ. Assignment counts are structure, not effort — a course with 8 assignments can be slower than one with 20 if three of them are essays. That's what the hours column is for.</p>
-      <p>Course counts are checked against Sophia's public catalog and stored with this site. Hours come from the community form and update on this page automatically. Last verified date is in the header. Spot an error? Report it through the same form.</p>
+      <p>Course counts are checked against Sophia's public catalog and stored with this site. Hours come from the community form and update on this page automatically. Last verified date is in the header. Spot an error? Use Report a correction on the course row or course page.</p>
+      <h3>Questions</h3>
+      <dl class="faq" id="faq">
+        <dt>What is Sophia Index?</dt>
+        <dd>The counts Sophia doesn't publish in one place: exact challenges, touchstones, and milestones for every course, pulled from course structures and the public catalog, kept current.</dd>
+        <dt>Where do the hours come from?</dt>
+        <dd>Every hours figure is the median of community reports for that course, with n shown so you can judge it. Figures with fewer than 3 reports are shown faded.</dd>
+        <dt>Is Sophia Index affiliated with Sophia Learning?</dt>
+        <dd>No. Sophia Index is an independent, unofficial reference. It is not affiliated with, endorsed by, or sponsored by Sophia Learning.</dd>
+      </dl>
     </div></div>
   </section>
 </main>
@@ -548,6 +647,7 @@ td.planact{white-space:nowrap}
 
 <footer class="site">
   <div class="wrap">
+    <a href="changes/" style="display:inline-block;margin:0 6px 14px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;color:var(--teal);font:600 13px var(--sans);text-decoration:none">What changed</a>
     <a href="terms.html" style="display:inline-block;margin:0 6px 14px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;color:var(--teal);font:600 13px var(--sans);text-decoration:none">Terms of Use</a>
     <a href="privacy.html" style="display:inline-block;margin:0 6px 14px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;color:var(--teal);font:600 13px var(--sans);text-decoration:none">Privacy Policy</a>
     <div>sophiaindex.org<span class="sep">·</span>free, no signup, no ads<span class="sep">·</span>not affiliated with Sophia Learning</div>
@@ -567,7 +667,7 @@ var FORM = "/report/";
 var PREFILL = FORM + "?course=";
 var LOWQ = 54; // bottom-quintile partner warning threshold
 
-var S = {courses:[],labs:[],ratings:{},sortK:"course_name",sortDir:1,labSortK:"course_name",labSortDir:1,cached:null,changelog:null,plan:[],savedPlan:[],savedSchool:"",targetSchool:"",sharedPlan:null,urlReady:false,view:"table",ace:null,touchstones:null};
+var S = {courses:[],labs:[],ratings:{},sortK:"course_name",sortDir:1,labSortK:"course_name",labSortDir:1,cached:null,changelog:null,plan:[],savedPlan:[],savedSchool:"",targetSchool:"",sharedPlan:null,urlReady:false,view:"table",ace:null,touchstones:null,compare:[]};
 var PLAN_KEY = "sophiaindex.plan";
 var STD_SORT = {course_name:1,credits:1,units:1,challenges:1,touchstones:1,milestones:1,standalone_final:1,transfer_partners:1,_hrs:1};
 var LAB_SORT = {course_name:1,units:1,lessons:1,activities:1,touchstones:1,transfer_partners:1,_hrs:1};
@@ -647,6 +747,7 @@ function applyData(courses,labs,ratings){
   applyFiltersFromUrl();
   resolvePlansAfterData();
   render(); renderTiers(); renderUpdates(); renderPlan();
+  if(currentViewName()==="compare") renderCompare();
   setHeaderHeight();
   if(S.partners && !document.getElementById("viewSchool").hidden) renderSchool();
   if(S.targetSchool) ensureSchool();
@@ -682,6 +783,16 @@ function load(){
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function num(v){var n=parseFloat(v);return isNaN(n)?-1:n;}
 function ratingOf(name){return S.ratings[name]||null;}
+function correctionHref(name){
+  var subject=encodeURIComponent("Correction: "+name);
+  var body=encodeURIComponent("Course: "+name+"\nWhat looks wrong:\n\nWhat it should say:\n\nSource (optional):\n");
+  return "mailto:sophiaindexinfo@gmail.com?subject="+subject+"&body="+body;
+}
+function compareBox(r){
+  if(!r || !r.sophia_slug) return "";
+  var on=S.compare.indexOf(r.sophia_slug)>=0;
+  return '<label class="cmp" onclick="event.stopPropagation()"><input type="checkbox" data-compare="'+esc(r.sophia_slug)+'"'+(on?" checked":"")+' aria-label="Compare '+esc(r.course_name)+'"> Compare</label>';
+}
 function hoursCell(name){
   var g=ratingOf(name);
   if(g&&g.n>0&&!isNaN(g.h)){
@@ -771,7 +882,7 @@ function render(){
     if(kc>0) tsHtml += ' <span class="pill kc">+'+kc+' KC</span>';
     var ret = (r.retired==="Y") ? ' <span class="pill retired">RETIRED</span>' : '';
     return '<tr data-id="'+esc(r.ace_id)+'" tabindex="0">'+
-      '<td class="name"><span class="cn">'+esc(r.course_name)+ret+'</span><br><span class="cc">'+esc(r.course_code)+' · '+esc(r.category)+'</span></td>'+
+      '<td class="name"><span class="cn">'+esc(r.course_name)+ret+'</span><br><span class="cc">'+esc(r.course_code)+' · '+esc(r.category)+'</span> '+compareBox(r)+' <a class="correctlink" href="'+correctionHref(r.course_name)+'" onclick="event.stopPropagation()">Report a correction</a></td>'+
       '<td class="num" data-l="Credits">'+esc(r.credits)+'</td>'+
       '<td class="num hideM" data-l="Units">'+esc(r.units)+'</td>'+
       '<td class="num" data-l="Challenges">'+esc(r.challenges)+'</td>'+
@@ -795,7 +906,7 @@ function renderLabs(){
   var rows=sortRows(S.labs,S.labSortK,S.labSortDir);
   document.querySelector("#tblLab tbody").innerHTML=rows.map(function(r){
     return '<tr data-id="'+esc(r.ace_id)+'" tabindex="0">'+
-      '<td class="name"><span class="cn">'+esc(r.course_name)+'</span><br><span class="cc">'+esc(r.course_code)+' · 1 cr · pass/fail</span></td>'+
+      '<td class="name"><span class="cn">'+esc(r.course_name)+'</span><br><span class="cc">'+esc(r.course_code)+' · 1 cr · pass/fail</span> '+compareBox(r)+' <a class="correctlink" href="'+correctionHref(r.course_name)+'" onclick="event.stopPropagation()">Report a correction</a></td>'+
       '<td class="num hideM" data-l="Units">'+esc(r.units)+'</td>'+
       '<td class="num" data-l="Lessons">'+esc(r.lessons)+'</td>'+
       '<td class="num" data-l="Activities">'+esc(r.activities)+'</td>'+
@@ -880,11 +991,11 @@ function openDetail(id){
   if(pair && pair.sophia_slug) pageLinks += '<a class="page" href="/courses/'+encodeURIComponent(pair.sophia_slug)+'/">'+(isLab(r)?"Lecture page":"Lab page")+'</a>';
   var tsHtml = touchstoneDetailHtml(r);
   var d=document.getElementById("detail");
-  d.innerHTML='<div class="d-head"><h3>'+esc(r.course_name)+'</h3><div class="ids">'+esc(r.course_code)+' · '+esc(r.ace_id)+' · verified '+esc(r.last_verified)+'</div></div>'+
+  d.innerHTML='<div class="d-head"><h3>'+esc(r.course_name)+'</h3><div class="ids">'+esc(r.course_code)+' · '+esc(r.ace_id)+(r.last_verified?' · Last verified '+esc(r.last_verified):'')+'</div></div>'+
   '<div class="d-body"><div class="d-grid">'+rows.map(function(x){return '<span class="lbl">'+esc(x[0])+'</span><span>'+esc(x[1])+'</span>';}).join("")+'</div>'+
   (isLab(r)?'<p class="d-note">Labs are separate 1-credit enrollments designed to pair with the lecture course.</p>':'')+
   tsHtml+
-  '<div class="d-actions">'+planBtn(r)+pageLinks+'<a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
+  '<div class="d-actions">'+planBtn(r)+pageLinks+'<a class="page" href="/?compare='+encodeURIComponent(r.sophia_slug||'')+'">Compare</a><a class="page" href="'+correctionHref(r.course_name)+'">Report a correction</a><a class="ratecta" href="'+PREFILL+encodeURIComponent(r.course_name)+'">Report your hours</a><button class="close" onclick="document.getElementById(\'detail\').close()">Close</button></div></div>';
   d.showModal();
 }
 document.addEventListener("click",function(e){
@@ -940,13 +1051,14 @@ function renderTiers(){
 }
 
 /* ---------- view switching & controls ---------- */
-var tabs={tabTable:"viewTable",tabTiers:"viewTiers",tabSchool:"viewSchool",tabPlan:"viewPlan",tabAbout:"viewAbout"};
-var viewIds={table:"tabTable",tiers:"tabTiers",school:"tabSchool",plan:"tabPlan",about:"tabAbout"};
+var tabs={tabTable:"viewTable",tabTiers:"viewTiers",tabSchool:"viewSchool",tabPlan:"viewPlan",tabCompare:"viewCompare",tabAbout:"viewAbout"};
+var viewIds={table:"tabTable",tiers:"tabTiers",school:"tabSchool",plan:"tabPlan",compare:"tabCompare",about:"tabAbout"};
 function currentViewName(){
   var id=Object.keys(tabs).find(function(t){return document.getElementById(t).classList.contains("on");});
   if(id==="tabTiers") return "tiers";
   if(id==="tabSchool") return "school";
   if(id==="tabPlan") return "plan";
+  if(id==="tabCompare") return "compare";
   if(id==="tabAbout") return "about";
   return "table";
 }
@@ -958,9 +1070,10 @@ function showView(id){
   S.view = currentViewName();
   if(id==="tabSchool") ensureSchool();
   if(id==="tabPlan"){
-    if(S.targetSchool) ensureSchool();
+    ensureSchool();
     renderPlan();
   }
+  if(id==="tabCompare") renderCompare();
   syncUrl();
 }
 Object.keys(tabs).forEach(function(id){
@@ -977,6 +1090,7 @@ document.querySelectorAll("#tblStd thead th").forEach(function(th){
   th.addEventListener("click",function(){
     if(!th.dataset.k) return;
     if(S.sortK===th.dataset.k) S.sortDir*=-1; else {S.sortK=th.dataset.k;S.sortDir=1;}
+    try{ localStorage.setItem("sophiaindex.phoneSort", S.sortK+":"+S.sortDir); }catch(e){}
     render(); syncUrl();
   });
 });
@@ -984,6 +1098,7 @@ document.querySelectorAll("#tblLab thead th").forEach(function(th){
   th.addEventListener("click",function(){
     if(!th.dataset.k) return;
     if(S.labSortK===th.dataset.k) S.labSortDir*=-1; else {S.labSortK=th.dataset.k;S.labSortDir=1;}
+    try{ localStorage.setItem("sophiaindex.phoneLabSort", S.labSortK+":"+S.labSortDir); }catch(e){}
     renderLabs(); syncUrl();
   });
 });
@@ -1044,6 +1159,10 @@ function applyPhoneSort(sel, lab){
     if(!STD_SORT[k]) return;
     S.sortK=k; S.sortDir=dir; render();
   }
+  try{
+    localStorage.setItem("sophiaindex.phoneSort", S.sortK+":"+S.sortDir);
+    localStorage.setItem("sophiaindex.phoneLabSort", S.labSortK+":"+S.labSortDir);
+  }catch(e){}
   syncUrl();
 }
 document.getElementById("phoneSort").addEventListener("change", function(){ applyPhoneSort(this, false); });
@@ -1142,7 +1261,7 @@ function renderUpdates(){
   });
   html+='</div><div class="u-foot">Counts describe Sophia\u2019s current published course pages. '+
         'If you are already enrolled, your version may not have been updated. '+
-        'Not affiliated with Sophia Learning.</div>';
+        'Not affiliated with Sophia Learning. <a href="/changes/">See what changed</a>.</div>';
   html=html.replace('<div class="d-head"><h3>What Sophia changed</h3>',
     '<div class="d-head"><div class="d-top"><h3>What Sophia changed</h3><button type="button" class="close u-close" id="updatesClose">Close</button></div>');
   d.innerHTML=html;
@@ -1252,6 +1371,12 @@ function renderSchool(){
   var needle = document.getElementById("schoolQ").value.trim().toLowerCase();
   pick.innerHTML = "";
   result.innerHTML = "";
+  if(!needle){
+    updateSchoolPlanBar(null);
+    renderSchoolPicker(pick, doc.schools, "", "data-school");
+    result.innerHTML = '<p class="school-note">Partner schools with a Sophia course list are shown first. Search by college name, or pick a school. A partner school opens the courses its Sophia transfer page lists as accepted.</p>';
+    return;
+  }
   if(needle.length<2){
     updateSchoolPlanBar(null);
     result.innerHTML = '<p class="school-note">Search by college name. A partner school opens the courses its Sophia transfer page lists as accepted.</p>';
@@ -1279,13 +1404,33 @@ function renderSchool(){
     result.innerHTML = '<p class="school-note">No school by that name is in Sophia’s public directory as of '+(doc.collected||"the collection date")+'. The directory is not every college in the country. Confirm with the registrar.</p>';
     return;
   }
-  pick.innerHTML = hits.slice(0, 20).map(function(s){
-    var tag = s.partner ? "" : ' <span class="u-what">no published course list</span>';
-    return '<button type="button" data-school="'+esc(s.name)+'">'+esc(s.name)+(s.state?' · '+esc(s.state):'')+tag+'</button>';
-  }).join("");
-  if(hits.length>20){
-    pick.innerHTML += '<p class="school-note">Showing 20 of '+hits.length+'. Keep typing to narrow it.</p>';
-  }
+  renderSchoolPicker(pick, hits, needle, "data-school");
+}
+function schoolNameSort(a,b){
+  return (a.name||"").localeCompare(b.name||"", undefined, {sensitivity:"base"});
+}
+function schoolPickButton(s, attr){
+  var tag = s.partner ? "" : ' <span class="u-what">no published course list</span>';
+  return '<button type="button" '+attr+'="'+esc(s.name)+'">'+esc(s.name)+(s.state?' · '+esc(s.state):'')+tag+'</button>';
+}
+function renderSchoolPicker(pick, schools, needle, attr){
+  var all = (S.partners && S.partners.schools) || schools || [];
+  var partnerN = all.filter(function(s){ return s.partner; }).length;
+  var otherN = all.filter(function(s){ return !s.partner; }).length;
+  var partners = schools.filter(function(s){ return s.partner; }).sort(schoolNameSort);
+  var others = schools.filter(function(s){ return !s.partner; }).sort(schoolNameSort);
+  var html = '<p class="pickhead">Schools with a Sophia course list ('+partnerN+')</p>';
+  html += partners.length
+    ? partners.map(function(s){ return schoolPickButton(s, attr); }).join("")
+    : '<p class="school-note">No partner school matches that name.</p>';
+  html += '<details class="other-schools"'+(needle ? " open" : "")+'>';
+  html += '<summary>Other schools, no course list from Sophia ('+otherN+')</summary>';
+  html += '<div class="other-school-list">';
+  html += others.length
+    ? others.map(function(s){ return schoolPickButton(s, attr); }).join("")
+    : '<p class="school-note">No other school matches that name.</p>';
+  html += '</div></details>';
+  pick.innerHTML = html;
 }
 function ensureSchool(){
   if(S.partners){ renderSchool(); return; }
@@ -1485,17 +1630,19 @@ function renderPlanSchool(){
         : "Add courses to check them against "+school.name+"’s published accepted list.";
     }
   }
-  if(q.length<2 || !S.partners || !S.partners.schools){ pick.innerHTML=""; return; }
+  if(!S.partners || !S.partners.schools){ pick.innerHTML=""; return; }
+  if(!q){
+    renderSchoolPicker(pick, S.partners.schools, "", "data-plan-school");
+    return;
+  }
+  if(q.length<2){ pick.innerHTML=""; return; }
   var needle=q.toLowerCase();
-  var hits=S.partners.schools.filter(function(s){ return (s.name||"").toLowerCase().indexOf(needle)>=0; }).slice(0,12);
+  var hits=S.partners.schools.filter(function(s){ return (s.name||"").toLowerCase().indexOf(needle)>=0; });
   if(!hits.length){
     pick.innerHTML='<p class="planempty">No school by that name is in Sophia’s public directory.</p>';
     return;
   }
-  pick.innerHTML=hits.map(function(s){
-    var tag=s.partner?"":' <span class="cc">no published course list</span>';
-    return '<button type="button" data-plan-school="'+esc(s.name)+'">'+esc(s.name)+(s.state?' · '+esc(s.state):'')+tag+'</button>';
-  }).join("");
+  renderSchoolPicker(pick, hits, needle, "data-plan-school");
 }
 function hoursEstimate(row){
   var g=ratingOf(row.course_name);
@@ -1719,6 +1866,22 @@ function applyFiltersFromUrl(){
   var ldir=(p.get("ldir")||"").toLowerCase();
   if(ldir==="desc" || ldir==="-1") S.labSortDir=-1;
   else if(ldir==="asc" || ldir==="1") S.labSortDir=1;
+  if(!sort){
+    try{
+      var stored=localStorage.getItem("sophiaindex.phoneSort")||"";
+      var parts=stored.split(":");
+      if(STD_SORT[parts[0]]){ S.sortK=parts[0]; S.sortDir=parts[1]==="-1"?-1:1; }
+    }catch(e){}
+  }
+  if(!lsort){
+    try{
+      var storedLab=localStorage.getItem("sophiaindex.phoneLabSort")||"";
+      var labParts=storedLab.split(":");
+      if(LAB_SORT[labParts[0]]){ S.labSortK=labParts[0]; S.labSortDir=labParts[1]==="-1"?-1:1; }
+    }catch(e){}
+  }
+  var compare=(p.get("compare")||"").split(",").map(function(s){return s.trim();}).filter(Boolean).slice(0,3);
+  if(compare.length) S.compare=compare;
 }
 function currentShareUrl(){
   var url=new URL(location.href);
@@ -1760,6 +1923,8 @@ function syncUrl(){
     if(S.plan.length) p.set("courses", S.plan.join(","));
     if(S.targetSchool) p.set("school", S.targetSchool);
   }
+  if(view==="compare" && S.compare.length) p.set("compare", S.compare.join(","));
+  if(view!=="compare" && S.compare.length) p.set("compare", S.compare.join(","));
   var next=location.pathname + (p.toString() ? "?"+p.toString() : "");
   var now=location.pathname + location.search;
   if(next!==now) history.replaceState(null, "", next);
@@ -1788,6 +1953,10 @@ function openFromLocation(){
   var params = new URLSearchParams(location.search);
   var school = params.get("school") || "";
   var view = params.get("view") || "";
+  if(view==="compare" || params.get("compare")){
+    showView("tabCompare");
+    return;
+  }
   if(view==="plan" || (!view && params.get("courses"))){
     if(school) S.targetSchool=school;
     showView("tabPlan");
@@ -1974,11 +2143,112 @@ window.addEventListener("resize", function(){
   setHeaderHeight();
   fitTableWraps();
 });
+function compareRows(){
+  return S.compare.map(function(tok){ return resolveCourseToken(tok); }).filter(Boolean);
+}
+function syncCompareBar(){
+  var bar=document.getElementById("compareBar");
+  var n=S.compare.length;
+  if(!bar) return;
+  bar.classList.toggle("show", n>0);
+  document.getElementById("compareCount").textContent=n+" course"+(n===1?"":"s")+" selected";
+}
+function toggleCompare(slug){
+  slug=String(slug||"").trim();
+  if(!slug) return;
+  var i=S.compare.indexOf(slug);
+  if(i>=0) S.compare.splice(i,1);
+  else {
+    if(S.compare.length>=3) S.compare.shift();
+    S.compare.push(slug);
+  }
+  syncCompareBar();
+  render();
+  if(currentViewName()==="compare") renderCompare();
+  syncUrl();
+}
+function renderCompare(){
+  var out=document.getElementById("compareOut");
+  if(!out) return;
+  var rows=compareRows();
+  syncCompareBar();
+  if(rows.length<2){
+    out.innerHTML='<p class="planempty">Choose 2 or 3 courses to compare.</p>';
+    return;
+  }
+  out.innerHTML='<div class="cmpgrid">'+rows.map(function(r){
+    var g=ratingOf(r.course_name);
+    var hours=g&&g.n>0&&!isNaN(g.h) ? g.h+"h median ("+(g.n===1?"1 report, early estimate":"n="+g.n)+")" : "no reports yet";
+    var diff=g&&g.n>0&&!isNaN(g.d) ? g.d+" / 5 (n="+g.n+")" : "no reports yet";
+    var page=r.sophia_slug ? "/courses/"+encodeURIComponent(r.sophia_slug)+"/" : "/";
+    var lab=isLab(r);
+    return '<article class="cmpcard"><h4><a href="'+page+'">'+esc(r.course_name)+'</a></h4><dl>'+
+      '<dt>Credits</dt><dd>'+esc(r.credits||"—")+'</dd>'+
+      '<dt>Units</dt><dd>'+esc(r.units||"—")+'</dd>'+
+      (lab
+        ? '<dt>Lessons</dt><dd>'+esc(r.lessons||"—")+'</dd><dt>Activities</dt><dd>'+esc(r.activities||"—")+'</dd>'
+        : '<dt>Challenges</dt><dd>'+esc(r.challenges||"—")+'</dd><dt>Milestones</dt><dd>'+esc(r.milestones||"—")+'</dd><dt>Final</dt><dd>'+esc(r.standalone_final||"—")+'</dd>')+
+      '<dt>Touchstones</dt><dd>'+esc(r.touchstones||"—")+'</dd>'+
+      '<dt>Partners</dt><dd>'+esc(r.transfer_partners||"—")+'</dd>'+
+      '<dt>Hours</dt><dd>'+esc(hours)+'</dd>'+
+      '<dt>Difficulty</dt><dd>'+esc(diff)+'</dd>'+
+      '</dl><p class="links"><a href="'+page+'">Course page</a> · <a href="'+correctionHref(r.course_name)+'">Report a correction</a></p></article>';
+  }).join("")+'</div>';
+}
+document.addEventListener("change", function(e){
+  var box=e.target && e.target.closest && e.target.closest("input[data-compare]");
+  if(!box) return;
+  toggleCompare(box.getAttribute("data-compare"));
+});
+document.getElementById("openCompare").addEventListener("click", function(){
+  if(S.compare.length<2) return;
+  showView("tabCompare");
+});
+document.getElementById("clearCompare").addEventListener("click", function(){
+  S.compare=[];
+  syncCompareBar();
+  render();
+  if(currentViewName()==="compare") renderCompare();
+  syncUrl();
+});
+function setupThemeAndWorker(){
+  var btn=document.getElementById("themeBtn");
+  function current(){ return document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark"; }
+  function apply(theme, persist){
+    document.documentElement.setAttribute("data-theme", theme);
+    if(btn){
+      btn.textContent = theme==="light" ? "Dark mode" : "Light mode";
+      btn.setAttribute("aria-pressed", theme==="light" ? "true" : "false");
+    }
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", theme==="light" ? "#F4F5F4" : "#191A1A");
+    if(persist){ try{ localStorage.setItem("sophiaindex.theme", theme); }catch(e){} }
+  }
+  apply(current(), false);
+  if(btn) btn.addEventListener("click", function(){ apply(current()==="light"?"dark":"light", true); });
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("/sw.js").then(function(reg){
+      if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"});
+      reg.addEventListener("updatefound", function(){
+        var nw=reg.installing; if(!nw) return;
+        nw.addEventListener("statechange", function(){
+          if(nw.state==="installed" && navigator.serviceWorker.controller) nw.postMessage({type:"SKIP_WAITING"});
+        });
+      });
+    }).catch(function(){});
+    var refreshing=false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if(refreshing) return; refreshing=true; location.reload();
+    });
+  }
+}
 function boot(){
   if(booted) return;
   booted=true;
   setHeaderHeight();
   fitTableWraps();
+  setupThemeAndWorker();
+  syncCompareBar();
   if(window.matchMedia("(max-width:760px)").matches){
     var key=document.getElementById("keycard");
     if(key) key.open=false;

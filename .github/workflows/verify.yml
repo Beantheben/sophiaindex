@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install deps
-        run: pip install requests beautifulsoup4 pypdf
+        run: pip install requests beautifulsoup4 pypdf pillow fonttools brotli
 
       - name: Run verification
         id: verify
@@ -78,7 +78,13 @@ jobs:
           if [ -d courses ]; then git add -- courses; fi
           if [ -d schools ]; then git add -- schools; fi
           if [ -d no-touchstones ]; then git add -- no-touchstones; fi
+          if [ -d changes ]; then git add -- changes; fi
+          if [ -d og ]; then git add -- og; fi
+          if [ -d report ]; then git add -- report; fi
+          if [ -d icons ]; then git add -- icons; fi
           if [ -f llms.txt ]; then git add -- llms.txt; fi
+          if [ -f data/ratings.csv ]; then git add -- data/ratings.csv; fi
+          if [ -f apple-touch-icon.png ]; then git add -- apple-touch-icon.png; fi
           # The verifier snapshot is only worth committing when course facts moved.
           if [ "${{ steps.verify.outputs.outcome }}" = "changes" ]; then
             git add -- state/live_snapshot.json state/report_hash.txt
