@@ -1,9 +1,9 @@
 {
- "collected": "2026-12-27",
+ "collected": "2027-01-02",
  "source": "https://www.sophia.org/find-your-school/",
  "note": "Partner schools are read from each school's public Sophia transfer page: a course under the equivalency table is listed as accepted, and a course under “Sophia Courses Without Transfer Equivalency” is listed as not currently transferring. Other transfer institutions have no per-course list on Sophia. This is not an evaluation by the school. Confirm with the registrar before enrolling.",
- "partner_count": 122,
- "other_count": 860,
+ "partner_count": 123,
+ "other_count": 859,
  "schools": [
   {
    "slug": "abilene-christian-university",
@@ -44204,7 +44204,7 @@
     {
      "name": "Social Psychology",
      "ace": "SOPH-0101",
-     "equiv": "Gen Ed Elective -- Upper or Lower-Level (4 Qtr Credits)",
+     "equiv": "Gen Ed Elective Upper or Lower-Level (4 Qtr Credits)",
      "credits": "4.5"
     },
     {
@@ -44395,9 +44395,561 @@
    "partner": false
   },
   {
-   "slug": "regent-university",
+   "slug": "regent",
    "name": "Regent University",
-   "partner": false
+   "partner": true,
+   "state": "Virginia",
+   "url": "https://regent.sophia.org/",
+   "parsed": true,
+   "accepts": [
+    {
+     "name": "Calculus I",
+     "ace": "SOPH-0060",
+     "equiv": "Calculus I (MATH 211)",
+     "credits": "4"
+    },
+    {
+     "name": "English Composition I",
+     "ace": "SOPH-0015",
+     "equiv": "English Composition I (ENGL 101)",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Information Technology",
+     "ace": "SOPH-0023",
+     "equiv": "Introduction to Information Systems (ISYS 204)",
+     "credits": "3"
+    },
+    {
+     "name": "Introduction to Statistics",
+     "ace": "SOPH-0005",
+     "equiv": "Statistics (MATH 201)",
+     "credits": "3"
+    },
+    {
+     "name": "Public Speaking",
+     "ace": "SOPH-0024",
+     "equiv": "Public Speaking (COMM 110)",
+     "credits": "3"
+    }
+   ],
+   "declined": [
+    {
+     "name": "AI Literacy",
+     "ace": "SOPH-0102",
+     "credits": "1",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "Anatomy and Physiology I",
+     "ace": "SOPH-0073",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Anatomy and Physiology I Lab",
+     "ace": "SOPH-0072",
+     "credits": "1",
+     "category": "Science"
+    },
+    {
+     "name": "Anatomy and Physiology II",
+     "ace": "SOPH-0081",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Anatomy and Physiology II Lab",
+     "ace": "SOPH-0082",
+     "credits": "1",
+     "category": "Science"
+    },
+    {
+     "name": "Ancient Greek Philosophers",
+     "ace": "SOPH-0027",
+     "credits": "3",
+     "category": "Humanities"
+    },
+    {
+     "name": "Approaches to Studying Religions",
+     "ace": "SOPH-0008",
+     "credits": "3",
+     "category": "Humanities"
+    },
+    {
+     "name": "Art History I",
+     "ace": "SOPH-0006",
+     "credits": "3",
+     "category": "Humanities"
+    },
+    {
+     "name": "Art History II",
+     "ace": "SOPH-0029",
+     "credits": "3",
+     "category": "Humanities"
+    },
+    {
+     "name": "Business Communication",
+     "ace": "SOPH-0059",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Business Data Analytics",
+     "ace": "SOPH-0091",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Business Ethics",
+     "ace": "SOPH-0076",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Business Law",
+     "ace": "SOPH-0032",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Career Readiness",
+     "ace": "SOPH-0066",
+     "credits": "3",
+     "category": "Career Success"
+    },
+    {
+     "name": "College Algebra",
+     "ace": "SOPH-0001",
+     "credits": "3",
+     "category": "Math"
+    },
+    {
+     "name": "College Readiness",
+     "ace": "SOPH-0031",
+     "credits": "3",
+     "category": "Career Success"
+    },
+    {
+     "name": "Computer Applications",
+     "ace": "SOPH-0093",
+     "credits": "1",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "Conflict Resolution",
+     "ace": "SOPH-0007",
+     "credits": "3",
+     "category": "Career Success"
+    },
+    {
+     "name": "Criminology",
+     "ace": "SOPH-0084",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Critical Thinking",
+     "ace": "SOPH-0065",
+     "credits": "3",
+     "category": "Humanities"
+    },
+    {
+     "name": "Data Literacy",
+     "ace": "SOPH-0099",
+     "credits": "1",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "Developing Effective Teams",
+     "ace": "SOPH-0021",
+     "credits": "1",
+     "category": "Career Success"
+    },
+    {
+     "name": "Digital Literacy",
+     "ace": "SOPH-0097",
+     "credits": "1",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "English Composition II",
+     "ace": "SOPH-0030",
+     "credits": "3",
+     "category": "English and Communication"
+    },
+    {
+     "name": "Environmental Science",
+     "ace": "SOPH-0016",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Financial Accounting",
+     "ace": "SOPH-0010",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Foundations of English Composition",
+     "ace": "SOPH-0019",
+     "credits": "3",
+     "category": "English and Communication"
+    },
+    {
+     "name": "Foundations of Statistics",
+     "ace": "SOPH-0017",
+     "credits": "2",
+     "category": "Math"
+    },
+    {
+     "name": "French I",
+     "ace": "SOPH-0077",
+     "credits": "3",
+     "category": "Language"
+    },
+    {
+     "name": "Health, Fitness, and Wellness",
+     "ace": "SOPH-0080",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Healthcare Career Exploration",
+     "ace": "SOPH-0100",
+     "credits": "1",
+     "category": "Career Success"
+    },
+    {
+     "name": "Healthcare Management",
+     "ace": "SOPH-0092",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Human Biology",
+     "ace": "SOPH-0002",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Human Biology Lab",
+     "ace": "SOPH-0067",
+     "credits": "1",
+     "category": "Science"
+    },
+    {
+     "name": "Human Resource Management",
+     "ace": "SOPH-0089",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Introduction to Business",
+     "ace": "SOPH-0014",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Introduction to C++ Programming",
+     "ace": "SOPH-0105",
+     "credits": "3",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "Introduction to Career Readiness",
+     "ace": "SOPH-0061",
+     "credits": "1",
+     "category": "Career Success"
+    },
+    {
+     "name": "Introduction to Chemistry",
+     "ace": "SOPH-0056",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Introduction to Chemistry Lab",
+     "ace": "SOPH-0070",
+     "credits": "1",
+     "category": "Science"
+    },
+    {
+     "name": "Introduction to College Mathematics",
+     "ace": "SOPH-0055",
+     "credits": "3",
+     "category": "Math"
+    },
+    {
+     "name": "Introduction to Criminal Justice",
+     "ace": "SOPH-0090",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Introduction to Cybersecurity",
+     "ace": "SOPH-0104",
+     "credits": "3",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "Introduction to Education",
+     "ace": "SOPH-0098",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Introduction to Ethics",
+     "ace": "SOPH-0020",
+     "credits": "3",
+     "category": "Humanities"
+    },
+    {
+     "name": "Introduction to Java Programming",
+     "ace": "SOPH-0062",
+     "credits": "3",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "Introduction to Networking",
+     "ace": "SOPH-0068",
+     "credits": "3",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "Introduction to Nutrition",
+     "ace": "SOPH-0063",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Introduction to Philosophy",
+     "ace": "SOPH-0108",
+     "credits": "3",
+     "category": "Humanities"
+    },
+    {
+     "name": "Introduction to Physics",
+     "ace": "SOPH-0095",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Introduction to Psychology",
+     "ace": "SOPH-0048",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Introduction to Python Programming",
+     "ace": "SOPH-0058",
+     "credits": "3",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "Introduction to Relational Databases",
+     "ace": "SOPH-0047",
+     "credits": "3",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "Introduction to Sociology",
+     "ace": "SOPH-0051",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Introduction to Sustainability",
+     "ace": "SOPH-0103",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Introduction to Web Development",
+     "ace": "SOPH-0043",
+     "credits": "3",
+     "category": "Computer Science and IT"
+    },
+    {
+     "name": "IT Career Exploration",
+     "ace": "SOPH-0041",
+     "credits": "1",
+     "category": "Career Success"
+    },
+    {
+     "name": "Lifespan Development",
+     "ace": "SOPH-0078",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Macroeconomics",
+     "ace": "SOPH-0012",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Managerial Accounting",
+     "ace": "SOPH-0079",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Medical Terminology",
+     "ace": "SOPH-0094",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Microbiology",
+     "ace": "SOPH-0074",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Microbiology Lab",
+     "ace": "SOPH-0075",
+     "credits": "1",
+     "category": "Science"
+    },
+    {
+     "name": "Microeconomics",
+     "ace": "SOPH-0011",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Operations Management",
+     "ace": "SOPH-0086",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Organizational Behavior",
+     "ace": "SOPH-0083",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Personal Finance",
+     "ace": "SOPH-0044",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Precalculus",
+     "ace": "SOPH-0069",
+     "credits": "3",
+     "category": "Math"
+    },
+    {
+     "name": "Principles of Finance",
+     "ace": "SOPH-0033",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Principles of Leadership",
+     "ace": "SOPH-0096",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Principles of Management",
+     "ace": "SOPH-0054",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Principles of Marketing",
+     "ace": "SOPH-0085",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Project Management",
+     "ace": "SOPH-0013",
+     "credits": "3",
+     "category": "Business"
+    },
+    {
+     "name": "Public and Community Health",
+     "ace": "SOPH-0087",
+     "credits": "3",
+     "category": "Science"
+    },
+    {
+     "name": "Social Psychology",
+     "ace": "SOPH-0101",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Spanish I",
+     "ace": "SOPH-0057",
+     "credits": "3",
+     "category": "Language"
+    },
+    {
+     "name": "Spanish II",
+     "ace": "SOPH-0064",
+     "credits": "3",
+     "category": "Language"
+    },
+    {
+     "name": "The Essentials of Managing Conflict",
+     "ace": "SOPH-0026",
+     "credits": "1",
+     "category": "Career Success"
+    },
+    {
+     "name": "U.S. Government",
+     "ace": "SOPH-0071",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "U.S. History I",
+     "ace": "SOPH-0022",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "U.S. History II",
+     "ace": "SOPH-0025",
+     "credits": "3",
+     "category": "Social Science"
+    },
+    {
+     "name": "Visual Communications",
+     "ace": "SOPH-0009",
+     "credits": "3",
+     "category": "English and Communication"
+    },
+    {
+     "name": "Workplace Communication",
+     "ace": "SOPH-0034",
+     "credits": "3",
+     "category": "English and Communication"
+    },
+    {
+     "name": "Workplace Writing I",
+     "ace": "SOPH-0050",
+     "credits": "3",
+     "category": "Career Success"
+    },
+    {
+     "name": "Workplace Writing II",
+     "ace": "SOPH-0049",
+     "credits": "3",
+     "category": "Career Success"
+    },
+    {
+     "name": "Your AI-Era Job Search",
+     "credits": "0",
+     "category": "Working with AI (Non-Credit)"
+    }
+   ]
   },
   {
    "slug": "regis-college",

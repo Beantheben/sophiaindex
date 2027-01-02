@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27",
+ "generated": "2027-01-02",
  "courses": [
   {
    "course_code": "BUSI1025",
@@ -563,7 +563,7 @@
    "course_code": "CS1102",
    "ace_id": "SOPH-0105",
    "course_name": "Introduction to C++ Programming",
-   "last_verified": "2026-12-27",
+   "last_verified": "2027-01-02",
    "credits": "3",
    "category": "Computer Science and IT",
    "retired": "N",
@@ -574,14 +574,14 @@
    "milestones": "6",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "9",
+   "transfer_partners": "10",
    "sophia_slug": "introduction-to-c-programming"
   },
   {
    "course_code": "CS1020",
    "ace_id": "SOPH-0104",
    "course_name": "Introduction to Cybersecurity",
-   "last_verified": "2026-12-27",
+   "last_verified": "2027-01-02",
    "credits": "3",
    "category": "Computer Science and IT",
    "retired": "N",
@@ -592,7 +592,7 @@
    "milestones": "6",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "9",
+   "transfer_partners": "10",
    "sophia_slug": "introduction-to-cybersecurity"
   },
   {
@@ -923,7 +923,7 @@
    "course_code": "PHIL1003",
    "ace_id": "SOPH-0108",
    "course_name": "Introduction to Philosophy",
-   "last_verified": "2026-12-27",
+   "last_verified": "2027-01-02",
    "credits": "3",
    "category": "Humanities",
    "retired": "N",
@@ -934,7 +934,7 @@
    "milestones": "4",
    "standalone_final": "N",
    "pass_threshold": "70",
-   "transfer_partners": "10",
+   "transfer_partners": "11",
    "sophia_slug": "introduction-to-philosophy"
   },
   {
@@ -1229,7 +1229,7 @@
    "course_code": "SCIE1090",
    "ace_id": "SOPH-0103",
    "course_name": "Introduction to Sustainability",
-   "last_verified": "2026-12-27",
+   "last_verified": "2027-01-02",
    "credits": "3",
    "category": "Science",
    "retired": "N",
@@ -1240,7 +1240,7 @@
    "milestones": "5",
    "standalone_final": "Y",
    "pass_threshold": "70",
-   "transfer_partners": "9",
+   "transfer_partners": "10",
    "sophia_slug": "introduction-to-sustainability"
   },
   {

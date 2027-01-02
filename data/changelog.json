@@ -2453,5 +2453,37 @@
   "old": "66",
   "new": 65,
   "source": "https://www.sophia.org/online-courses/science/microbiology-lab/"
+ },
+ {
+  "date": "2027-01-02",
+  "course": "Introduction to C++ Programming",
+  "field": "transfer_partners",
+  "old": "9",
+  "new": 10,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-c-programming/"
+ },
+ {
+  "date": "2027-01-02",
+  "course": "Introduction to Cybersecurity",
+  "field": "transfer_partners",
+  "old": "9",
+  "new": 10,
+  "source": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-cybersecurity/"
+ },
+ {
+  "date": "2027-01-02",
+  "course": "Introduction to Philosophy",
+  "field": "transfer_partners",
+  "old": "10",
+  "new": 11,
+  "source": "https://www.sophia.org/online-courses/humanities/introduction-to-philosophy/"
+ },
+ {
+  "date": "2027-01-02",
+  "course": "Introduction to Sustainability",
+  "field": "transfer_partners",
+  "old": "9",
+  "new": 10,
+  "source": "https://www.sophia.org/online-courses/science/introduction-to-sustainability/"
  }
 ]

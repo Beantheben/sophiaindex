@@ -30,8 +30,8 @@ CS0080,SOPH-0102,AI Literacy,2026-12-27,1,Computer Science and IT,N,1,3,1,0,1,N,
 CS0050,SOPH-0093,Computer Applications,2026-12-14,1,Computer Science and IT,N,2,4,2,0,2,N,70,25,computer-applications
 CS0070,SOPH-0099,Data Literacy,2026-12-27,1,Computer Science and IT,N,2,6,1,0,2,N,70,10,data-literacy
 CS0060,SOPH-0097,Digital Literacy,2026-12-08,1,Computer Science and IT,N,2,6,1,0,2,N,70,15,digital-literacy
-CS1102,SOPH-0105,Introduction to C++ Programming,2026-12-27,3,Computer Science and IT,N,5,18,3,0,6,Y,70,9,introduction-to-c-programming
-CS1020,SOPH-0104,Introduction to Cybersecurity,2026-12-27,3,Computer Science and IT,N,5,18,3,0,6,Y,70,9,introduction-to-cybersecurity
+CS1102,SOPH-0105,Introduction to C++ Programming,2027-01-02,3,Computer Science and IT,N,5,18,3,0,6,Y,70,10,introduction-to-c-programming
+CS1020,SOPH-0104,Introduction to Cybersecurity,2027-01-02,3,Computer Science and IT,N,5,18,3,0,6,Y,70,10,introduction-to-cybersecurity
 CS1001,SOPH-0023,Introduction to Information Technology,2026-12-08,3,Computer Science and IT,N,4,11,1,0,5,Y,70,90,introduction-to-information-technology
 CS1101,SOPH-0062,Introduction to Java Programming,2026-12-27,3,Computer Science and IT,N,4,11,1,0,3,N,70,72,introduction-to-java-programming
 CS1015,SOPH-0068,Introduction to Networking,2026-12-27,3,Computer Science and IT,N,5,15,5,0,6,Y,70,65,introduction-to-networking
@@ -50,7 +50,7 @@ ARTHIST1001,SOPH-0006,Art History I,2026-12-27,3,Humanities,N,4,16,1,0,5,Y,70,95
 HUMA1012,SOPH-0029,Art History II,2026-12-27,3,Humanities,N,4,14,1,0,5,Y,70,86,art-history-ii
 PHIL1005,SOPH-0065,Critical Thinking,2026-12-27,3,Humanities,N,4,13,2,0,4,N,70,84,critical-thinking
 PHIL1002,SOPH-0020,Introduction to Ethics,2026-12-27,3,Humanities,N,4,13,3,0,5,Y,70,93,introduction-to-ethics
-PHIL1003,SOPH-0108,Introduction to Philosophy,2026-12-27,3,Humanities,N,4,19,3,0,4,N,70,10,introduction-to-philosophy
+PHIL1003,SOPH-0108,Introduction to Philosophy,2027-01-02,3,Humanities,N,4,19,3,0,4,N,70,11,introduction-to-philosophy
 FREN1001,SOPH-0077,French I,2026-12-27,3,Language,N,3,12,5,0,4,Y,70,68,french-i
 SPAN1001,SOPH-0057,Spanish I,2026-12-27,3,Language,N,3,9,5,0,4,Y,70,84,spanish-i
 SPAN1002,SOPH-0064,Spanish II,2026-12-27,3,Language,N,3,9,5,0,4,Y,70,82,spanish-ii
@@ -67,7 +67,7 @@ SCIE1020,SOPH-0002,Human Biology,2026-12-27,3,Science,N,6,21,0,0,7,Y,70,98,human
 CHEM1001,SOPH-0056,Introduction to Chemistry,2026-12-27,3,Science,N,4,12,0,0,4,Y,70,87,introduction-to-chemistry
 HLTH1010,SOPH-0063,Introduction to Nutrition,2026-12-27,3,Science,N,4,17,0,0,4,Y,70,86,introduction-to-nutrition
 SCIE1060,SOPH-0095,Introduction to Physics,2026-12-08,3,Science,N,6,18,0,0,7,Y,70,34,introduction-to-physics
-SCIE1090,SOPH-0103,Introduction to Sustainability,2026-12-27,3,Science,N,4,12,1,0,5,Y,70,9,introduction-to-sustainability
+SCIE1090,SOPH-0103,Introduction to Sustainability,2027-01-02,3,Science,N,4,12,1,0,5,Y,70,10,introduction-to-sustainability
 HLTH1005,SOPH-0094,Medical Terminology,2026-12-27,3,Science,N,6,21,2,0,7,Y,70,44,medical-terminology
 SCIE1045,SOPH-0074,Microbiology,2026-12-27,3,Science,N,5,19,0,0,6,Y,70,80,microbiology
 HLTH1030,SOPH-0087,Public and Community Health,2026-12-08,3,Science,N,5,19,2,0,6,Y,70,55,public-and-community-health

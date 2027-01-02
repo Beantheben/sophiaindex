@@ -24,7 +24,7 @@ Last verified against sophia.org: 2027-01-01.
 
 - 85 standard courses and 5 labs in this index.
 - 22 current standard courses have 0 touchstones.
-- 122 partner schools publish a Sophia transfer list, collected 2026-12-27.
+- 123 partner schools publish a Sophia transfer list, collected 2027-01-02.
 
 ## Data sources
 

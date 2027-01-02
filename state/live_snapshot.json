@@ -283,7 +283,7 @@
   "ambiguous_fields": [],
   "schema": "standard",
   "evidence": " You must complete 15 Challenges (formative assessments) and 5 Milestones (summative assessments) with an overall score of 70% or better.",
-  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/b1e2d1e9c2c0e45211e2787a292c4bdd.pdf",
   "page_name": "Principles of Finance"
  },
  "principles-of-leadership": {
@@ -613,7 +613,7 @@
   "ambiguous_fields": [],
   "schema": "standard",
   "evidence": " Students must complete 3 Challenges (formative assessments), 1 Milestone (summative assessment), and 1 Touchstone (project-based or written assessment) with an overall score of 70% or better.",
-  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/379/syllabus_pdf/3ad91af3757b12122f575257414064db.pdf",
+  "syllabus_url": "https://cdn2.sophia.org/spcc_courses/379/syllabus_pdf/0c9cbac07ff19f435868ca52a32edb86.pdf",
   "page_name": "AI Literacy"
  },
  "computer-applications": {
@@ -694,7 +694,7 @@
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 9,
+   "transfer_partners": 10,
    "pass_threshold": 70
   },
   "confident": true,
@@ -716,7 +716,7 @@
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 9,
+   "transfer_partners": 10,
    "pass_threshold": 70
   },
   "confident": true,
@@ -1137,7 +1137,7 @@
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 10,
+   "transfer_partners": 11,
    "pass_threshold": 70
   },
   "confident": true,
@@ -1625,7 +1625,7 @@
   },
   "extras": {
    "credits": 3.0,
-   "transfer_partners": 9,
+   "transfer_partners": 10,
    "pass_threshold": 70
   },
   "confident": true,
