@@ -188,6 +188,7 @@ nav.views button:hover{color:var(--text)}
 
 .notice{margin:14px 0 0;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13px;display:none}
 .notice.show{display:block}
+.policywarn{margin:0 0 10px;padding:10px 14px;border:1px solid var(--amber);border-radius:var(--radius);color:var(--amber);font-size:13.5px;line-height:1.55}
 
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
 .controls input[type=search],.controls select{background:var(--panel);border:1px solid var(--border);color:var(--text);font:14px var(--sans);padding:8px 12px;border-radius:999px;min-height:44px}
@@ -585,6 +586,7 @@ td.planact{white-space:nowrap}
           </div>
           <div class="planpick" id="planSchoolPick"></div>
           <p class="school-note" id="planSchoolNote">Choose a school to see what each planned course transfers as, and which planned courses are not on that school’s published accepted list. Confirm with the registrar.</p>
+          <p class="policywarn" id="planPolicyNote" hidden></p>
         </div>
         <div class="planstats" id="planStats"></div>
         <div class="plannote" id="planNote"></div>
@@ -1326,8 +1328,14 @@ function courseListHtml(items, declined){
     return '<li><span>'+nameHtml+extra+'</span>'+add+'</li>';
   }).join("")+'</ul>';
 }
+var UMPI_POLICY_HTML = 'Policy change: Starting Spring 2027 Session 1, UMPI applies Sophia and other ACE credit only to General Education Core (GEC) requirements and general electives, not major coursework. Alternative credit had to be received by December 28, 2026. See <a href="https://www.umpi.edu/journey/transferpolicy" rel="noopener">UMPI\'s transfer policy</a> and confirm with your advisor.';
+function schoolPolicyHtml(school){
+  if(!school || school.slug!=="umpi") return "";
+  return '<p class="policywarn">'+UMPI_POLICY_HTML+'</p>';
+}
 function renderSchoolDetail(school){
   var html = '<h4>'+esc(school.name)+(school.state ? ' <span class="u-what">'+esc(school.state)+'</span>' : '')+'</h4>';
+  html += schoolPolicyHtml(school);
   if(school.partner && school.slug){
     html += '<p><a href="/schools/'+esc(school.slug)+'/">Static page for this school</a></p>';
   }
@@ -1627,6 +1635,17 @@ function renderPlanSchool(){
           (miss? miss+" planned course"+(miss===1?" is":"s are")+" not on that accepted list. ":"")+
           "Confirm with the registrar before you enroll."
         : "Add courses to check them against "+school.name+"’s published accepted list.";
+    }
+  }
+  var policy=document.getElementById("planPolicyNote");
+  if(policy){
+    var policySchool=S.targetSchool && S.partners ? findSchoolByName(S.targetSchool) : null;
+    if(policySchool && policySchool.slug==="umpi"){
+      policy.hidden=false;
+      policy.innerHTML=UMPI_POLICY_HTML;
+    } else {
+      policy.hidden=true;
+      policy.innerHTML="";
     }
   }
   if(!S.partners || !S.partners.schools){ pick.innerHTML=""; return; }

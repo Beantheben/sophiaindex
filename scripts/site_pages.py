@@ -148,8 +148,28 @@ footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44p
 """
 
 
+# School-specific transfer-policy banners. Keep HTML here so regeneration
+# of schools/<slug>/index.html keeps the warning.
+SCHOOL_POLICY_BANNERS = {
+    "umpi": (
+        "Policy change: Starting Spring 2027 Session 1, UMPI applies Sophia and other ACE credit "
+        "only to General Education Core (GEC) requirements and general electives, not major coursework. "
+        "Alternative credit had to be received by December 28, 2026. See "
+        '<a href="https://www.umpi.edu/journey/transferpolicy" rel="noopener">UMPI\'s transfer policy</a> '
+        "and confirm with your advisor."
+    ),
+}
+
+
 def esc(s):
     return html.escape("" if s is None else str(s), quote=True)
+
+
+def school_policy_banner(slug):
+    text = SCHOOL_POLICY_BANNERS.get(slug or "")
+    if not text:
+        return ""
+    return f'  <p class="banner">{text}</p>\n'
 
 
 def slug_ok(slug):
@@ -529,7 +549,7 @@ def render_school_page(school, rows, collected, pairs, ratings=None):
   <p class="crumb"><a href="/">Sophia Index</a> · <a href="/schools/">Schools</a> · {esc(name)}</p>
   <h1>{esc(name)}</h1>
   <p class="ids">{esc(school.get("state") or "Partner school")} · {len(accepts)} accepted course{'' if len(accepts)==1 else 's'}</p>
-  {sophia}
+{school_policy_banner(slug)}  {sophia}
   <p class="links">
     <a href="/?view=school&amp;school={esc(name)}">Open in By school</a>
     <a href="/?view=plan&amp;school={esc(name)}">Plan with this school</a>
