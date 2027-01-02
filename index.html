@@ -586,6 +586,7 @@ td.planact{white-space:nowrap}
           </div>
           <div class="planpick" id="planSchoolPick"></div>
           <p class="school-note" id="planSchoolNote">Choose a school to see what each planned course transfers as, and which planned courses are not on that school’s published accepted list. Confirm with the registrar.</p>
+          <p class="policywarn" id="planTransferNote">Transfer info is unofficial. School lists come from Sophia's partner pages and may be out of date, and schools can change their policies at any time, sometimes limiting Sophia credit to gen eds or electives or setting deadlines. Sophia Index is not affiliated with Sophia or any school. Always confirm with your school's advisor or registrar before taking a course.</p>
           <p class="policywarn" id="planPolicyNote" hidden></p>
         </div>
         <div class="planstats" id="planStats"></div>
@@ -652,6 +653,7 @@ td.planact{white-space:nowrap}
     <a href="terms.html" style="display:inline-block;margin:0 6px 14px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;color:var(--teal);font:600 13px var(--sans);text-decoration:none">Terms of Use</a>
     <a href="privacy.html" style="display:inline-block;margin:0 6px 14px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;color:var(--teal);font:600 13px var(--sans);text-decoration:none">Privacy Policy</a>
     <div>sophiaindex.org<span class="sep">·</span>free, no signup, no ads<span class="sep">·</span>not affiliated with Sophia Learning</div>
+    <div>Unofficial. Not affiliated with Sophia or any school. Confirm transfer credit with your school.</div>
   </div>
 </footer>
 
@@ -1333,8 +1335,10 @@ function schoolPolicyHtml(school){
   if(!school || school.slug!=="umpi") return "";
   return '<p class="policywarn">'+UMPI_POLICY_HTML+'</p>';
 }
+var TRANSFER_DISCLAIMER = "Transfer info is unofficial. School lists come from Sophia's partner pages and may be out of date, and schools can change their policies at any time, sometimes limiting Sophia credit to gen eds or electives or setting deadlines. Sophia Index is not affiliated with Sophia or any school. Always confirm with your school's advisor or registrar before taking a course.";
 function renderSchoolDetail(school){
   var html = '<h4>'+esc(school.name)+(school.state ? ' <span class="u-what">'+esc(school.state)+'</span>' : '')+'</h4>';
+  html += '<p class="policywarn">'+TRANSFER_DISCLAIMER+'</p>';
   html += schoolPolicyHtml(school);
   if(school.partner && school.slug){
     html += '<p><a href="/schools/'+esc(school.slug)+'/">Static page for this school</a></p>';
