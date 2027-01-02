@@ -148,6 +148,15 @@ footer.site a{margin:0 6px;display:inline-flex;align-items:center;min-height:44p
 """
 
 
+TRANSFER_DISCLAIMER = (
+    "Transfer info is unofficial. School lists come from Sophia's partner pages "
+    "and may be out of date, and schools can change their policies at any time, "
+    "sometimes limiting Sophia credit to gen eds or electives or setting deadlines. "
+    "Sophia Index is not affiliated with Sophia or any school. Always confirm with "
+    "your school's advisor or registrar before taking a course."
+)
+
+
 # School-specific transfer-policy banners. Keep HTML here so regeneration
 # of schools/<slug>/index.html keeps the warning.
 SCHOOL_POLICY_BANNERS = {
@@ -549,6 +558,7 @@ def render_school_page(school, rows, collected, pairs, ratings=None):
   <p class="crumb"><a href="/">Sophia Index</a> · <a href="/schools/">Schools</a> · {esc(name)}</p>
   <h1>{esc(name)}</h1>
   <p class="ids">{esc(school.get("state") or "Partner school")} · {len(accepts)} accepted course{'' if len(accepts)==1 else 's'}</p>
+  <p class="banner">{TRANSFER_DISCLAIMER}</p>
 {school_policy_banner(slug)}  {sophia}
   <p class="links">
     <a href="/?view=school&amp;school={esc(name)}">Open in By school</a>
@@ -606,6 +616,7 @@ def render_schools_index(partners):
     body = f"""
   <p class="crumb"><a href="/">Sophia Index</a> · Schools</p>
   <h1>Partner schools</h1>
+  <p class="banner">{TRANSFER_DISCLAIMER}</p>
   <p class="note">{len(schools)} partner schools publish a course-by-course Sophia transfer list. Pick two or three to compare which courses each page lists as accepted, and what those courses transfer as. Confirm with the registrar.</p>
   <section class="card">
     <h2>Compare schools</h2>
